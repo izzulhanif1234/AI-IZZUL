@@ -642,7 +642,7 @@
             zp += s * 0.0011 * att * Math.exp(-dt / 0.32);
             rg += r * 0.35 * att * Math.exp(-dt / 0.3);
           });
-          cam.style.transform = `translate(${sx.toFixed(2)}px, ${sy.toFixed(2)}px) rotate(${sr.toFixed(3)}deg) scale(${(1 + zp).toFixed(4)})`;
+          // no camera shake: impacts only drive the chroma accent
           root.style.setProperty("--rgb", rg.toFixed(2));
           // flashes: soft, lower peak, quick ease-in
           let fo = 0, fc = "#fff";
