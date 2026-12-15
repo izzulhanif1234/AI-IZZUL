@@ -609,8 +609,9 @@
         hit(27.0, 14, 8);
         tl.fromTo(".brk", { scale: 1 }, { scale: 1.07, duration: 0.45, yoyo: true, repeat: 9, ease: "sine.inOut", immediateRender: false }, 27.4);
         tl.set("#s7-laser", { opacity: 0 }, 25.9);
-        tl.set("#s7-laser", { opacity: 1 }, 27.3);
-        tl.fromTo("#s7-laser", { y: 0 }, { y: 450, duration: 0.9, ease: "sine.inOut", yoyo: true, repeat: 4 }, 27.3);
+        tl.set("#s7-laser", { opacity: 0.85 }, 27.3);
+        tl.fromTo("#s7-laser", { y: 0 }, { y: 450, duration: 0.9, ease: "sine.inOut", yoyo: true, repeat: 3 }, 27.3);
+        tl.to("#s7-laser", { opacity: 0, duration: 0.3, ease: "sine.out" }, 30.75);
         tl.fromTo("#s7-scan", { opacity: 0, scaleX: 1.7 }, { opacity: 1, scaleX: 1, duration: 0.4, ease: E }, 27.2);
         tl.fromTo("#s7-url", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.4, ease: E }, 27.35);
         tl.fromTo("#s7-info", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: E }, 27.55);
@@ -645,7 +646,7 @@
           root.style.setProperty("--rgb", rg.toFixed(2));
           // flashes: soft, lower peak, quick ease-in
           let fo = 0, fc = "#fff";
-          FLASH.forEach(([t0, c, p, d]) => { const dt = t - t0; if (dt >= -0.05 && dt < 1.2) { const rise = dt < 0 ? (dt + 0.05) / 0.05 : 1; const v = p * 0.42 * rise * Math.exp(-Math.max(0, dt) / (d * 1.4)); if (v > fo) { fo = v; fc = c; } } });
+          FLASH.forEach(([t0, c, p, d]) => { const dt = t - t0; if (dt >= -0.05 && dt < 1.2) { const rise = dt < 0 ? (dt + 0.05) / 0.05 : 1; const v = p * (c === "#ffffff" ? 0.22 : 0.32) * rise * Math.exp(-Math.max(0, dt) / (d * 1.4)); if (v > fo) { fo = v; fc = c; } } });
           flash.style.opacity = fo.toFixed(3);
           flash.style.background = fc;
           // speed lines: smooth fade + slow spin
