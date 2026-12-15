@@ -82,8 +82,6 @@
       #s4-spot { position: absolute; inset: 0; background: radial-gradient(ellipse 62% 40% at 50% 40%, rgba(0, 0, 0, 0) 40%, rgba(5, 0, 0, 0.82) 100%); }
       #s4-floor { position: absolute; left: 0; top: 1180px; width: 1080px; height: 740px; background: linear-gradient(180deg, rgba(8, 0, 1, 0) 0%, rgba(8, 0, 1, 0.88) 38%, #080001 70%); }
       .act { position: absolute; left: 0; top: 1330px; width: 1080px; height: 520px; }
-      .act .num { position: absolute; left: 70px; top: 0; font-size: 46px; letter-spacing: 8px; color: #ff2a30; font-family: "Oswald"; font-weight: 700; }
-      .act .num i { font-style: normal; color: rgba(255, 255, 255, 0.55); }
       .act .rule { position: absolute; left: 70px; top: 70px; width: 940px; height: 8px; background: #ff1d25; transform-origin: 0 50%; }
       .act .name { position: absolute; left: 60px; top: 95px; font-size: 250px; }
       .act .name.two { font-size: 150px; line-height: 0.95; }
@@ -173,14 +171,14 @@
       #gbars i { position: absolute; left: 0; width: 1080px; opacity: 0; mix-blend-mode: screen; }
       #vig { position: absolute; inset: 0; background: radial-gradient(ellipse 75% 60% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.75) 100%); pointer-events: none; }
       #scanl { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.13) 0 2px, transparent 2px 5px); pointer-events: none; }
-      #grain { position: absolute; left: -300px; top: -300px; width: 1680px; height: 2520px; opacity: 0.13; mix-blend-mode: overlay; pointer-events: none;
+      #grain { position: absolute; left: -300px; top: -300px; width: 1680px; height: 2520px; opacity: 0.07; mix-blend-mode: overlay; pointer-events: none;
         background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
       #flash { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
       #blackout { position: absolute; inset: 0; background: #000; opacity: 1; pointer-events: none; }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="32" data-width="1080" data-height="1920" data-fps="30">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="32" data-width="1080" data-height="1920" data-fps="60">
       <div id="bg">
         <div class="grad"></div>
         <div class="beam"></div>
@@ -235,18 +233,15 @@
           <div id="s4-spot"></div>
           <div id="s4-floor"></div>
           <div id="act1" class="act">
-            <div class="num anton">01 <i>/ 03</i></div>
-            <div class="rule"></div>
+                        <div class="rule"></div>
             <div class="name anton silver chroma">XJX</div>
           </div>
           <div id="act2" class="act">
-            <div class="num anton">02 <i>/ 03</i></div>
-            <div class="rule"></div>
+                        <div class="rule"></div>
             <div class="name anton silver chroma">IQBAL</div>
           </div>
           <div id="act3" class="act">
-            <div class="num anton">03 <i>/ 03</i></div>
-            <div class="rule"></div>
+                        <div class="rule"></div>
             <div class="name two anton silver chroma">Sekumpulan<br />Orang Gila</div>
           </div>
           <div id="s4-one" class="c anton silver chroma">One Night Only</div>
@@ -336,7 +331,7 @@
     <script>
       (function () {
         const D = 32;
-        const FPS = 30;
+        const FPS = 60;
         const $ = (s) => document.querySelector(s);
         const $$ = (s) => Array.from(document.querySelectorAll(s));
         const rnd = (i) => { const x = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); };
@@ -418,14 +413,13 @@
         /* ---------- impulse fx (shake / rgb split / flashes / glitches) ---------- */
         const HITS = []; // [t, shake px, rgb px]
         const FLASH = []; // [t, color, peak, decay]
-        const GLITCH = []; // [t, dur]
         const SPEED = []; // [t0, t1, peak]
         const WHIP = []; // [t0, t1]
         const hit = (t, s, r, fc, fp, fd) => { HITS.push([t, s, r]); if (fc) FLASH.push([t, fc, fp, fd || 0.22]); };
 
         const tl = gsap.timeline({ paused: true });
         const E = "expo.out";
-        const slam = (sel, t, s0, d, extra) => tl.fromTo(sel, Object.assign({ scale: s0, opacity: 0, filter: "blur(14px)" }, extra && extra.from), Object.assign({ scale: 1, opacity: 1, filter: "blur(0px)", duration: d || 0.32, ease: E }, extra && extra.to), t);
+        const slam = (sel, t, s0, d) => tl.fromTo(sel, { scale: 1 + (s0 - 1) * 0.4, opacity: 0, filter: "blur(8px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: Math.max(0.6, (d || 0.32) * 2.2), ease: E }, t);
 
         /* ===== S1 0 – 2.72 ===== */
         tl.fromTo("#blackout", { opacity: 1 }, { opacity: 0, duration: 0.5, ease: "power2.out" }, 0.05);
@@ -443,19 +437,19 @@
         tl.to("#s1-from", { y: -420, opacity: 0, duration: 0.4, ease: "power3.out" }, 1.45);
         tl.to("#s1-crack", { opacity: 0, duration: 0.2 }, 1.47);
         hit(1.45, 46, 26, "#ffffff", 0.95, 0.2);
-        GLITCH.push([1.45, 0.16]);
+        
         slam("#s1-to", 1.55, 2.6, 0.26); hit(1.55, 12, 8);
-        tl.fromTo("#s1-hype span", { scale: 3.4, opacity: 0, filter: "blur(18px)", y: 60 }, { scale: 1, opacity: 1, filter: "blur(0px)", y: 0, duration: 0.3, ease: E, stagger: 0.06 }, 1.74);
+        tl.fromTo("#s1-hype span", { scale: 1.6, opacity: 0, filter: "blur(10px)", y: 50 }, { scale: 1, opacity: 1, filter: "blur(0px)", y: 0, duration: 0.6, ease: E, stagger: 0.06 }, 1.74);
         hit(1.74, 18, 12); hit(1.92, 40, 26, "rgba(255,20,30,1)", 0.8, 0.25);
         SPEED.push([1.74, 2.6, 0.85]);
-        tl.fromTo("#s1-hype", { scale: 1 }, { scale: 1.12, duration: 0.5, ease: "none" }, 1.95);
+        tl.fromTo("#s1-hype", { scale: 1 }, { scale: 1.08, duration: 0.47, ease: "none" }, 1.95);
         // zoom-through
-        tl.to(["#s1-hype", "#s1-to"], { scale: 9, opacity: 0, filter: "blur(20px)", duration: 0.3, ease: "power4.in" }, 2.42);
+        tl.to(["#s1-hype", "#s1-to"], { scale: 5, opacity: 0, filter: "blur(14px)", duration: 0.3, ease: "power2.in" }, 2.42);
 
         /* ===== S2 2.42 – 6.26 logo ===== */
-        tl.fromTo("#s2-logo-wrap", { scale: 3.2, opacity: 0, filter: "blur(24px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.5, ease: E }, 2.55);
-        tl.fromTo("#s2-ghost-r", { x: -70, y: 10 }, { x: 0, y: 0, duration: 0.7, ease: E }, 2.55);
-        tl.fromTo("#s2-ghost-c", { x: 70, y: -10 }, { x: 0, y: 0, duration: 0.7, ease: E }, 2.55);
+        tl.fromTo("#s2-logo-wrap", { scale: 1.7, opacity: 0, filter: "blur(14px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 1.0, ease: E }, 2.55);
+        tl.fromTo("#s2-ghost-r", { x: -40, y: 6 }, { x: 0, y: 0, duration: 1.0, ease: E }, 2.55);
+        tl.fromTo("#s2-ghost-c", { x: 40, y: -6 }, { x: 0, y: 0, duration: 1.0, ease: E }, 2.55);
         tl.to(["#s2-ghost-r", "#s2-ghost-c"], { opacity: 0, duration: 0.3 }, 3.3);
         hit(2.62, 38, 22, "#ffffff", 0.85, 0.3);
         SPEED.push([2.55, 3.4, 0.7]);
@@ -465,102 +459,97 @@
         tl.fromTo("#s2-sweep i", { x: 0 }, { x: 1500, duration: 0.6, ease: "power2.inOut", immediateRender: false }, 5.0);
         tl.fromTo("#s2-tag", { opacity: 0, scaleX: 1.7, y: 30 }, { opacity: 1, scaleX: 1, y: 0, duration: 0.6, ease: E }, 3.6);
         tl.fromTo("#s2-concert", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: E }, 3.9);
-        GLITCH.push([4.45, 0.12]); hit(4.45, 10, 18);
-        GLITCH.push([5.25, 0.1]); hit(5.25, 8, 14);
+        hit(4.45, 10, 18);
+        hit(5.25, 8, 14);
         // punch through
-        tl.to("#s2-logo-wrap", { scale: 6, opacity: 0, filter: "blur(22px)", duration: 0.42, ease: "power4.in" }, 5.82);
+        tl.to("#s2-logo-wrap", { scale: 3.5, opacity: 0, filter: "blur(14px)", duration: 0.42, ease: "power2.in" }, 5.82);
         tl.to(["#s2-tag", "#s2-concert", "#s2-crest"], { opacity: 0, y: 60, duration: 0.25, ease: "power2.in" }, 5.82);
         SPEED.push([5.82, 6.3, 0.9]);
 
         /* ===== S3 6.2 – 7.62 THE LINEUP ===== */
         hit(6.22, 30, 18, "#ffffff", 0.9, 0.18);
         for (let i = 0; i < 14; i++) tl.fromTo("#mr" + i, { x: i % 2 ? -900 : -100 }, { x: i % 2 ? -100 : -900, duration: 1.45, ease: "none" }, 6.2);
-        tl.fromTo("#s3-box", { scaleX: 0, rotation: -4 }, { scaleX: 1, rotation: -4, duration: 0.28, ease: E }, 6.3);
+        tl.fromTo("#s3-box", { scaleX: 0, rotation: -4 }, { scaleX: 1, rotation: -4, duration: 0.55, ease: E }, 6.3);
         slam("#s3-lineup", 6.38, 2.4, 0.3); hit(6.38, 26, 16);
         slam("#s3-the", 6.3, 0.4, 0.3);
         tl.fromTo(["#s3-lineup", "#s3-the", "#s3-box"], { y: 0 }, { y: -20, duration: 1.0, ease: "none" }, 6.6);
         // exit: everything punches up
-        tl.to(["#s3-lineup", "#s3-the", "#s3-box"], { scale: 4, opacity: 0, filter: "blur(16px)", duration: 0.25, ease: "power4.in" }, 7.38);
+        tl.to(["#s3-lineup", "#s3-the", "#s3-box"], { scale: 2.5, opacity: 0, filter: "blur(12px)", duration: 0.25, ease: "power2.in" }, 7.38);
         SPEED.push([7.3, 7.7, 0.8]);
 
         /* ===== S4 7.55 – 15.25 artists ===== */
         // camera on the lineup cutout: focus(cx, cy, s) puts source point at frame (540, fy)
         const F = (cx, cy, s, fy) => ({ x: 540 - cx * s, y: (fy || 820) - cy * s, scale: s });
         const FX = F(560, 330, 1.2), FI = F(1235, 330, 1.95, 800), FS = F(840, 760, 1.12, 860), FA = F(800, 560, 0.78, 900);
-        tl.set("#lu", F(560, 330, 2.1), 7.55);
-        tl.to("#lu", Object.assign({ duration: 0.45, ease: E }, F(560, 330, 1.3)), 7.6);
-        tl.to("#lu", Object.assign({ duration: 1.25, ease: "none" }, FX), 8.05);
-        hit(7.6, 34, 20, "#ffffff", 0.75, 0.25);
+        tl.set("#lu", F(560, 330, 1.75), 7.55);
+        tl.to("#lu", Object.assign({ duration: 1.65, ease: "power3.out" }, FX), 7.55);
+        hit(7.6, 34, 20, "#ffffff", 0.75, 0.3);
         tl.fromTo("#bt-xjx", { opacity: 0, y: 0 }, { opacity: 1, y: -260, duration: 1.9, ease: "none" }, 7.55);
-        // act 1
         const actIn = (n, t) => {
-          tl.fromTo(`#act${n} .num`, { x: -200, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: E }, t);
-          tl.fromTo(`#act${n} .rule`, { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: E }, t + 0.05);
-          tl.fromTo(`#act${n} .name`, { scale: 2.6, opacity: 0, filter: "blur(16px)", transformOrigin: "0% 50%" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.3, ease: E }, t + 0.12);
-          hit(t + 0.12, 26, 18);
-          tl.fromTo(`#act${n}`, { x: 0 }, { x: -24, duration: 1.4, ease: "none" }, t + 0.4);
+          tl.fromTo(`#act${n} .rule`, { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "expo.out" }, t);
+          tl.fromTo(`#act${n} .name`, { scale: 1.35, opacity: 0, y: 30, filter: "blur(8px)", transformOrigin: "0% 50%" }, { scale: 1, opacity: 1, y: 0, filter: "blur(0px)", duration: 0.75, ease: "expo.out" }, t + 0.08);
+          hit(t + 0.1, 20, 12);
+          tl.fromTo(`#act${n}`, { x: 0 }, { x: -24, duration: 1.3, ease: "none" }, t + 0.3);
         };
-        const actOut = (n, t, dir) => tl.to(`#act${n}`, { x: dir * 1100, opacity: 0, filter: "blur(10px)", duration: 0.28, ease: "power4.in" }, t);
+        const actOut = (n, t, dir) => tl.to(`#act${n}`, { x: dir * 700, opacity: 0, filter: "blur(8px)", duration: 0.4, ease: "power2.in" }, t);
         tl.set(["#act2", "#act3", "#bt-iqbal", "#bt-sog", "#s4-one", "#s4-one2"], { opacity: 0 }, 7.55);
-        actIn(1, 7.85);
-        // whip -> IQBAL
-        actOut(1, 9.25, -1);
-        tl.to("#lu", Object.assign({ duration: 0.34, ease: "power4.inOut" }, FI), 9.3);
-        tl.fromTo("#lu", { filter: "blur(0px)" }, { filter: "blur(18px)", duration: 0.17, ease: "power2.in", yoyo: true, repeat: 1 }, 9.3);
-        WHIP.push([9.28, 9.66]);
-        tl.to("#bt-xjx", { opacity: 0, duration: 0.15 }, 9.35);
-        tl.fromTo("#bt-iqbal", { opacity: 0, y: 0 }, { opacity: 1, y: -260, duration: 2.0, ease: "none" }, 9.45);
-        tl.set("#act2", { opacity: 1, x: 0 }, 9.6);
-        tl.to("#lu", Object.assign({ duration: 1.6, ease: "none" }, F(1235, 330, 1.82, 800)), 9.64);
-        hit(9.62, 30, 18, "rgba(255,20,30,1)", 0.5);
-        actIn(2, 9.7);
-        // whip -> SOG (down)
-        actOut(2, 11.3, 1);
-        tl.to("#lu", Object.assign({ duration: 0.34, ease: "power4.inOut" }, FS), 11.35);
-        tl.fromTo("#lu", { filter: "blur(0px)" }, { filter: "blur(18px)", duration: 0.17, ease: "power2.in", yoyo: true, repeat: 1, immediateRender: false }, 11.35);
-        WHIP.push([11.33, 11.71]);
-        tl.to("#bt-iqbal", { opacity: 0, duration: 0.15 }, 11.4);
-        tl.fromTo("#bt-sog", { opacity: 0, y: 0 }, { opacity: 1, y: -260, duration: 2.0, ease: "none" }, 11.5);
-        tl.set("#act3", { opacity: 1, x: 0 }, 11.65);
-        tl.to("#lu", Object.assign({ duration: 1.6, ease: "none" }, F(840, 760, 1.05, 860)), 11.69);
-        hit(11.67, 30, 18, "rgba(255,20,30,1)", 0.5);
-        actIn(3, 11.75);
+        actIn(1, 7.8);
+        // smooth whip -> IQBAL
+        actOut(1, 9.05, -1);
+        tl.to("#lu", Object.assign({ duration: 0.6, ease: "expo.inOut" }, FI), 9.15);
+        tl.fromTo("#lu", { filter: "blur(0px)" }, { filter: "blur(9px)", duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 1 }, 9.15);
+        WHIP.push([9.15, 9.75]);
+        tl.to("#bt-xjx", { opacity: 0, duration: 0.3 }, 9.2);
+        tl.fromTo("#bt-iqbal", { opacity: 0, y: 0 }, { opacity: 1, y: -260, duration: 2.0, ease: "none" }, 9.4);
+        tl.set("#act2", { opacity: 1, x: 0, filter: "blur(0px)" }, 9.55);
+        tl.to("#lu", Object.assign({ duration: 1.45, ease: "sine.out" }, F(1235, 330, 1.84, 800)), 9.75);
+        hit(9.7, 18, 10, "rgba(255,20,30,1)", 0.5);
+        actIn(2, 9.6);
+        // smooth whip -> SOG (down)
+        actOut(2, 11.1, 1);
+        tl.to("#lu", Object.assign({ duration: 0.6, ease: "expo.inOut" }, FS), 11.2);
+        tl.fromTo("#lu", { filter: "blur(0px)" }, { filter: "blur(9px)", duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 1, immediateRender: false }, 11.2);
+        WHIP.push([11.2, 11.8]);
+        tl.to("#bt-iqbal", { opacity: 0, duration: 0.3 }, 11.25);
+        tl.fromTo("#bt-sog", { opacity: 0, y: 0 }, { opacity: 1, y: -260, duration: 2.0, ease: "none" }, 11.45);
+        tl.set("#act3", { opacity: 1, x: 0, filter: "blur(0px)" }, 11.6);
+        tl.to("#lu", Object.assign({ duration: 1.45, ease: "sine.out" }, F(840, 760, 1.06, 860)), 11.8);
+        hit(11.75, 18, 10, "rgba(255,20,30,1)", 0.5);
+        actIn(3, 11.65);
         // pull back: everyone
-        actOut(3, 13.35, -1);
-        tl.to("#bt-sog", { opacity: 0, duration: 0.2 }, 13.35);
-        tl.to("#lu", Object.assign({ duration: 0.45, ease: "power4.inOut" }, F(800, 560, 0.72, 880)), 13.4);
-        tl.to("#lu", Object.assign({ duration: 1.4, ease: "none" }, FA), 13.85);
-        tl.to("#s4-spot", { opacity: 0.35, duration: 0.4 }, 13.4);
-        hit(13.85, 40, 24, "#ffffff", 0.8, 0.28);
-        SPEED.push([13.4, 14.2, 0.75]);
+        actOut(3, 13.2, -1);
+        tl.to("#bt-sog", { opacity: 0, duration: 0.3 }, 13.2);
+        tl.to("#lu", Object.assign({ duration: 0.8, ease: "expo.inOut" }, F(800, 560, 0.72, 880)), 13.3);
+        tl.to("#lu", Object.assign({ duration: 1.15, ease: "sine.out" }, FA), 14.1);
+        tl.to("#s4-spot", { opacity: 0.35, duration: 0.6 }, 13.3);
+        hit(13.95, 26, 14, "#ffffff", 0.7, 0.3);
+        SPEED.push([13.3, 14.5, 0.6]);
         tl.set(["#s4-one", "#s4-one2"], { opacity: 1 }, 13.85);
         slam("#s4-one", 13.85, 2.2, 0.32);
-        tl.fromTo("#s4-one2", { opacity: 0, scaleX: 1.7 }, { opacity: 1, scaleX: 1, duration: 0.5, ease: E }, 14.05);
-        GLITCH.push([14.95, 0.16]); hit(14.95, 14, 22);
-        tl.to("#cam", { scale: 1.0, duration: 0.01 }, 15.0);
+        tl.fromTo("#s4-one2", { opacity: 0, scaleX: 1.4 }, { opacity: 1, scaleX: 1, duration: 0.8, ease: E }, 14.1);
 
         /* ===== S5 15.2 – 19.7 date ===== */
         hit(15.2, 20, 14, "rgba(255,20,30,1)", 0.7, 0.2);
         tl.fromTo("#s5-when", { opacity: 0, scaleX: 1.7 }, { opacity: 1, scaleX: 1, duration: 0.5, ease: E }, 15.25);
         tl.set(["#d1", "#dd1", "#d2", "#dd2", "#d3"], { opacity: 0 }, 15.2);
         [["#d1", 15.35], ["#dd1", 15.5], ["#d2", 15.55], ["#dd2", 15.7], ["#d3", 15.75]].forEach(([s, t], i) => {
-          tl.fromTo(s, { scale: i % 2 ? 4 : 3, opacity: 0, y: i % 2 ? 0 : -40 }, { scale: 1, opacity: 1, y: 0, duration: 0.26, ease: E }, t);
+          tl.fromTo(s, { scale: i % 2 ? 1.8 : 1.5, opacity: 0, y: i % 2 ? 0 : -30, filter: "blur(8px)" }, { scale: 1, opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: E }, t);
           if (!(i % 2)) hit(t, 26, 16);
         });
         tl.fromTo("#s5-date", { scale: 1 }, { scale: 1.05, duration: 3.5, ease: "none" }, 16.0);
-        tl.fromTo("#s5-day", { x: -900, skewX: -20, opacity: 0 }, { x: 0, skewX: 0, opacity: 1, duration: 0.4, ease: E }, 16.15);
-        tl.fromTo("#s5-time", { x: 900, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: E }, 16.3);
+        tl.fromTo("#s5-day", { x: -500, skewX: -12, opacity: 0 }, { x: 0, skewX: 0, opacity: 1, duration: 0.75, ease: E }, 16.15);
+        tl.fromTo("#s5-time", { x: 500, opacity: 0 }, { x: 0, opacity: 1, duration: 0.75, ease: E }, 16.3);
         hit(16.3, 16, 10);
         tl.fromTo("#s5-line", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: E }, 16.55);
         tl.fromTo("#s5-venue1 div", { y: 150 }, { y: 0, duration: 0.45, ease: E }, 16.7);
         tl.fromTo("#s5-venue2 div", { y: 260 }, { y: 0, duration: 0.5, ease: E }, 16.88);
         hit(16.9, 22, 14);
         tl.fromTo("#s5-pin", { y: -300, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "bounce.out" }, 17.2);
-        tl.fromTo("#s5-stamp", { scale: 3.2, opacity: 0, rotation: -18 }, { scale: 1, opacity: 1, rotation: -7, duration: 0.22, ease: "power4.in" }, 17.75);
+        tl.fromTo("#s5-stamp", { scale: 1.8, opacity: 0, rotation: -14 }, { scale: 1, opacity: 1, rotation: -7, duration: 0.45, ease: "back.out(1.6)" }, 17.75);
         hit(17.97, 44, 22, "rgba(255,20,30,1)", 0.65, 0.25);
         tl.fromTo("#s5-stamp", { scale: 1 }, { scale: 1.06, duration: 0.25, ease: "power2.inOut", yoyo: true, repeat: 3, immediateRender: false }, 18.3);
-        GLITCH.push([19.0, 0.1]); hit(19.0, 10, 14);
-        tl.to("#s5 > *", { scale: 1.6, opacity: 0, filter: "blur(14px)", duration: 0.3, ease: "power4.in" }, 19.42);
+        hit(19.0, 10, 14);
+        tl.to("#s5 > *", { scale: 1.4, opacity: 0, filter: "blur(10px)", duration: 0.3, ease: "power2.in" }, 19.42);
 
         /* ===== S6a 19.6 – 23.1 seat map ===== */
         hit(19.62, 22, 14, "#ffffff", 0.7, 0.2);
@@ -575,44 +564,44 @@
         tl.set(["#so1", "#so2", "#so3", "#so4", "#so5", "#m30"], { opacity: 0 }, 19.6);
         ["#so1", "#so2", "#so3", "#so4", "#so5"].forEach((s, i) => {
           const t = 20.5 + i * 0.16;
-          tl.fromTo(s, { scale: 3.5, opacity: 0, rotation: -20 }, { scale: 1, opacity: 1, rotation: -5, duration: 0.14, ease: "power4.in" }, t);
+          tl.fromTo(s, { scale: 1.8, opacity: 0, rotation: -14 }, { scale: 1, opacity: 1, rotation: -5, duration: 0.4, ease: "back.out(1.7)" }, t);
           hit(t + 0.14, i === 4 ? 30 : 16, 10, i === 4 ? "rgba(255,20,30,1)" : null, 0.45);
         });
         tl.fromTo("#s6-st1", { x: -1000, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: E }, 21.25);
         tl.fromTo("#s6-track", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.35, ease: E }, 21.5);
-        tl.fromTo("#m30", { scale: 3, opacity: 0, rotation: -15 }, { scale: 1, opacity: 1, rotation: -4, duration: 0.2, ease: "power4.in" }, 21.6);
+        tl.fromTo("#m30", { scale: 1.8, opacity: 0, rotation: -12 }, { scale: 1, opacity: 1, rotation: -4, duration: 0.45, ease: "back.out(1.7)" }, 21.6);
         hit(21.8, 20, 12);
         const pct = { v: 100 };
         tl.fromTo("#s6-fill", { scaleX: 1 }, { scaleX: 0.3, duration: 0.9, ease: "power2.inOut" }, 21.75);
         tl.fromTo(pct, { v: 100 }, { v: 30, duration: 0.9, ease: "power2.inOut", onUpdate: () => { $("#s6-pct").textContent = Math.round(pct.v) + "% LEFT"; } }, 21.75);
         tl.fromTo(["#s6-pct", "#s6-hampir"], { opacity: 0 }, { opacity: 1, duration: 0.2 }, 21.75);
-        tl.fromTo("#s6-hampir", { opacity: 1 }, { opacity: 0.25, duration: 0.12, yoyo: true, repeat: 5, ease: "steps(1)", immediateRender: false }, 22.4);
+        tl.fromTo("#s6-hampir", { opacity: 1 }, { opacity: 0.35, duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, 22.4);
         tl.fromTo("#m30", { scale: 1 }, { scale: 1.15, duration: 0.18, yoyo: true, repeat: 5, ease: "power1.inOut", immediateRender: false }, 21.9);
-        tl.to(["#map", "#s6a-head", "#s6a-sub", "#s6-status"], { y: -1600, duration: 0.4, ease: "power4.in", stagger: 0.03 }, 22.75);
+        tl.to(["#map", "#s6a-head", "#s6a-sub", "#s6-status"], { y: -1600, duration: 0.45, ease: "power3.in", stagger: 0.03 }, 22.75);
         SPEED.push([22.85, 23.3, 0.7]);
 
         /* ===== S6b 23.0 – 26.0 prices ===== */
         slam("#s6b-head", 23.05, 2.2, 0.3); hit(23.05, 20, 12, "#ffffff", 0.5);
-        tl.fromTo("#c1", { x: 1150, skewX: -14 }, { x: 0, skewX: 0, duration: 0.42, ease: E }, 23.15);
-        tl.fromTo("#c2", { x: -1150, skewX: 14 }, { x: 0, skewX: 0, duration: 0.42, ease: E }, 23.32);
+        tl.fromTo("#c1", { x: 900, skewX: -8 }, { x: 0, skewX: 0, duration: 0.8, ease: E }, 23.15);
+        tl.fromTo("#c2", { x: -900, skewX: 8 }, { x: 0, skewX: 0, duration: 0.8, ease: E }, 23.32);
         hit(23.4, 18, 10); hit(23.58, 18, 10);
         const pr = { a: 0, b: 0 };
         tl.fromTo(pr, { a: 0 }, { a: 128, duration: 0.75, ease: "power3.out", onUpdate: () => { $("#p1").textContent = Math.round(pr.a); } }, 23.35);
         tl.fromTo(pr, { b: 0 }, { b: 88, duration: 0.75, ease: "power3.out", onUpdate: () => { $("#p2").textContent = Math.round(pr.b); } }, 23.52);
         tl.fromTo(["#c1 .price", "#c2 .price"], { scale: 1 }, { scale: 1.12, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out", stagger: 0.17 }, 24.1);
         hit(24.12, 16, 14); hit(24.29, 16, 14);
-        tl.fromTo("#c1 .tag30", { scale: 3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.18, ease: "power4.in" }, 24.35);
+        tl.fromTo("#c1 .tag30", { scale: 1.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.7)" }, 24.35);
         tl.fromTo("#s6b-pay", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.4, ease: E }, 24.5);
         tl.fromTo(["#pay1", "#pay2"], { scale: 0, rotation: -20 }, { scale: 1, rotation: 0, duration: 0.4, ease: "back.out(2.4)", stagger: 0.12 }, 24.62);
         tl.fromTo("#s6b-note", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 24.8);
-        tl.to("#s6b > *", { scale: 1.5, opacity: 0, filter: "blur(14px)", duration: 0.28, ease: "power4.in" }, 25.72);
+        tl.to("#s6b > *", { scale: 1.3, opacity: 0, filter: "blur(10px)", duration: 0.28, ease: "power2.in" }, 25.72);
 
         /* ===== S7 25.9 – 32 CTA ===== */
         hit(25.92, 36, 22, "#ffffff", 0.9, 0.25);
-        tl.fromTo("#s7-logo", { scale: 2.2, opacity: 0, filter: "blur(16px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.45, ease: E }, 25.92);
-        tl.fromTo("#s7-grab span", { scale: 3, opacity: 0, filter: "blur(14px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.24, ease: E, stagger: 0.14 }, 26.1);
+        tl.fromTo("#s7-logo", { scale: 1.5, opacity: 0, filter: "blur(10px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.9, ease: E }, 25.92);
+        tl.fromTo("#s7-grab span", { scale: 1.6, opacity: 0, filter: "blur(10px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.65, ease: E, stagger: 0.14 }, 26.1);
         [26.1, 26.24, 26.38, 26.52].forEach((t, i) => hit(t, i === 3 ? 34 : 16, i === 3 ? 22 : 12, i === 3 ? "rgba(255,20,30,1)" : null, 0.55));
-        tl.fromTo("#s7-qrcard", { scale: 0.3, opacity: 0, rotation: -12 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.5, ease: "back.out(1.6)" }, 26.75);
+        tl.fromTo("#s7-qrcard", { scale: 0.6, opacity: 0, rotation: -8 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.8, ease: "back.out(1.4)" }, 26.75);
         tl.fromTo("#bk1", { x: -140, y: -140, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 0.4, ease: E }, 26.95);
         tl.fromTo("#bk2", { x: 140, y: -140, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 0.4, ease: E }, 26.95);
         tl.fromTo("#bk3", { x: -140, y: 140, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 0.4, ease: E }, 26.95);
@@ -630,50 +619,47 @@
         tl.fromTo("#s7-spons", { opacity: 0, y: 30 }, { opacity: 0.92, y: 0, duration: 0.5, ease: E }, 28.05);
         tl.fromTo("#s7-grab", { scale: 1 }, { scale: 1.04, duration: 0.3, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 29.5);
         hit(29.5, 12, 14);
-        GLITCH.push([30.4, 0.1]); hit(30.4, 6, 12);
+        hit(30.4, 6, 12);
 
         /* ---------- per-frame fx from the impulse lists ---------- */
         const cam = $("#cam"), root = $("#root"), flash = $("#flash"), speed = $("#speed"), speedSvg = $("#speed svg"), hlines = $("#hlines"), grain = $("#grain");
         const smokes = [$("#sm1"), $("#sm2"), $("#sm3")];
-        const gbs = $$("#gbars i");
+        
         function fx(t) {
           const f = Math.floor(t * FPS + 1e-4);
-          let sh = 0, rg = 0;
-          HITS.forEach(([t0, s, r]) => { const dt = t - t0; if (dt >= 0 && dt < 1.2) { const k = Math.exp(-dt / 0.13); sh += s * k; rg += r * Math.exp(-dt / 0.16); } });
-          let gl = 0;
-          GLITCH.forEach(([t0, d]) => { if (t >= t0 && t < t0 + d) gl = 1; });
-          const jx = (rnd(f * 3 + 1) * 2 - 1) * sh + (gl ? (rnd(f + 77) * 2 - 1) * 40 : 0);
-          const jy = (rnd(f * 3 + 2) * 2 - 1) * sh * 0.8;
-          const jr = (rnd(f * 3 + 3) * 2 - 1) * sh * 0.03;
-          cam.style.transform = `translate(${jx.toFixed(1)}px, ${jy.toFixed(1)}px) rotate(${jr.toFixed(2)}deg) scale(${(1 + sh * 0.0012).toFixed(4)})` + (gl ? ` skewX(${((rnd(f + 5) * 2 - 1) * 6).toFixed(1)}deg)` : "");
-          root.style.setProperty("--rgb", (rg + (gl ? 26 : 0) + 1.2).toFixed(1));
-          // flashes
+          // smooth impacts: damped sine sway (no per-frame random jitter), soft zoom pulse, gentle chroma
+          let sx = 0, sy = 0, sr = 0, zp = 0, rg = 0;
+          HITS.forEach(([t0, s, r], i) => {
+            const dt = t - t0;
+            if (dt < 0 || dt > 1.6) return;
+            const att = Math.min(1, dt / 0.05);
+            const a = s * 0.28 * Math.exp(-dt / 0.26) * att;
+            const fq = 3.2 + rnd(i + 5) * 1.2, dir = rnd(i + 9) < 0.5 ? -1 : 1;
+            sx += dir * a * Math.sin(2 * Math.PI * fq * dt);
+            sy += a * 0.55 * Math.sin(2 * Math.PI * fq * 0.8 * dt + 1.1);
+            sr += dir * a * 0.018 * Math.sin(2 * Math.PI * fq * 0.6 * dt);
+            zp += s * 0.0011 * att * Math.exp(-dt / 0.32);
+            rg += r * 0.35 * att * Math.exp(-dt / 0.3);
+          });
+          cam.style.transform = `translate(${sx.toFixed(2)}px, ${sy.toFixed(2)}px) rotate(${sr.toFixed(3)}deg) scale(${(1 + zp).toFixed(4)})`;
+          root.style.setProperty("--rgb", rg.toFixed(2));
+          // flashes: soft, lower peak, quick ease-in
           let fo = 0, fc = "#fff";
-          FLASH.forEach(([t0, c, p, d]) => { const dt = t - t0; if (dt >= 0 && dt < 1) { const v = p * Math.exp(-dt / d) * (dt < 0.034 ? 1 : 1); if (v > fo) { fo = v; fc = c; } } });
+          FLASH.forEach(([t0, c, p, d]) => { const dt = t - t0; if (dt >= -0.05 && dt < 1.2) { const rise = dt < 0 ? (dt + 0.05) / 0.05 : 1; const v = p * 0.42 * rise * Math.exp(-Math.max(0, dt) / (d * 1.4)); if (v > fo) { fo = v; fc = c; } } });
           flash.style.opacity = fo.toFixed(3);
           flash.style.background = fc;
-          // speed lines
+          // speed lines: smooth fade + slow spin
           let sp = 0;
-          SPEED.forEach(([a, b, p]) => { if (t >= a && t <= b) { const u = (t - a) / (b - a); sp = Math.max(sp, p * Math.sin(Math.PI * Math.min(1, u * 1.3))); } });
-          speed.style.opacity = (sp * (0.75 + 0.25 * rnd(f + 11))).toFixed(3);
-          speedSvg.style.transform = `rotate(${(f * 7) % 360}deg) scale(${(1 + 0.1 * rnd(f + 3)).toFixed(3)})`;
-          // whip streaks
-          let wp = 0;
-          WHIP.forEach(([a, b]) => { if (t >= a && t <= b) wp = Math.sin(Math.PI * (t - a) / (b - a)); });
+          SPEED.forEach(([a, b, p]) => { if (t >= a && t <= b) { const u = (t - a) / (b - a); sp = Math.max(sp, p * 0.7 * Math.pow(Math.sin(Math.PI * u), 1.5)); } });
+          speed.style.opacity = sp.toFixed(3);
+          speedSvg.style.transform = `rotate(${(t * 18).toFixed(2)}deg) scale(${(1 + sp * 0.15).toFixed(3)})`;
+          // whip streaks glide across
+          let wp = 0, wx = 0;
+          WHIP.forEach(([a, b]) => { if (t >= a && t <= b) { const u = (t - a) / (b - a); wp = Math.pow(Math.sin(Math.PI * u), 2) * 0.8; wx = (u - 0.5) * 700; } });
           hlines.style.opacity = wp.toFixed(3);
-          hlines.style.transform = `translateX(${((f % 4) * 120 - 180).toFixed(0)}px)`;
-          // glitch bars
-          gbs.forEach((g, i) => {
-            if (gl) {
-              const y = rnd(f * 13 + i) * 1920, h = 6 + rnd(f * 17 + i) * 90;
-              g.style.top = y.toFixed(0) + "px"; g.style.height = h.toFixed(0) + "px";
-              g.style.background = i % 3 === 0 ? "rgba(255,30,40,.75)" : i % 3 === 1 ? "rgba(0,220,255,.45)" : "rgba(255,255,255,.55)";
-              g.style.transform = `translateX(${((rnd(f * 7 + i) * 2 - 1) * 200).toFixed(0)}px)`;
-              g.style.opacity = "1";
-            } else g.style.opacity = "0";
-          });
-          // grain + smoke drift
-          grain.style.transform = `translate(${(rnd(f + 31) * 300 - 150).toFixed(0)}px, ${(rnd(f + 61) * 300 - 150).toFixed(0)}px)`;
+          hlines.style.transform = `translateX(${wx.toFixed(1)}px)`;
+          // film grain + smoke drift
+          grain.style.transform = `translate(${(rnd(Math.floor(f / 2) + 31) * 300 - 150).toFixed(0)}px, ${(rnd(Math.floor(f / 2) + 61) * 300 - 150).toFixed(0)}px)`;
           smokes[0].style.transform = `translate(${(Math.sin(t * 0.35) * 120).toFixed(1)}px, ${(Math.cos(t * 0.27) * 40).toFixed(1)}px)`;
           smokes[1].style.transform = `translate(${(Math.cos(t * 0.3) * -140).toFixed(1)}px, ${(Math.sin(t * 0.22) * 50).toFixed(1)}px)`;
           smokes[2].style.transform = `translate(${(Math.sin(t * 0.25) * 100).toFixed(1)}px, 0px) scale(${(1 + 0.1 * Math.sin(t * 0.6)).toFixed(3)})`;
