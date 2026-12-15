@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Anton"; src: url("assets/fonts/anton-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+      @font-face { font-family: "Oswald"; src: url("assets/fonts/oswald-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+      @font-face { font-family: "Oswald"; src: url("assets/fonts/oswald-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+      @font-face { font-family: "Barlow Condensed"; src: url("assets/fonts/barlow-condensed-latin-500-italic.woff2") format("woff2"); font-weight: 500; font-style: italic; }
+      @font-face { font-family: "Barlow Condensed"; src: url("assets/fonts/barlow-condensed-latin-700-italic.woff2") format("woff2"); font-weight: 700; font-style: italic; }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #050102; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #050102; --rgb: 0; }
+      .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      .scene { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+      .abs { position: absolute; }
+      .c { position: absolute; left: 0; width: 1080px; text-align: center; }
+      .anton { font-family: "Anton", sans-serif; font-weight: 400; line-height: 1; text-transform: uppercase; }
+      .osw { font-family: "Oswald", sans-serif; font-weight: 700; text-transform: uppercase; }
+      .bar { font-family: "Barlow Condensed", sans-serif; font-style: italic; font-weight: 700; text-transform: uppercase; }
+      .silver {
+        background: linear-gradient(180deg, #ffffff 0%, #e6e6e6 40%, #8d8d8d 52%, #d4d4d4 70%, #ffffff 100%);
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+      }
+      .chroma { filter: drop-shadow(calc(var(--rgb) * 1px) 0 0 rgba(255, 20, 45, 0.9)) drop-shadow(calc(var(--rgb) * -1px) 0 0 rgba(0, 225, 255, 0.65)); }
+      .red { color: #ff1d25; }
+      .glow { text-shadow: 0 0 30px rgba(255, 30, 40, 0.65), 0 0 80px rgba(255, 0, 20, 0.35); }
+
+      /* ---------- background ---------- */
+      #bg { position: absolute; inset: 0; overflow: hidden; }
+      #bg .grad { position: absolute; inset: -200px; background: radial-gradient(ellipse 70% 55% at 50% 42%, #8e0b12 0%, #4a0408 45%, #1a0103 78%, #070001 100%); }
+      #bg .beam { position: absolute; left: 340px; top: -200px; width: 400px; height: 2300px; background: linear-gradient(90deg, transparent, rgba(255, 90, 80, 0.18) 30%, rgba(255, 150, 130, 0.28) 50%, rgba(255, 90, 80, 0.18) 70%, transparent); filter: blur(30px); }
+      #bg .streaks { position: absolute; left: 300px; top: 0; width: 480px; height: 1920px; opacity: 0.35;
+        background: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0) 0 22px, rgba(0, 0, 0, 0.5) 22px 26px, rgba(255, 120, 110, 0.12) 26px 30px, rgba(0, 0, 0, 0) 30px 48px);
+        -webkit-mask-image: linear-gradient(180deg, transparent, #000 25%, #000 60%, transparent); mask-image: linear-gradient(180deg, transparent, #000 25%, #000 60%, transparent); }
+      #bg .dots { position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(0, 0, 0, 0.55) 1.6px, transparent 2.2px); background-size: 9px 9px; opacity: 0.7; }
+      .smoke { position: absolute; border-radius: 50%; filter: blur(60px); }
+      #sm1 { left: -300px; top: 1350px; width: 1000px; height: 700px; background: radial-gradient(circle, rgba(170, 10, 20, 0.55), transparent 65%); }
+      #sm2 { left: 500px; top: 1450px; width: 1000px; height: 700px; background: radial-gradient(circle, rgba(140, 5, 15, 0.6), transparent 65%); }
+      #sm3 { left: 100px; top: -350px; width: 900px; height: 700px; background: radial-gradient(circle, rgba(200, 20, 30, 0.35), transparent 65%); }
+
+      #cam { position: absolute; inset: 0; transform-origin: 540px 960px; }
+
+      /* ---------- S1: heartbreak ---------- */
+      #s1-from { top: 610px; font-size: 150px; letter-spacing: 34px; padding-left: 34px; }
+      .hb-layer { position: absolute; inset: 0; }
+      .hb-text { position: absolute; left: 0; width: 1080px; top: 840px; text-align: center; font-size: 206px; letter-spacing: -2px; }
+      #s1-crack { position: absolute; inset: 0; }
+      #s1-to { top: 640px; font-size: 130px; letter-spacing: 20px; padding-left: 20px; color: #fff; }
+      #s1-hype { top: 780px; font-size: 440px; color: #ff1d25; }
+      #s1-hype span { display: inline-block; }
+
+      /* ---------- S2: logo ---------- */
+      #s2-crest { left: 470px; top: 330px; width: 140px; }
+      #s2-logo-wrap { position: absolute; left: 40px; top: 560px; width: 1000px; height: 500px; transform-origin: 500px 250px; }
+      #s2-logo-wrap img { position: absolute; left: 0; top: 0; width: 1000px; height: 500px; }
+      #s2-ghost-r { filter: brightness(0.9) sepia(1) saturate(9) hue-rotate(-50deg); mix-blend-mode: screen; opacity: 0.7; }
+      #s2-ghost-c { filter: brightness(0.9) sepia(1) saturate(6) hue-rotate(150deg); mix-blend-mode: screen; opacity: 0.55; }
+      #s2-sweep { position: absolute; left: 0; top: 0; width: 1000px; height: 500px; overflow: hidden;
+        -webkit-mask-image: url("assets/img/logo.png"); mask-image: url("assets/img/logo.png"); -webkit-mask-size: 1000px 500px; mask-size: 1000px 500px; mix-blend-mode: screen; }
+      #s2-sweep i { position: absolute; top: -100px; left: -400px; width: 220px; height: 700px; transform: skewX(-20deg); background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95), transparent); }
+      #s2-tag { top: 1130px; font-size: 54px; letter-spacing: 10px; color: #f1e6e6; }
+      #s2-tag b { color: #ff2a30; font-weight: 700; }
+      #s2-concert { text-transform: uppercase; top: 1250px; font-size: 40px; letter-spacing: 16px; color: rgba(255, 255, 255, 0.75); font-family: "Oswald"; font-weight: 500; }
+
+      /* ---------- S3: lineup marquee ---------- */
+      #s3-rows { position: absolute; left: -400px; top: -300px; width: 1880px; height: 2520px; transform: rotate(-12deg); }
+      .mrow { position: absolute; left: 0; white-space: nowrap; font-size: 190px; line-height: 1; }
+      .mrow.o { color: transparent; -webkit-text-stroke: 3px rgba(255, 255, 255, 0.28); }
+      .mrow.f { color: rgba(255, 29, 37, 0.42); }
+      #s3-box { position: absolute; left: 90px; top: 790px; width: 900px; height: 340px; background: #ff1d25; transform-origin: 50% 50%; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6); }
+      #s3-the { top: 690px; font-size: 90px; letter-spacing: 30px; padding-left: 30px; color: #fff; }
+      #s3-lineup { top: 800px; font-size: 300px; color: #0b0000; }
+
+      /* ---------- S4: artists ---------- */
+      .bigtxt { position: absolute; left: -200px; width: 1480px; white-space: nowrap; font-size: 330px; line-height: 0.92; color: transparent; -webkit-text-stroke: 3px rgba(255, 60, 60, 0.35); }
+      #lu { position: absolute; left: 0; top: 0; width: 1600px; height: 1120px; transform-origin: 0 0; }
+      #lu img { width: 1600px; height: 1120px; display: block; }
+      #s4-spot { position: absolute; inset: 0; background: radial-gradient(ellipse 62% 40% at 50% 40%, rgba(0, 0, 0, 0) 40%, rgba(5, 0, 0, 0.82) 100%); }
+      #s4-floor { position: absolute; left: 0; top: 1180px; width: 1080px; height: 740px; background: linear-gradient(180deg, rgba(8, 0, 1, 0) 0%, rgba(8, 0, 1, 0.88) 38%, #080001 70%); }
+      .act { position: absolute; left: 0; top: 1330px; width: 1080px; height: 520px; }
+      .act .num { position: absolute; left: 70px; top: 0; font-size: 46px; letter-spacing: 8px; color: #ff2a30; font-family: "Oswald"; font-weight: 700; }
+      .act .num i { font-style: normal; color: rgba(255, 255, 255, 0.55); }
+      .act .rule { position: absolute; left: 70px; top: 70px; width: 940px; height: 8px; background: #ff1d25; transform-origin: 0 50%; }
+      .act .name { position: absolute; left: 60px; top: 95px; font-size: 250px; }
+      .act .name.two { font-size: 150px; line-height: 0.95; }
+      .act .sub { position: absolute; left: 72px; font-size: 44px; letter-spacing: 6px; color: rgba(255, 255, 255, 0.82); }
+      #s4-one { top: 1470px; font-size: 120px; letter-spacing: 6px; }
+      #s4-one2 { top: 1610px; font-size: 64px; letter-spacing: 22px; padding-left: 22px; color: #ff2a30; }
+
+      /* ---------- S5: date ---------- */
+      #s5-when { text-transform: uppercase; top: 330px; font-size: 52px; letter-spacing: 26px; padding-left: 26px; color: rgba(255, 255, 255, 0.75); font-family: "Oswald"; font-weight: 500; }
+      #s5-date { position: absolute; left: 0; top: 430px; width: 1080px; text-align: center; font-size: 240px; white-space: nowrap; }
+      #s5-date span { display: inline-block; }
+      #s5-date .dot { color: #ff1d25; margin: 0 4px; }
+      #s5-day { position: absolute; left: 70px; top: 740px; font-size: 118px; letter-spacing: 6px; color: #fff; }
+      #s5-time { position: absolute; right: 70px; top: 752px; padding: 12px 26px 16px; background: #ff1d25; color: #fff; font-size: 92px; transform: skewX(-8deg); }
+      #s5-line { position: absolute; left: 70px; top: 930px; width: 940px; height: 6px; background: linear-gradient(90deg, #ff1d25, rgba(255, 29, 37, 0.1)); transform-origin: 0 50%; }
+      .mask { position: absolute; overflow: hidden; left: 0; width: 1080px; }
+      #s5-venue1 { top: 990px; height: 140px; }
+      #s5-venue2 { top: 1120px; height: 250px; }
+      #s5-venue1 div { font-size: 106px; color: #fff; text-align: center; width: 1080px; }
+      #s5-venue2 div { font-size: 236px; color: #ff1d25; text-align: center; width: 1080px; }
+      #s5-pin { position: absolute; left: 490px; top: 1420px; width: 100px; height: 130px; }
+      #s5-stamp { position: absolute; left: 200px; top: 1590px; width: 680px; height: 170px; border: 10px solid #ff1d25; color: #ff1d25; font-size: 128px; text-align: center; line-height: 150px; transform: rotate(-7deg); background: rgba(10, 0, 0, 0.55); }
+
+      /* ---------- S6: tickets ---------- */
+      .head { top: 210px; font-size: 140px; letter-spacing: 4px; }
+      .headsub { text-transform: uppercase; top: 370px; font-size: 44px; letter-spacing: 12px; padding-left: 12px; color: rgba(255, 255, 255, 0.7); font-family: "Oswald"; font-weight: 500; }
+      #map { position: absolute; left: 50px; top: 500px; width: 980px; height: 900px; perspective: 1400px; perspective-origin: 50% 0%; }
+      #map-in { position: absolute; inset: 0; transform-origin: 50% 0%; transform-style: preserve-3d; }
+      .tier { position: absolute; }
+      .tier .face { position: absolute; left: 0; top: 0; width: 100%; display: flex; align-items: center; justify-content: center; flex-direction: column; }
+      .tier .edge { position: absolute; left: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
+      .tier .lbl { font-family: "Anton"; color: #fff; text-shadow: 0 4px 10px rgba(0, 0, 0, 0.4); }
+      .tier .elbl { font-family: "Oswald"; font-weight: 500; font-size: 26px; letter-spacing: 3px; color: rgba(255, 255, 255, 0.85); }
+      .sold { position: absolute; padding: 4px 16px 6px; border: 5px solid #c4101a; background: #fff3f0; color: #c4101a; font-family: "Anton"; font-size: 44px; line-height: 1.05; white-space: nowrap; transform: rotate(-5deg); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4); }
+      .left30 { padding: 2px 14px 4px; border: 4px solid #fff; color: #fff; font-family: "Anton"; font-size: 40px; transform: rotate(-4deg); background: #b8000a; }
+      #s6-status { position: absolute; left: 70px; top: 1500px; width: 940px; }
+      #s6-status .st { font-size: 66px; color: #fff; }
+      #s6-status .st b { color: #ff1d25; font-weight: 400; }
+      #s6-track { position: absolute; left: 0; top: 110px; width: 940px; height: 44px; background: rgba(255, 255, 255, 0.12); border: 3px solid rgba(255, 255, 255, 0.4); }
+      #s6-fill { position: absolute; left: 0; top: 0; height: 100%; width: 100%; transform-origin: 0% 50%; background: repeating-linear-gradient(-45deg, #ff1d25 0 22px, #c20d15 22px 44px); }
+      #s6-pct { position: absolute; right: 0; top: 170px; font-size: 92px; color: #ff1d25; }
+      #s6-hampir { position: absolute; left: 0; top: 196px; font-size: 46px; letter-spacing: 4px; color: #fff; }
+
+      .card { position: absolute; left: 60px; width: 960px; height: 420px; background: linear-gradient(135deg, rgba(30, 4, 6, 0.92), rgba(12, 0, 2, 0.92)); border: 3px solid rgba(255, 255, 255, 0.22); overflow: hidden; }
+      .card .stripe { position: absolute; left: 0; top: 0; width: 22px; height: 100%; }
+      .card .chip { position: absolute; left: 60px; top: 40px; padding: 6px 18px 8px; font-family: "Anton"; font-size: 44px; color: #fff; }
+      .card .zone { position: absolute; left: 60px; top: 120px; font-family: "Anton"; font-size: 62px; color: #fff; white-space: nowrap; }
+      .card .fsz { position: absolute; left: 62px; top: 205px; font-size: 40px; letter-spacing: 5px; color: rgba(255, 255, 255, 0.7); }
+      .card .price { position: absolute; right: 50px; top: 220px; font-family: "Anton"; font-size: 190px; line-height: 1; white-space: nowrap; }
+      .card .price small { font-size: 90px; margin-right: 8px; }
+      .card .tag30 { position: absolute; left: 60px; top: 300px; }
+      #c1 { top: 470px; }
+      #c2 { top: 940px; }
+      #s6b-pay { position: absolute; left: 0; top: 1420px; width: 1080px; text-align: center; }
+      #s6b-pay .pl { font-size: 48px; letter-spacing: 6px; color: rgba(255, 255, 255, 0.92); }
+      #s6b-pay .badges { margin: 22px 0 18px; display: flex; justify-content: center; gap: 40px; }
+      #s6b-pay .badges img { height: 108px; border-radius: 14px; display: block; }
+      #s6b-note { top: 1790px; font-size: 32px; letter-spacing: 2px; color: rgba(255, 255, 255, 0.55); font-weight: 500; }
+
+      /* ---------- S7: CTA ---------- */
+      #s7-logo { position: absolute; left: 290px; top: 70px; width: 500px; height: 250px; }
+      #s7-grab { position: absolute; left: 0; top: 345px; width: 1080px; text-align: center; font-size: 150px; transform: skewX(-9deg); }
+      #s7-grab span { display: inline-block; margin: 0 14px; }
+      #s7-qrbox { position: absolute; left: 250px; top: 690px; width: 580px; height: 580px; }
+      #s7-qrcard { position: absolute; left: 40px; top: 40px; width: 500px; height: 500px; background: #fff; padding: 20px; box-shadow: 0 0 60px rgba(255, 30, 40, 0.55), 0 30px 60px rgba(0, 0, 0, 0.6); }
+      #s7-qrcard img { width: 460px; height: 460px; display: block; image-rendering: pixelated; }
+      .brk { position: absolute; width: 110px; height: 110px; border-color: #ffb400; border-style: solid; border-width: 0; }
+      #bk1 { left: 0; top: 0; border-left-width: 14px; border-top-width: 14px; }
+      #bk2 { right: 0; top: 0; border-right-width: 14px; border-top-width: 14px; }
+      #bk3 { left: 0; bottom: 0; border-left-width: 14px; border-bottom-width: 14px; }
+      #bk4 { right: 0; bottom: 0; border-right-width: 14px; border-bottom-width: 14px; }
+      #s7-laser { position: absolute; left: 30px; top: 60px; width: 520px; height: 8px; background: #ff1d25; box-shadow: 0 0 20px 6px rgba(255, 29, 37, 0.8); }
+      #s7-scan { top: 1290px; font-size: 40px; letter-spacing: 10px; padding-left: 10px; color: #ffb400; }
+      #s7-url { position: absolute; left: 110px; top: 1355px; width: 860px; height: 104px; border-radius: 52px; background: rgba(0, 0, 0, 0.55); border: 3px solid rgba(255, 255, 255, 0.35); text-align: center; font-size: 62px; line-height: 96px; color: #fff; }
+      #s7-info { top: 1500px; font-size: 56px; color: #fff; letter-spacing: 2px; }
+      #s7-info b { color: #ff1d25; font-weight: 400; margin: 0 14px; }
+      #s7-venue { top: 1575px; font-size: 48px; color: rgba(255, 255, 255, 0.9); letter-spacing: 3px; }
+      #s7-dress { top: 1650px; font-size: 30px; letter-spacing: 3px; color: rgba(255, 255, 255, 0.6); font-weight: 500; }
+      #s7-spons { position: absolute; left: 40px; top: 1745px; width: 1000px; height: 129px; opacity: 0.92; }
+
+      /* ---------- global fx ---------- */
+      #speed { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+      #speed svg { position: absolute; left: -420px; top: -0px; width: 1920px; height: 1920px; transform-origin: 960px 960px; }
+      #hlines { position: absolute; inset: 0; opacity: 0; }
+      #hlines i { position: absolute; height: 3px; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), transparent); }
+      #gbars { position: absolute; inset: 0; pointer-events: none; }
+      #gbars i { position: absolute; left: 0; width: 1080px; opacity: 0; mix-blend-mode: screen; }
+      #vig { position: absolute; inset: 0; background: radial-gradient(ellipse 75% 60% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.75) 100%); pointer-events: none; }
+      #scanl { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.13) 0 2px, transparent 2px 5px); pointer-events: none; }
+      #grain { position: absolute; left: -300px; top: -300px; width: 1680px; height: 2520px; opacity: 0.13; mix-blend-mode: overlay; pointer-events: none;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+      #flash { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+      #blackout { position: absolute; inset: 0; background: #000; opacity: 1; pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="32" data-width="1080" data-height="1920" data-fps="30">
+      <div id="bg">
+        <div class="grad"></div>
+        <div class="beam"></div>
+        <div class="streaks"></div>
+        <div id="sm3" class="smoke"></div>
+        <div class="dots"></div>
+        <div id="sm1" class="smoke"></div>
+        <div id="sm2" class="smoke"></div>
+      </div>
+
+      <div id="cam">
+        <!-- S1: FROM HEARTBREAK -> TO HYPE -->
+        <section id="s1" class="scene clip" data-start="0" data-duration="2.72" data-track-index="0">
+          <div id="s1-from" class="c anton silver chroma">From</div>
+          <div id="hb-a" class="hb-layer"><div class="hb-text anton silver chroma">Heartbreak</div></div>
+          <div id="hb-b" class="hb-layer"><div class="hb-text anton silver chroma">Heartbreak</div></div>
+          <svg id="s1-crack" width="1080" height="1920" viewBox="0 0 1080 1920">
+            <polyline id="crack-glow" fill="none" stroke="#ff2a30" stroke-width="22" stroke-linejoin="miter" opacity="0.55" style="filter: blur(8px)" />
+            <polyline id="crack-line" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="miter" />
+          </svg>
+          <div id="s1-to" class="c anton chroma">To</div>
+          <div id="s1-hype" class="c anton chroma glow"><span>H</span><span>Y</span><span>P</span><span>E</span></div>
+        </section>
+
+        <!-- S2: logo reveal -->
+        <section id="s2" class="scene clip" data-start="2.42" data-duration="3.84" data-track-index="0">
+          <img id="s2-crest" class="abs" src="assets/img/crest.png" alt="" />
+          <div id="s2-logo-wrap">
+            <img id="s2-ghost-r" src="assets/img/logo.png" alt="" />
+            <img id="s2-ghost-c" src="assets/img/logo.png" alt="" />
+            <img id="s2-logo" src="assets/img/logo.png" alt="Concert Melayar Jiwa II #REBORN" />
+            <div id="s2-sweep"><i></i></div>
+          </div>
+          <div id="s2-tag" class="c bar">“From Heartbreak <b>to Hype</b>”</div>
+          <div id="s2-concert" class="c">19.12.26 · Melaka</div>
+        </section>
+
+        <!-- S3: THE LINEUP -->
+        <section id="s3" class="scene clip" data-start="6.2" data-duration="1.42" data-track-index="0">
+          <div id="s3-rows"></div>
+          <div id="s3-box"></div>
+          <div id="s3-the" class="c anton">The</div>
+          <div id="s3-lineup" class="c anton">Lineup</div>
+        </section>
+
+        <!-- S4: artists -->
+        <section id="s4" class="scene clip" data-start="7.55" data-duration="7.7" data-track-index="0">
+          <div id="bt-xjx" class="bigtxt anton"></div>
+          <div id="bt-iqbal" class="bigtxt anton"></div>
+          <div id="bt-sog" class="bigtxt anton"></div>
+          <div id="lu"><img src="assets/img/lineup.png" alt="XJX, Iqbal, Sekumpulan Orang Gila" /></div>
+          <div id="s4-spot"></div>
+          <div id="s4-floor"></div>
+          <div id="act1" class="act">
+            <div class="num anton">01 <i>/ 03</i></div>
+            <div class="rule"></div>
+            <div class="name anton silver chroma">XJX</div>
+          </div>
+          <div id="act2" class="act">
+            <div class="num anton">02 <i>/ 03</i></div>
+            <div class="rule"></div>
+            <div class="name anton silver chroma">IQBAL</div>
+          </div>
+          <div id="act3" class="act">
+            <div class="num anton">03 <i>/ 03</i></div>
+            <div class="rule"></div>
+            <div class="name two anton silver chroma">Sekumpulan<br />Orang Gila</div>
+          </div>
+          <div id="s4-one" class="c anton silver chroma">One Night Only</div>
+          <div id="s4-one2" class="c anton">3 Acts · 1 Stage</div>
+        </section>
+
+        <!-- S5: date & venue -->
+        <section id="s5" class="scene clip" data-start="15.2" data-duration="4.5" data-track-index="0">
+          <div id="s5-when" class="c">Save The Date</div>
+          <div id="s5-date" class="anton chroma"><span id="d1" class="silver">19</span><span id="dd1" class="dot">.</span><span id="d2" class="silver">12</span><span id="dd2" class="dot">.</span><span id="d3" class="silver">26</span></div>
+          <div id="s5-day" class="anton">Saturday</div>
+          <div id="s5-time" class="anton">8:00 PM</div>
+          <div id="s5-line"></div>
+          <div id="s5-venue1" class="mask"><div class="anton">Panggung Bangsawan</div></div>
+          <div id="s5-venue2" class="mask"><div class="anton glow">Melaka</div></div>
+          <svg id="s5-pin" viewBox="0 0 100 130"><path d="M50 4C25 4 6 23 6 47c0 32 44 78 44 78s44-46 44-78C94 23 75 4 50 4z" fill="#ff1d25" /><circle cx="50" cy="46" r="17" fill="#160002" /></svg>
+          <div id="s5-stamp" class="anton">Sabtu Ini!</div>
+        </section>
+
+        <!-- S6a: seat map -->
+        <section id="s6a" class="scene clip" data-start="19.6" data-duration="3.5" data-track-index="0">
+          <div id="s6a-head" class="c head anton silver chroma">Ticket Update</div>
+          <div id="s6a-sub" class="c headsub">Ground Floor · Upper Floor</div>
+          <div id="map"><div id="map-in"></div></div>
+          <div id="s6-status">
+            <div id="s6-st1" class="st anton">Upper Floor — <b>Sold Out</b></div>
+            <div id="s6-track"><div id="s6-fill"></div></div>
+            <div id="s6-hampir" class="anton">MMH 1 · Hampir Habis!</div>
+            <div id="s6-pct" class="anton">100% LEFT</div>
+          </div>
+        </section>
+
+        <!-- S6b: prices -->
+        <section id="s6b" class="scene clip" data-start="23.0" data-duration="3.0" data-track-index="0">
+          <div id="s6b-head" class="c head anton silver chroma">Ticket Price</div>
+          <div id="c1" class="card">
+            <div class="stripe" style="background: #ff1d25"></div>
+            <div class="chip" style="background: #ff1d25">MMH 1</div>
+            <div class="zone">Mana Mungkin Hentikan</div>
+            <div class="fsz bar">Free Standing Zone</div>
+            <div class="tag30 left30">30% Left</div>
+            <div class="price" style="color: #ff2a30"><small>RM</small><span id="p1">128</span></div>
+          </div>
+          <div id="c2" class="card">
+            <div class="stripe" style="background: #ff8a24"></div>
+            <div class="chip" style="background: #ff8a24">BASTM</div>
+            <div class="zone" style="font-size: 56px">Bila Aku Sudah Tiada Memories</div>
+            <div class="fsz bar">Free Standing Zone</div>
+            <div class="price" style="color: #ff9a3a"><small>RM</small><span id="p2">88</span></div>
+          </div>
+          <div id="s6b-pay">
+            <div class="pl bar">Payments via</div>
+            <div class="badges"><img id="pay1" src="assets/img/pay-atome.png" alt="atome" /><img id="pay2" src="assets/img/pay-spay.png" alt="SPayLater" /></div>
+            <div class="pl bar">Are now accepted</div>
+          </div>
+          <div id="s6b-note" class="c bar">Ticket price excludes ticket handling fees &amp; processing charges</div>
+        </section>
+
+        <!-- S7: CTA -->
+        <section id="s7" class="scene clip" data-start="25.9" data-duration="6.1" data-track-index="0">
+          <img id="s7-logo" src="assets/img/logo.png" alt="Melayar Jiwa II" />
+          <div id="s7-grab" class="anton chroma"><span class="silver">Grab</span><span class="silver">Your</span><br /><span style="color: #ff1d25">Tickets</span><span class="silver">Now!</span></div>
+          <div id="s7-qrbox">
+            <div id="s7-qrcard"><img src="assets/img/qr.svg" alt="QR: ilassotickets.com/melayarjiwa2" /></div>
+            <div id="s7-laser"></div>
+            <div id="bk1" class="brk"></div><div id="bk2" class="brk"></div><div id="bk3" class="brk"></div><div id="bk4" class="brk"></div>
+          </div>
+          <div id="s7-scan" class="c anton">Scan &amp; Grab</div>
+          <div id="s7-url" class="osw">www.ilassotickets.com</div>
+          <div id="s7-info" class="c anton">19.12.26<b>|</b>Saturday<b>|</b>8:00 PM</div>
+          <div id="s7-venue" class="c anton">Panggung Bangsawan Melaka</div>
+          <div id="s7-dress" class="c bar">Dresscode: Melayar Jiwa, Hujan, SOG &amp; Local Bands&amp;Brands</div>
+          <img id="s7-spons" src="assets/img/sponsors.png" alt="" />
+        </section>
+      </div>
+
+      <div id="speed"><svg viewBox="0 0 1920 1920"><g id="speed-g"></g></svg></div>
+      <div id="hlines"></div>
+      <div id="gbars"></div>
+      <div id="vig"></div>
+      <div id="scanl"></div>
+      <div id="grain"></div>
+      <div id="flash"></div>
+      <div id="blackout"></div>
+    </div>
+
+    <script>
+      (function () {
+        const D = 32;
+        const FPS = 30;
+        const $ = (s) => document.querySelector(s);
+        const $$ = (s) => Array.from(document.querySelectorAll(s));
+        const rnd = (i) => { const x = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); };
+
+        /* ---------- generated decor ---------- */
+        // crack across HEARTBREAK, and the two clip halves that shatter apart
+        const CR = [[-20, 1010], [120, 975], [210, 1018], [330, 948], [455, 992], [548, 925], [668, 980], [770, 918], [880, 968], [990, 930], [1100, 945]];
+        const crackStr = CR.map((p) => p.join(",")).join(" ");
+        $("#crack-line").setAttribute("points", crackStr);
+        $("#crack-glow").setAttribute("points", crackStr);
+        const top = "polygon(0px 0px, 1080px 0px, " + CR.slice().reverse().map((p) => p[0] + "px " + p[1] + "px").join(", ") + ")";
+        const bot = "polygon(" + CR.map((p) => p[0] + "px " + p[1] + "px").join(", ") + ", 1080px 1920px, 0px 1920px)";
+        $("#hb-a").style.clipPath = top;
+        $("#hb-b").style.clipPath = bot;
+        let crackLen = 0;
+        for (let i = 1; i < CR.length; i++) crackLen += Math.hypot(CR[i][0] - CR[i - 1][0], CR[i][1] - CR[i - 1][1]);
+        ["#crack-line", "#crack-glow"].forEach((s) => { $(s).style.strokeDasharray = crackLen; $(s).style.strokeDashoffset = crackLen; });
+
+        // speed lines
+        let sl = "";
+        for (let i = 0; i < 90; i++) {
+          const a = rnd(i) * Math.PI * 2, w = 0.004 + rnd(i + 300) * 0.012, r0 = 380 + rnd(i + 600) * 260, r1 = 1500;
+          const p = (ang, r) => (960 + Math.cos(ang) * r).toFixed(1) + "," + (960 + Math.sin(ang) * r).toFixed(1);
+          sl += `<polygon points="${p(a, r0)} ${p(a - w, r1)} ${p(a + w, r1)}" fill="rgba(255,255,255,${(0.25 + rnd(i + 900) * 0.55).toFixed(2)})"/>`;
+        }
+        $("#speed-g").innerHTML = sl;
+
+        // horizontal whip streaks
+        let hl = "";
+        for (let i = 0; i < 26; i++) hl += `<i style="left:${(-200 + rnd(i + 50) * 900).toFixed(0)}px;top:${(rnd(i + 70) * 1920).toFixed(0)}px;width:${(300 + rnd(i + 90) * 700).toFixed(0)}px;opacity:${(0.3 + rnd(i + 110) * 0.7).toFixed(2)}"></i>`;
+        $("#hlines").innerHTML = hl;
+
+        // glitch bars
+        let gb = "";
+        const GB = 7;
+        for (let i = 0; i < GB; i++) gb += `<i id="gb${i}"></i>`;
+        $("#gbars").innerHTML = gb;
+
+        // marquee rows
+        const words = ["XJX • IQBAL • SEKUMPULAN ORANG GILA • ", "MELAYAR JIWA II • #REBORN • ", "LIVE IN MELAKA • 19.12.26 • "];
+        let rows = "";
+        for (let i = 0; i < 14; i++) rows += `<div class="mrow anton ${i % 3 === 1 ? "f" : "o"}" id="mr${i}" style="top:${i * 180}px">${words[i % 3].repeat(4)}</div>`;
+        $("#s3-rows").innerHTML = rows;
+
+        // giant outline names behind the artists
+        const fillBig = (id, w) => { let h = ""; for (let i = 0; i < 9; i++) h += `<div style="margin-left:${(i % 2) * -180}px">${(w + " ").repeat(5)}</div>`; $(id).innerHTML = h; };
+        fillBig("#bt-xjx", "XJX");
+        fillBig("#bt-iqbal", "IQBAL");
+        fillBig("#bt-sog", "SOG");
+
+        // seat map (trapezoids, extruded edge)
+        const MW = 980;
+        const tiers = [
+          // id, top, topW, botW, h, color, edgeH, edgeColor, label, labelSize, edgeLabel, cx offset
+          ["t-stage", 0, 560, 620, 62, "#ececec", 14, "#8c8c8c", "STAGE", 42, "", 0],
+          ["t-mmh", 84, 640, 770, 170, "#ff1d1d", 16, "#9a0d10", "MMH 1", 84, "", 0],
+          ["t-bastm", 274, 780, 900, 150, "#ff8a2a", 34, "#b9561d", "BASTM", 80, "GROUND FLOOR", 0],
+          ["t-u1", 500, 350, 380, 74, "#d6c47a", 16, "#9a8b4c", "", 0, "", -220],
+          ["t-u2", 500, 350, 380, 74, "#d6c47a", 16, "#9a8b4c", "", 0, "", 220],
+          ["t-u3", 602, 400, 430, 76, "#d6c47a", 16, "#9a8b4c", "", 0, "", -245],
+          ["t-u4", 602, 400, 430, 76, "#d6c47a", 16, "#9a8b4c", "", 0, "", 245],
+          ["t-u5", 706, 900, 980, 92, "#d6c47a", 36, "#9a8b4c", "", 0, "UPPER FLOOR", 0],
+        ];
+        let mh = "";
+        tiers.forEach((t) => {
+          const [id, tp, tw, bw, h, col, eh, ecol, lbl, ls, el, cx] = t;
+          const left = (MW - bw) / 2 + cx, d = (bw - tw) / 2;
+          const face = `clip-path:polygon(${d}px 0, ${bw - d}px 0, ${bw}px ${h}px, 0 ${h}px);background:${col};height:${h}px;`;
+          mh += `<div class="tier" id="${id}" style="left:${left}px;top:${tp}px;width:${bw}px;height:${h + eh}px">` +
+            `<div class="edge" style="top:${h}px;height:${eh}px;background:${ecol}">${el ? `<span class="elbl">${el}</span>` : ""}</div>` +
+            `<div class="face" style="${face}">${lbl ? `<span class="lbl" style="font-size:${ls}px;${id === "t-stage" ? "color:#555;text-shadow:none" : ""}${id === "t-mmh" ? "margin-top:-52px" : ""}">${lbl}</span>` : ""}</div></div>`;
+        });
+        // stamps
+        const stamps = [["so1", 500, -220], ["so2", 500, 220], ["so3", 602, -245], ["so4", 602, 245], ["so5", 714, 0]];
+        stamps.forEach(([id, tp, cx]) => { mh += `<div class="sold" id="${id}" style="left:${MW / 2 + cx - 105}px;top:${tp + 8}px">SOLD OUT</div>`; });
+        mh += `<div class="left30" id="m30" style="position:absolute;left:${MW / 2 - 92}px;top:${84 + 116}px">30% LEFT</div>`;
+        $("#map-in").innerHTML = mh;
+
+        /* ---------- impulse fx (shake / rgb split / flashes / glitches) ---------- */
+        const HITS = []; // [t, shake px, rgb px]
+        const FLASH = []; // [t, color, peak, decay]
+        const GLITCH = []; // [t, dur]
+        const SPEED = []; // [t0, t1, peak]
+        const WHIP = []; // [t0, t1]
+        const hit = (t, s, r, fc, fp, fd) => { HITS.push([t, s, r]); if (fc) FLASH.push([t, fc, fp, fd || 0.22]); };
+
+        const tl = gsap.timeline({ paused: true });
+        const E = "expo.out";
+        const slam = (sel, t, s0, d, extra) => tl.fromTo(sel, Object.assign({ scale: s0, opacity: 0, filter: "blur(14px)" }, extra && extra.from), Object.assign({ scale: 1, opacity: 1, filter: "blur(0px)", duration: d || 0.32, ease: E }, extra && extra.to), t);
+
+        /* ===== S1 0 – 2.72 ===== */
+        tl.fromTo("#blackout", { opacity: 1 }, { opacity: 0, duration: 0.5, ease: "power2.out" }, 0.05);
+        tl.fromTo("#bg", { opacity: 0.35 }, { opacity: 1, duration: 2.0, ease: "power1.in" }, 0);
+        slam("#s1-from", 0.12, 2.2, 0.3); hit(0.12, 10, 6);
+        tl.fromTo(["#hb-a .hb-text", "#hb-b .hb-text"], { scale: 1.9, opacity: 0, filter: "blur(16px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.32, ease: E }, 0.42);
+        hit(0.42, 24, 14, "rgba(255,20,30,1)", 0.55);
+        tl.fromTo(["#hb-a", "#hb-b", "#s1-from"], { scale: 1 }, { scale: 1.07, duration: 1.0, ease: "none" }, 0.5);
+        tl.to(["#crack-line", "#crack-glow"], { strokeDashoffset: 0, duration: 0.42, ease: "power3.in" }, 0.95);
+        hit(1.2, 8, 4);
+        hit(1.37, 14, 8);
+        // shatter
+        tl.to("#hb-a", { x: -150, y: -260, rotation: -9, opacity: 0, duration: 0.55, ease: "power3.out" }, 1.45);
+        tl.to("#hb-b", { x: 160, y: 280, rotation: 8, opacity: 0, duration: 0.55, ease: "power3.out" }, 1.45);
+        tl.to("#s1-from", { y: -420, opacity: 0, duration: 0.4, ease: "power3.out" }, 1.45);
+        tl.to("#s1-crack", { opacity: 0, duration: 0.2 }, 1.47);
+        hit(1.45, 46, 26, "#ffffff", 0.95, 0.2);
+        GLITCH.push([1.45, 0.16]);
+        slam("#s1-to", 1.55, 2.6, 0.26); hit(1.55, 12, 8);
+        tl.fromTo("#s1-hype span", { scale: 3.4, opacity: 0, filter: "blur(18px)", y: 60 }, { scale: 1, opacity: 1, filter: "blur(0px)", y: 0, duration: 0.3, ease: E, stagger: 0.06 }, 1.74);
+        hit(1.74, 18, 12); hit(1.92, 40, 26, "rgba(255,20,30,1)", 0.8, 0.25);
+        SPEED.push([1.74, 2.6, 0.85]);
+        tl.fromTo("#s1-hype", { scale: 1 }, { scale: 1.12, duration: 0.5, ease: "none" }, 1.95);
+        // zoom-through
+        tl.to(["#s1-hype", "#s1-to"], { scale: 9, opacity: 0, filter: "blur(20px)", duration: 0.3, ease: "power4.in" }, 2.42);
+
+        /* ===== S2 2.42 – 6.26 logo ===== */
+        tl.fromTo("#s2-logo-wrap", { scale: 3.2, opacity: 0, filter: "blur(24px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.5, ease: E }, 2.55);
+        tl.fromTo("#s2-ghost-r", { x: -70, y: 10 }, { x: 0, y: 0, duration: 0.7, ease: E }, 2.55);
+        tl.fromTo("#s2-ghost-c", { x: 70, y: -10 }, { x: 0, y: 0, duration: 0.7, ease: E }, 2.55);
+        tl.to(["#s2-ghost-r", "#s2-ghost-c"], { opacity: 0, duration: 0.3 }, 3.3);
+        hit(2.62, 38, 22, "#ffffff", 0.85, 0.3);
+        SPEED.push([2.55, 3.4, 0.7]);
+        tl.fromTo("#s2-logo-wrap", { y: 0 }, { y: -30, duration: 3.0, ease: "none" }, 3.0);
+        tl.fromTo("#s2-crest", { opacity: 0, y: -40, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(2)" }, 3.05);
+        tl.fromTo("#s2-sweep i", { x: 0 }, { x: 1500, duration: 0.7, ease: "power2.inOut" }, 3.35);
+        tl.fromTo("#s2-sweep i", { x: 0 }, { x: 1500, duration: 0.6, ease: "power2.inOut", immediateRender: false }, 5.0);
+        tl.fromTo("#s2-tag", { opacity: 0, scaleX: 1.7, y: 30 }, { opacity: 1, scaleX: 1, y: 0, duration: 0.6, ease: E }, 3.6);
+        tl.fromTo("#s2-concert", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: E }, 3.9);
+        GLITCH.push([4.45, 0.12]); hit(4.45, 10, 18);
+        GLITCH.push([5.25, 0.1]); hit(5.25, 8, 14);
+        // punch through
+        tl.to("#s2-logo-wrap", { scale: 6, opacity: 0, filter: "blur(22px)", duration: 0.42, ease: "power4.in" }, 5.82);
+        tl.to(["#s2-tag", "#s2-concert", "#s2-crest"], { opacity: 0, y: 60, duration: 0.25, ease: "power2.in" }, 5.82);
+        SPEED.push([5.82, 6.3, 0.9]);
+
+        /* ===== S3 6.2 – 7.62 THE LINEUP ===== */
+        hit(6.22, 30, 18, "#ffffff", 0.9, 0.18);
+        for (let i = 0; i < 14; i++) tl.fromTo("#mr" + i, { x: i % 2 ? -900 : -100 }, { x: i % 2 ? -100 : -900, duration: 1.45, ease: "none" }, 6.2);
+        tl.fromTo("#s3-box", { scaleX: 0, rotation: -4 }, { scaleX: 1, rotation: -4, duration: 0.28, ease: E }, 6.3);
+        slam("#s3-lineup", 6.38, 2.4, 0.3); hit(6.38, 26, 16);
+        slam("#s3-the", 6.3, 0.4, 0.3);
+        tl.fromTo(["#s3-lineup", "#s3-the", "#s3-box"], { y: 0 }, { y: -20, duration: 1.0, ease: "none" }, 6.6);
+        // exit: everything punches up
+        tl.to(["#s3-lineup", "#s3-the", "#s3-box"], { scale: 4, opacity: 0, filter: "blur(16px)", duration: 0.25, ease: "power4.in" }, 7.38);
+        SPEED.push([7.3, 7.7, 0.8]);
+
+        /* ===== S4 7.55 – 15.25 artists ===== */
+        // camera on the lineup cutout: focus(cx, cy, s) puts source point at frame (540, fy)
+        const F = (cx, cy, s, fy) => ({ x: 540 - cx * s, y: (fy || 820) - cy * s, scale: s });
+        const FX = F(560, 330, 1.2), FI = F(1235, 330, 1.95, 800), FS = F(840, 760, 1.12, 860), FA = F(800, 560, 0.78, 900);
+        tl.set("#lu", F(560, 330, 2.1), 7.55);
+        tl.to("#lu", Object.assign({ duration: 0.45, ease: E }, F(560, 330, 1.3)), 7.6);
+        tl.to("#lu", Object.assign({ duration: 1.25, ease: "none" }, FX), 8.05);
+        hit(7.6, 34, 20, "#ffffff", 0.75, 0.25);
+        tl.fromTo("#bt-xjx", { opacity: 0, y: 0 }, { opacity: 1, y: -260, duration: 1.9, ease: "none" }, 7.55);
+        // act 1
+        const actIn = (n, t) => {
+          tl.fromTo(`#act${n} .num`, { x: -200, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: E }, t);
+          tl.fromTo(`#act${n} .rule`, { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: E }, t + 0.05);
+          tl.fromTo(`#act${n} .name`, { scale: 2.6, opacity: 0, filter: "blur(16px)", transformOrigin: "0% 50%" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.3, ease: E }, t + 0.12);
+          hit(t + 0.12, 26, 18);
+          tl.fromTo(`#act${n}`, { x: 0 }, { x: -24, duration: 1.4, ease: "none" }, t + 0.4);
+        };
+        const actOut = (n, t, dir) => tl.to(`#act${n}`, { x: dir * 1100, opacity: 0, filter: "blur(10px)", duration: 0.28, ease: "power4.in" }, t);
+        tl.set(["#act2", "#act3", "#bt-iqbal", "#bt-sog", "#s4-one", "#s4-one2"], { opacity: 0 }, 7.55);
+        actIn(1, 7.85);
+        // whip -> IQBAL
+        actOut(1, 9.25, -1);
+        tl.to("#lu", Object.assign({ duration: 0.34, ease: "power4.inOut" }, FI), 9.3);
+        tl.fromTo("#lu", { filter: "blur(0px)" }, { filter: "blur(18px)", duration: 0.17, ease: "power2.in", yoyo: true, repeat: 1 }, 9.3);
+        WHIP.push([9.28, 9.66]);
+        tl.to("#bt-xjx", { opacity: 0, duration: 0.15 }, 9.35);
+        tl.fromTo("#bt-iqbal", { opacity: 0, y: 0 }, { opacity: 1, y: -260, duration: 2.0, ease: "none" }, 9.45);
+        tl.set("#act2", { opacity: 1, x: 0 }, 9.6);
+        tl.to("#lu", Object.assign({ duration: 1.6, ease: "none" }, F(1235, 330, 1.82, 800)), 9.64);
+        hit(9.62, 30, 18, "rgba(255,20,30,1)", 0.5);
+        actIn(2, 9.7);
+        // whip -> SOG (down)
+        actOut(2, 11.3, 1);
+        tl.to("#lu", Object.assign({ duration: 0.34, ease: "power4.inOut" }, FS), 11.35);
+        tl.fromTo("#lu", { filter: "blur(0px)" }, { filter: "blur(18px)", duration: 0.17, ease: "power2.in", yoyo: true, repeat: 1, immediateRender: false }, 11.35);
+        WHIP.push([11.33, 11.71]);
+        tl.to("#bt-iqbal", { opacity: 0, duration: 0.15 }, 11.4);
+        tl.fromTo("#bt-sog", { opacity: 0, y: 0 }, { opacity: 1, y: -260, duration: 2.0, ease: "none" }, 11.5);
+        tl.set("#act3", { opacity: 1, x: 0 }, 11.65);
+        tl.to("#lu", Object.assign({ duration: 1.6, ease: "none" }, F(840, 760, 1.05, 860)), 11.69);
+        hit(11.67, 30, 18, "rgba(255,20,30,1)", 0.5);
+        actIn(3, 11.75);
+        // pull back: everyone
+        actOut(3, 13.35, -1);
+        tl.to("#bt-sog", { opacity: 0, duration: 0.2 }, 13.35);
+        tl.to("#lu", Object.assign({ duration: 0.45, ease: "power4.inOut" }, F(800, 560, 0.72, 880)), 13.4);
+        tl.to("#lu", Object.assign({ duration: 1.4, ease: "none" }, FA), 13.85);
+        tl.to("#s4-spot", { opacity: 0.35, duration: 0.4 }, 13.4);
+        hit(13.85, 40, 24, "#ffffff", 0.8, 0.28);
+        SPEED.push([13.4, 14.2, 0.75]);
+        tl.set(["#s4-one", "#s4-one2"], { opacity: 1 }, 13.85);
+        slam("#s4-one", 13.85, 2.2, 0.32);
+        tl.fromTo("#s4-one2", { opacity: 0, scaleX: 1.7 }, { opacity: 1, scaleX: 1, duration: 0.5, ease: E }, 14.05);
+        GLITCH.push([14.95, 0.16]); hit(14.95, 14, 22);
+        tl.to("#cam", { scale: 1.0, duration: 0.01 }, 15.0);
+
+        /* ===== S5 15.2 – 19.7 date ===== */
+        hit(15.2, 20, 14, "rgba(255,20,30,1)", 0.7, 0.2);
+        tl.fromTo("#s5-when", { opacity: 0, scaleX: 1.7 }, { opacity: 1, scaleX: 1, duration: 0.5, ease: E }, 15.25);
+        tl.set(["#d1", "#dd1", "#d2", "#dd2", "#d3"], { opacity: 0 }, 15.2);
+        [["#d1", 15.35], ["#dd1", 15.5], ["#d2", 15.55], ["#dd2", 15.7], ["#d3", 15.75]].forEach(([s, t], i) => {
+          tl.fromTo(s, { scale: i % 2 ? 4 : 3, opacity: 0, y: i % 2 ? 0 : -40 }, { scale: 1, opacity: 1, y: 0, duration: 0.26, ease: E }, t);
+          if (!(i % 2)) hit(t, 26, 16);
+        });
+        tl.fromTo("#s5-date", { scale: 1 }, { scale: 1.05, duration: 3.5, ease: "none" }, 16.0);
+        tl.fromTo("#s5-day", { x: -900, skewX: -20, opacity: 0 }, { x: 0, skewX: 0, opacity: 1, duration: 0.4, ease: E }, 16.15);
+        tl.fromTo("#s5-time", { x: 900, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: E }, 16.3);
+        hit(16.3, 16, 10);
+        tl.fromTo("#s5-line", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: E }, 16.55);
+        tl.fromTo("#s5-venue1 div", { y: 150 }, { y: 0, duration: 0.45, ease: E }, 16.7);
+        tl.fromTo("#s5-venue2 div", { y: 260 }, { y: 0, duration: 0.5, ease: E }, 16.88);
+        hit(16.9, 22, 14);
+        tl.fromTo("#s5-pin", { y: -300, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "bounce.out" }, 17.2);
+        tl.fromTo("#s5-stamp", { scale: 3.2, opacity: 0, rotation: -18 }, { scale: 1, opacity: 1, rotation: -7, duration: 0.22, ease: "power4.in" }, 17.75);
+        hit(17.97, 44, 22, "rgba(255,20,30,1)", 0.65, 0.25);
+        tl.fromTo("#s5-stamp", { scale: 1 }, { scale: 1.06, duration: 0.25, ease: "power2.inOut", yoyo: true, repeat: 3, immediateRender: false }, 18.3);
+        GLITCH.push([19.0, 0.1]); hit(19.0, 10, 14);
+        tl.to("#s5 > *", { scale: 1.6, opacity: 0, filter: "blur(14px)", duration: 0.3, ease: "power4.in" }, 19.42);
+
+        /* ===== S6a 19.6 – 23.1 seat map ===== */
+        hit(19.62, 22, 14, "#ffffff", 0.7, 0.2);
+        slam("#s6a-head", 19.65, 2.2, 0.3);
+        tl.fromTo("#s6a-sub", { opacity: 0, scaleX: 1.7 }, { opacity: 1, scaleX: 1, duration: 0.5, ease: E }, 19.85);
+        tl.fromTo("#map-in", { rotationX: 58, y: 120, opacity: 0 }, { rotationX: 18, y: 0, opacity: 1, duration: 0.7, ease: E }, 19.7);
+        tl.fromTo("#map-in", { rotationX: 18 }, { rotationX: 10, duration: 2.6, ease: "none", immediateRender: false }, 20.4);
+        ["#t-stage", "#t-mmh", "#t-bastm", "#t-u1", "#t-u2", "#t-u3", "#t-u4", "#t-u5"].forEach((s, i) => {
+          tl.fromTo(s, { y: 160, opacity: 0, scale: 0.85 }, { y: 0, opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, 19.75 + i * 0.07);
+        });
+        hit(20.0, 12, 6);
+        tl.set(["#so1", "#so2", "#so3", "#so4", "#so5", "#m30"], { opacity: 0 }, 19.6);
+        ["#so1", "#so2", "#so3", "#so4", "#so5"].forEach((s, i) => {
+          const t = 20.5 + i * 0.16;
+          tl.fromTo(s, { scale: 3.5, opacity: 0, rotation: -20 }, { scale: 1, opacity: 1, rotation: -5, duration: 0.14, ease: "power4.in" }, t);
+          hit(t + 0.14, i === 4 ? 30 : 16, 10, i === 4 ? "rgba(255,20,30,1)" : null, 0.45);
+        });
+        tl.fromTo("#s6-st1", { x: -1000, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: E }, 21.25);
+        tl.fromTo("#s6-track", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.35, ease: E }, 21.5);
+        tl.fromTo("#m30", { scale: 3, opacity: 0, rotation: -15 }, { scale: 1, opacity: 1, rotation: -4, duration: 0.2, ease: "power4.in" }, 21.6);
+        hit(21.8, 20, 12);
+        const pct = { v: 100 };
+        tl.fromTo("#s6-fill", { scaleX: 1 }, { scaleX: 0.3, duration: 0.9, ease: "power2.inOut" }, 21.75);
+        tl.fromTo(pct, { v: 100 }, { v: 30, duration: 0.9, ease: "power2.inOut", onUpdate: () => { $("#s6-pct").textContent = Math.round(pct.v) + "% LEFT"; } }, 21.75);
+        tl.fromTo(["#s6-pct", "#s6-hampir"], { opacity: 0 }, { opacity: 1, duration: 0.2 }, 21.75);
+        tl.fromTo("#s6-hampir", { opacity: 1 }, { opacity: 0.25, duration: 0.12, yoyo: true, repeat: 5, ease: "steps(1)", immediateRender: false }, 22.4);
+        tl.fromTo("#m30", { scale: 1 }, { scale: 1.15, duration: 0.18, yoyo: true, repeat: 5, ease: "power1.inOut", immediateRender: false }, 21.9);
+        tl.to(["#map", "#s6a-head", "#s6a-sub", "#s6-status"], { y: -1600, duration: 0.4, ease: "power4.in", stagger: 0.03 }, 22.75);
+        SPEED.push([22.85, 23.3, 0.7]);
+
+        /* ===== S6b 23.0 – 26.0 prices ===== */
+        slam("#s6b-head", 23.05, 2.2, 0.3); hit(23.05, 20, 12, "#ffffff", 0.5);
+        tl.fromTo("#c1", { x: 1150, skewX: -14 }, { x: 0, skewX: 0, duration: 0.42, ease: E }, 23.15);
+        tl.fromTo("#c2", { x: -1150, skewX: 14 }, { x: 0, skewX: 0, duration: 0.42, ease: E }, 23.32);
+        hit(23.4, 18, 10); hit(23.58, 18, 10);
+        const pr = { a: 0, b: 0 };
+        tl.fromTo(pr, { a: 0 }, { a: 128, duration: 0.75, ease: "power3.out", onUpdate: () => { $("#p1").textContent = Math.round(pr.a); } }, 23.35);
+        tl.fromTo(pr, { b: 0 }, { b: 88, duration: 0.75, ease: "power3.out", onUpdate: () => { $("#p2").textContent = Math.round(pr.b); } }, 23.52);
+        tl.fromTo(["#c1 .price", "#c2 .price"], { scale: 1 }, { scale: 1.12, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out", stagger: 0.17 }, 24.1);
+        hit(24.12, 16, 14); hit(24.29, 16, 14);
+        tl.fromTo("#c1 .tag30", { scale: 3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.18, ease: "power4.in" }, 24.35);
+        tl.fromTo("#s6b-pay", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.4, ease: E }, 24.5);
+        tl.fromTo(["#pay1", "#pay2"], { scale: 0, rotation: -20 }, { scale: 1, rotation: 0, duration: 0.4, ease: "back.out(2.4)", stagger: 0.12 }, 24.62);
+        tl.fromTo("#s6b-note", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 24.8);
+        tl.to("#s6b > *", { scale: 1.5, opacity: 0, filter: "blur(14px)", duration: 0.28, ease: "power4.in" }, 25.72);
+
+        /* ===== S7 25.9 – 32 CTA ===== */
+        hit(25.92, 36, 22, "#ffffff", 0.9, 0.25);
+        tl.fromTo("#s7-logo", { scale: 2.2, opacity: 0, filter: "blur(16px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.45, ease: E }, 25.92);
+        tl.fromTo("#s7-grab span", { scale: 3, opacity: 0, filter: "blur(14px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.24, ease: E, stagger: 0.14 }, 26.1);
+        [26.1, 26.24, 26.38, 26.52].forEach((t, i) => hit(t, i === 3 ? 34 : 16, i === 3 ? 22 : 12, i === 3 ? "rgba(255,20,30,1)" : null, 0.55));
+        tl.fromTo("#s7-qrcard", { scale: 0.3, opacity: 0, rotation: -12 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.5, ease: "back.out(1.6)" }, 26.75);
+        tl.fromTo("#bk1", { x: -140, y: -140, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 0.4, ease: E }, 26.95);
+        tl.fromTo("#bk2", { x: 140, y: -140, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 0.4, ease: E }, 26.95);
+        tl.fromTo("#bk3", { x: -140, y: 140, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 0.4, ease: E }, 26.95);
+        tl.fromTo("#bk4", { x: 140, y: 140, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 0.4, ease: E }, 26.95);
+        hit(27.0, 14, 8);
+        tl.fromTo(".brk", { scale: 1 }, { scale: 1.07, duration: 0.45, yoyo: true, repeat: 9, ease: "sine.inOut", immediateRender: false }, 27.4);
+        tl.set("#s7-laser", { opacity: 0 }, 25.9);
+        tl.set("#s7-laser", { opacity: 1 }, 27.3);
+        tl.fromTo("#s7-laser", { y: 0 }, { y: 450, duration: 0.9, ease: "sine.inOut", yoyo: true, repeat: 4 }, 27.3);
+        tl.fromTo("#s7-scan", { opacity: 0, scaleX: 1.7 }, { opacity: 1, scaleX: 1, duration: 0.4, ease: E }, 27.2);
+        tl.fromTo("#s7-url", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.4, ease: E }, 27.35);
+        tl.fromTo("#s7-info", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: E }, 27.55);
+        tl.fromTo("#s7-venue", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: E }, 27.7);
+        tl.fromTo("#s7-dress", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 27.9);
+        tl.fromTo("#s7-spons", { opacity: 0, y: 30 }, { opacity: 0.92, y: 0, duration: 0.5, ease: E }, 28.05);
+        tl.fromTo("#s7-grab", { scale: 1 }, { scale: 1.04, duration: 0.3, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 29.5);
+        hit(29.5, 12, 14);
+        GLITCH.push([30.4, 0.1]); hit(30.4, 6, 12);
+
+        /* ---------- per-frame fx from the impulse lists ---------- */
+        const cam = $("#cam"), root = $("#root"), flash = $("#flash"), speed = $("#speed"), speedSvg = $("#speed svg"), hlines = $("#hlines"), grain = $("#grain");
+        const smokes = [$("#sm1"), $("#sm2"), $("#sm3")];
+        const gbs = $$("#gbars i");
+        function fx(t) {
+          const f = Math.floor(t * FPS + 1e-4);
+          let sh = 0, rg = 0;
+          HITS.forEach(([t0, s, r]) => { const dt = t - t0; if (dt >= 0 && dt < 1.2) { const k = Math.exp(-dt / 0.13); sh += s * k; rg += r * Math.exp(-dt / 0.16); } });
+          let gl = 0;
+          GLITCH.forEach(([t0, d]) => { if (t >= t0 && t < t0 + d) gl = 1; });
+          const jx = (rnd(f * 3 + 1) * 2 - 1) * sh + (gl ? (rnd(f + 77) * 2 - 1) * 40 : 0);
+          const jy = (rnd(f * 3 + 2) * 2 - 1) * sh * 0.8;
+          const jr = (rnd(f * 3 + 3) * 2 - 1) * sh * 0.03;
+          cam.style.transform = `translate(${jx.toFixed(1)}px, ${jy.toFixed(1)}px) rotate(${jr.toFixed(2)}deg) scale(${(1 + sh * 0.0012).toFixed(4)})` + (gl ? ` skewX(${((rnd(f + 5) * 2 - 1) * 6).toFixed(1)}deg)` : "");
+          root.style.setProperty("--rgb", (rg + (gl ? 26 : 0) + 1.2).toFixed(1));
+          // flashes
+          let fo = 0, fc = "#fff";
+          FLASH.forEach(([t0, c, p, d]) => { const dt = t - t0; if (dt >= 0 && dt < 1) { const v = p * Math.exp(-dt / d) * (dt < 0.034 ? 1 : 1); if (v > fo) { fo = v; fc = c; } } });
+          flash.style.opacity = fo.toFixed(3);
+          flash.style.background = fc;
+          // speed lines
+          let sp = 0;
+          SPEED.forEach(([a, b, p]) => { if (t >= a && t <= b) { const u = (t - a) / (b - a); sp = Math.max(sp, p * Math.sin(Math.PI * Math.min(1, u * 1.3))); } });
+          speed.style.opacity = (sp * (0.75 + 0.25 * rnd(f + 11))).toFixed(3);
+          speedSvg.style.transform = `rotate(${(f * 7) % 360}deg) scale(${(1 + 0.1 * rnd(f + 3)).toFixed(3)})`;
+          // whip streaks
+          let wp = 0;
+          WHIP.forEach(([a, b]) => { if (t >= a && t <= b) wp = Math.sin(Math.PI * (t - a) / (b - a)); });
+          hlines.style.opacity = wp.toFixed(3);
+          hlines.style.transform = `translateX(${((f % 4) * 120 - 180).toFixed(0)}px)`;
+          // glitch bars
+          gbs.forEach((g, i) => {
+            if (gl) {
+              const y = rnd(f * 13 + i) * 1920, h = 6 + rnd(f * 17 + i) * 90;
+              g.style.top = y.toFixed(0) + "px"; g.style.height = h.toFixed(0) + "px";
+              g.style.background = i % 3 === 0 ? "rgba(255,30,40,.75)" : i % 3 === 1 ? "rgba(0,220,255,.45)" : "rgba(255,255,255,.55)";
+              g.style.transform = `translateX(${((rnd(f * 7 + i) * 2 - 1) * 200).toFixed(0)}px)`;
+              g.style.opacity = "1";
+            } else g.style.opacity = "0";
+          });
+          // grain + smoke drift
+          grain.style.transform = `translate(${(rnd(f + 31) * 300 - 150).toFixed(0)}px, ${(rnd(f + 61) * 300 - 150).toFixed(0)}px)`;
+          smokes[0].style.transform = `translate(${(Math.sin(t * 0.35) * 120).toFixed(1)}px, ${(Math.cos(t * 0.27) * 40).toFixed(1)}px)`;
+          smokes[1].style.transform = `translate(${(Math.cos(t * 0.3) * -140).toFixed(1)}px, ${(Math.sin(t * 0.22) * 50).toFixed(1)}px)`;
+          smokes[2].style.transform = `translate(${(Math.sin(t * 0.25) * 100).toFixed(1)}px, 0px) scale(${(1 + 0.1 * Math.sin(t * 0.6)).toFixed(3)})`;
+        }
+        const clock = { t: 0 };
+        tl.to(clock, { t: D, duration: D, ease: "none", onUpdate: () => fx(clock.t) }, 0);
+        fx(0);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = tl;
+      })();
+    </script>
+  </body>
+</html>
