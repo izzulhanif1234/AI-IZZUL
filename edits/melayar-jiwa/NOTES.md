@@ -1,6 +1,6 @@
 # Concert Melayar Jiwa II #REBORN — Promo (9:16)
 
-Hype motion-graphics promo for the concert, 1080x1920, 32 s. Current: **v2, 60 fps** (`final/MelayarJiwa2-Promo-v2-1080x1920-60fps.mp4`).
+Hype motion-graphics promo for the concert, 1080x1920, 32 s. Current: **v3, 60 fps, no shake** (`final/MelayarJiwa2-Promo-v3-1080x1920-60fps.mp4`).
 **No music, no sound effects** (the render has no audio track).
 
 Build: `cd hf && npm run render` (or `npx --yes hyperframes@0.8.155 render -q delivery -o ../final/<name>.mp4`).
@@ -35,3 +35,6 @@ shake / RGB split / flashes / glitch bars / speed lines are driven from the `HIT
 - Impacts are a damped sine sway + soft zoom pulse (no per-frame random shake), no glitch bars,
   slams use smaller scale/blur over 0.6–0.8 s, whips 0.6 s expo.inOut with light blur, flashes at a fraction of the v1 strength.
 - Rendered at 60 fps (`--fps 60`). The scan line fades out at 30.75 s so the QR scans cleanly at the end.
+
+## v3
+- Camera shake removed entirely (no sway, no zoom jolt); impacts only drive a light chroma accent and the soft flashes.
