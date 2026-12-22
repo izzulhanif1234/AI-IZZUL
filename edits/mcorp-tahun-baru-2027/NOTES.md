@@ -24,3 +24,9 @@ Source: Drive folder "UCAPAN TAHUN BARU DATUK KPE", one DJI 4K take (53.5 s). Fi
   through FluidSynth + FluidR3_GM, SFX from `../mcorp-ulasan/hf/assets/sfx`, ducking, -14 LUFS).
 - Render: `npm run render` in `hf/`.
 - Logo: cropped from "TVET MCORP.png" on Drive (5376 px), split by colour into stripes/arrow/word layers.
+
+## v2 (final look)
+- Drone footage of the MCORP HQ (D51, D52, D56), graded with `look.cube`; owner's OK needed before broadcast.
+- `plate.py START END K` (run from a scratch dir with `rvm.onnx`, `v2/look.cube`, `proj/assets/video/speech.mp4`) makes the graded, background-softened plate and alpha; joined into `plate.mp4`, `matte2.webm` (2027 shot) and `matte3.webm` (wishes shot). These videos are git-ignored.
+- Audio is speech + original score only; no sound effects.
+- Render: `hyperframes render -w 4 -f 30 --crf 17 --max-bitrate 14M`
