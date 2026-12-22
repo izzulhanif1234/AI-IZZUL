@@ -1,0 +1,9 @@
+{
+  "name": "mcorp-tahun-baru-2027",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "npx --yes hyperframes@0.10.60 check",
+    "render": "npx --yes hyperframes@0.10.60 render"
+  }
+}

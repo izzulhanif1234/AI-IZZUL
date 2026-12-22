@@ -1,0 +1,26 @@
+# MCORP: Perutusan Tahun Baru 2027 (16:9, 62 s)
+
+Speaker: YBhg. Datuk Saiful Hazwa bin Kipli, Ketua Pegawai Eksekutif MCORP (wording given by the user).
+Uses the corporate MCORP / Perbadanan Melaka logo only. Not related to MCORP Estimate.
+
+Source: Drive folder "UCAPAN TAHUN BARU DATUK KPE", one DJI 4K take (53.5 s). Film time = source time + 4.25.
+
+| Film time | Section | On screen |
+|---|---|---|
+| 0-5.6 | Intro | 2026 rolls to 2027 over a Melaka skyline, fireworks, "Selamat Tahun Baru" |
+| 5.6-10 | Salam | name card 7.0-13.4 |
+| 10-19 | Ucapan | "2027" + "Selamat / Tahun Baru" behind him (matte) |
+| 19-31 | Penghargaan | Warga kerja MCORP, Kumpulan syarikat, Rakan strategik |
+| 31-43.5 | Hala tuju | rising bars: pelaburan, peluang pekerjaan, pembangunan ekonomi -> Manfaat untuk rakyat Melaka |
+| 43.5-51 | Doa | greeting-card layout: Kesihatan, Rezeki, Kebahagiaan |
+| 51-55.9 | Penutup | "Selamat Tahun Baru 2027", confetti |
+| 55.9-62 | Ending | MCORP logo assembles: stripes, arrow, wordmark |
+
+## Rebuild
+- `hf/assets/video/` is git-ignored. `speech.mp4`: source from 1.35 s, 51.2 s, 2880x1620, 30 fps, H.264
+  (`eq=contrast=1.05:saturation=1.05:gamma=0.98`). `matte.webm`: RobustVideoMatting (mobilenetv3 onnx,
+  downsample 0.3) of speech.mp4 4.0-13.7 s, VP9 with alpha.
+- Audio: `python3 build_audio.py SOURCE.mp4 WORKDIR` writes `hf/assets/audio/mix.wav` (speech cleanup, original score
+  through FluidSynth + FluidR3_GM, SFX from `../mcorp-ulasan/hf/assets/sfx`, ducking, -14 LUFS).
+- Render: `npm run render` in `hf/`.
+- Logo: cropped from "TVET MCORP.png" on Drive (5376 px), split by colour into stripes/arrow/word layers.
