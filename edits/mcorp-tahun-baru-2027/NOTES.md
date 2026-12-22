@@ -45,10 +45,6 @@ Source: Drive folder "UCAPAN TAHUN BARU DATUK KPE", one DJI 4K take (53.5 s). Fi
 - 2027 behind him runs 11.15-16.9 s. Logo ending is built from pieces cut out of the logo PNGs (stripes, letters) so each can move; it settles upright on the last frame.
 
 ## v8
-- Blurred scenes inside the bars, all MCORP's own material, cross-fading (`b1/b2/b3.mp4`, 506 px wide, blur 2.4):
-  - b1 investment: three photos of the German investors' meeting at Invest Melaka
-  - b2 jobs: German Technology Park drone stills and its groundbreaking photo
-  - b3 economy: Melaka Halal Hub drone (mcorp.gov.my video, 3.3-5.2 s, cropped clear of logo and captions), then the Melaka Inland Port signing photo
-  - photos move with a slow zoom; the GTP drone shots are preview stills because Drive's download quota was used up. Swap in the real clips when it resets.
-- Still awaiting approval; not rendered. `bars3d/` (3D miniatures) was an earlier try and is unused.
-- Bars sink one after another at 42.4-43.6 s instead of cutting out.
+- Same as v7 (plain glass bars) except the bars' exit: labels slip away, then the bars sink into the table one after another, right to left, 41.95-43.5 s. They used to cut out at 43.6 s.
+- `.ed` is a bright lip that only shows during the exit; it hides the dotted seam under the moving top.
+- Tried and dropped: scenes inside the bars (stock, 3D miniatures, MCORP project photos). See git history.
