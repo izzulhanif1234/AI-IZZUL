@@ -50,6 +50,8 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: #05070
 
 .ws { left: 1130px; top: 545px; white-space: nowrap; transform-origin: 0 50%; will-change: transform, filter; } .ws b, .li b { color: transparent; -webkit-background-clip: text; background-clip: text; background-image: linear-gradient(100deg, #aeb9d8 0%, #e9edf8 30%, #ffffff 46%, #ffffff 52%, #e9edf8 60%, #d5dcef 100%) !important; background-size: 260% 100%; }
 .ws b { display: block; font-size: 98px; line-height: 1.16; font-weight: 800; letter-spacing: -.03em; padding-right: 12px; } .ws span { display: block; font-size: 38px; font-weight: 600; color: #dfe4f3; }
+#dust i { position: absolute; border-radius: 50%; background: #e6ecff; }
+.ws .ul { position: absolute; left: 4px; right: 12px; bottom: -20px; height: 3px; transform-origin: 0 50%; background: linear-gradient(90deg, rgba(255,255,255,.12) 0%, rgba(255,255,255,.5) 40%, #fff 50%, rgba(255,255,255,.5) 60%, rgba(255,255,255,.12) 100%); background-size: 300% 100%; box-shadow: 0 0 14px rgba(190,206,255,.5); }
 #beam { left: 700px; top: -300px; width: 520px; height: 1700px; background: linear-gradient(to right, rgba(190,206,255,0), rgba(205,217,255,.2) 50%, rgba(190,206,255,0)); filter: blur(46px); transform: rotate(18deg); mix-blend-mode: screen; }
 #end1 { left: 0; right: 0; top: 150px; text-align: center; font-size: 122px; font-weight: 850; letter-spacing: -.035em; line-height: 1.2; color: transparent; background-image: linear-gradient(to bottom, #ffffff 38%, #b4bedb 100%); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 6px 26px rgba(3,6,18,.7)); }
 #eshade { background: rgba(5,9,26,.5); }
@@ -62,7 +64,7 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: #05070
     <div class="cam" id="cam3"><div id="yr" class="abs"><span class="l">20</span><span class="r">27</span></div></div>
     <div class="cam" id="cam2"><video id="v-matte" class="clip" data-hf-media-start-basis="local" src="assets/video/matte2.webm" data-start="10.1" data-duration="9" data-media-start="0" data-track-index="1" muted playsinline></video></div>
     <div id="sl" class="fill"></div><div id="sr" class="fill"></div><div id="sr2" class="fill"></div><div id="beam" class="abs"></div>
-    <div id="E" class="fill"><div class="abs ws" id="w1"><b>Kesihatan</b><span>yang baik</span></div><div class="abs ws" id="w2"><b>Rezeki</b><span>yang berkat</span></div><div class="abs ws" id="w3b"><b>Kebahagiaan</b><span>buat anda sekeluarga</span></div></div>
+    <div id="dust" class="fill" aria-hidden="true"></div><div id="E" class="fill"><div class="abs ws" id="w1"><b>Kesihatan</b><span>yang baik</span><div class="ul"></div></div><div class="abs ws" id="w2"><b>Rezeki</b><span>yang berkat</span><div class="ul"></div></div><div class="abs ws" id="w3b"><b>Kebahagiaan</b><span>buat anda sekeluarga</span><div class="ul"></div></div></div>
     <div class="cam" id="cam4"><video id="v-matte3" class="clip" data-hf-media-start-basis="local" src="assets/video/matte3.webm" data-start="43.6" data-duration="7.6" data-media-start="0" data-track-index="1" muted playsinline></video></div>
   </div>
   <div id="dA" class="fill dr" data-layout-allow-overflow><video id="v-dA" class="clip" data-hf-media-start-basis="local" src="assets/video/dA.mp4" data-start="0" data-duration="2.4" data-media-start="0" data-track-index="2" muted playsinline></video></div>
@@ -105,7 +107,11 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: #05070
   // shots, crop [x,y,w] in 4K source pixels -> hard cuts with a slow push
   const T=(c)=>({scale:3840/c[2],x:-c[0]*1920/c[2],y:-c[1]*1920/c[2]}), shot=(a,b,c0,c1)=>tl.fromTo("#cam,#cam2,#cam3,#cam4",T(c0),{...T(c1),duration:b-a,ease:"none",immediateRender:false},a);
   shot(5.6,10.1,[480,96,3000],[520,100,2920]); shot(10.1,19.1,[0,0,3840],[90,30,3660]); shot(19.1,28.9,[0,40,2860],[0,40,2700]);
-  shot(35.85,43.6,[980,40,2860],[1100,40,2740]); shot(43.6,51.2,[1160,60,2300],[1190,60,2180]); shot(51.2,53,[400,20,3040],[430,24,2980]);
+  shot(35.85,43.6,[980,40,2860],[1100,40,2740]); 
+  const F=(w)=>T([1980-.356*w,563-.2187*w,w]), CAMS="#cam,#cam2,#cam3,#cam4";
+  tl.fromTo(CAMS,F(2380),{...F(2310),duration:2.75,ease:"none",immediateRender:false},43.6);
+  [[46.35,2210],[47.55,2110],[48.75,2010]].forEach(([t,w])=>tl.to(CAMS,{...F(w),duration:1.2,ease:"power2.inOut"},t)); tl.to(CAMS,{...F(1985),duration:1.25,ease:"sine.out"},49.95);
+   shot(51.2,53,[400,20,3040],[430,24,2980]);
   // drone
   tl.set("#dA",{autoAlpha:1},0);tl.set("#dA",{autoAlpha:0},2.4);cut("#dB",2.4,5.7);cut("#dC",28.9,31.65);cut("#dD",31.65,35.85);gsap.set("#dE",{autoAlpha:0});tl.fromTo("#dE",{autoAlpha:0},{autoAlpha:1,duration:.4,ease:"sine.inOut",immediateRender:false},52.9);tl.set("#dE",{autoAlpha:0},56.75);
   ["#dA,0,2.4","#dB,2.4,3.4","#dC,28.9,2.8","#dD,31.65,4.2","#dE,52.9,3.9"].forEach(v=>{const[s,a,d]=v.split(",");tl.fromTo(s,{scale:1},{scale:1.035,duration:+d,ease:"none",immediateRender:false},+a);});
@@ -120,7 +126,7 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: #05070
   tl.fromTo("#yr",{opacity:0,scale:.93,filter:"blur(16px)"},{opacity:1,scale:1,filter:"blur(1.2px)",duration:1.5,ease:"expo.out"},11.15);tl.fromTo("#yr span",{backgroundPosition:"100% 0"},{backgroundPosition:"0% 0",duration:7.4,ease:"sine.inOut"},11.15);tl.to("#yr",{opacity:0,duration:.45,ease:"sine.in"},18.6);tl.set("#cam2,#cam3",{autoAlpha:0},19.08);
   // appreciation
   cut("#C",19.2,28.9);tl.fromTo("#sl",{opacity:0},{opacity:1,duration:.9,ease:"sine.out"},19.3);tl.set("#sl",{opacity:0},28.9);tl.fromTo("#C .h",{opacity:0},{opacity:1,duration:.9},20.5);
-  [[1,22],[2,23.7],[3,25.5]].forEach(([n,t],i,A)=>{const e=`#i${n} b`;tl.fromTo("#n"+n,{scaleX:0},{scaleX:1,duration:1.1,ease:"expo.out"},t-.1);tl.fromTo(e,{x:-70,opacity:0,filter:"blur(14px)"},{x:0,opacity:1,filter:"blur(0px)",duration:1.1,ease:"expo.out"},t);tl.fromTo(e,{backgroundPosition:"100% 0"},{backgroundPosition:"0% 0",duration:1.8,ease:"sine.inOut"},t+.1);if(A[i+1])tl.to(e,{opacity:.5,duration:.7,ease:"sine.inOut"},A[i+1][1]-.1);tl.to(e,{opacity:1,duration:.6,ease:"sine.inOut"},27);});
+  [[1,22],[2,23.7],[3,25.5]].forEach(([n,t],i,A)=>{const e=`#i${n} b`;tl.fromTo("#n"+n,{scaleX:0},{scaleX:1,duration:1.1,ease:"expo.out"},t-.1);tl.fromTo(e,{x:-70,opacity:0,filter:"blur(14px)"},{x:0,opacity:1,filter:"blur(0px)",duration:1.1,ease:"expo.out"},t);tl.fromTo(e,{scaleX:1.1,transformOrigin:"0 50%"},{scaleX:1,duration:1.3,ease:"expo.out"},t);tl.fromTo(e,{backgroundPosition:"100% 0"},{backgroundPosition:"0% 0",duration:1.8,ease:"sine.inOut"},t+.1);if(A[i+1])tl.to(e,{opacity:.5,duration:.7,ease:"sine.inOut"},A[i+1][1]-.1);tl.to(e,{opacity:1,duration:.6,ease:"sine.inOut"},27);});
   // growth
   cut("#D",35.9,43.6);tl.set("#sr",{opacity:0},0);tl.set("#sr",{opacity:1},35.85);
   [[1,36.3],[2,37.9],[3,39.35]].forEach(([n,t])=>{tl.set("#b"+n,{visibility:"hidden"},0);tl.set("#b"+n,{visibility:"visible"},t);const h=[210,340,490][n-1];tl.fromTo("#b"+n,{height:4},{height:h,duration:1.5,ease:"expo.out"},t);tl.fromTo("#l"+n,{opacity:0,y:h*.35},{opacity:1,y:0,duration:1.4,ease:"expo.out"},t+.1);});
@@ -132,10 +138,17 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: #05070
   W.forEach(([w,t],i)=>{
     tl.fromTo(w,{x:-430,y:0,scale:1.16,opacity:0,filter:"blur(20px)"},{x:0,scale:1,filter:"blur(0px)",duration:1.05,ease:"expo.out"},t); tl.to(w,{opacity:1,duration:.3,ease:"sine.out"},t);
     tl.fromTo(w+" b",{backgroundPosition:"100% 0"},{backgroundPosition:"0% 0",duration:1.7,ease:"sine.inOut"},t+.1);
+    tl.fromTo(w+" b",{scaleX:1.14,transformOrigin:"0 50%"},{scaleX:1,duration:1.25,ease:"expo.out"},t);
+    tl.fromTo(w+" .ul",{scaleX:0},{scaleX:1,duration:.9,ease:"expo.out"},t+.25); tl.fromTo(w+" .ul",{backgroundPosition:"100% 0"},{backgroundPosition:"0% 0",duration:1.5,ease:"sine.inOut"},t+.25); tl.to(w+" .ul",{opacity:0,duration:.35},i<2?W[i+1][1]-.5:50.6);
     tl.fromTo(w+" span",{opacity:0,x:-30},{opacity:1,x:0,duration:.8,ease:"expo.out"},t+.3);
     for(let k=1;i+k<3;k++) tl.to(w,{y:P[k][0],scale:P[k][1],opacity:k==1?.6:.42,filter:`blur(${k==1?3:5}px)`,duration:.85,ease:"power3.inOut"},W[i+k][1]-.5);
     if(i<2) tl.to(w,{opacity:1,filter:"blur(0px)",duration:.75,ease:"sine.inOut"},50.05);
   });
+  // fine dust in the light, between the room and the Datuk
+  let sd=7; const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;
+  for(let k=0;k<46;k++){const e=document.createElement("i"),z=rn(),d=1.6+z*z*6;e.style.cssText=`left:${820+rn()*1100}px;top:${rn()*1080}px;width:${d}px;height:${d}px;filter:blur(${(z*2).toFixed(1)}px)`;q("#dust").appendChild(e);
+    tl.fromTo(e,{x:0,y:0},{x:(rn()-.3)*150*(.4+z),y:-(50+rn()*150)*(.4+z),duration:7.6,ease:"none"},43.6);tl.fromTo(e,{opacity:0},{opacity:.12+rn()*.38,duration:1.6+rn()*1.8,ease:"sine.inOut",yoyo:true,repeat:1},43.7+rn()*3.4);}
+  tl.set("#dust",{autoAlpha:0},0);tl.set("#dust",{autoAlpha:1},43.6);tl.set("#dust",{autoAlpha:0},51.18);
   tl.fromTo("#E",{x:0},{x:-26,duration:7.6,ease:"none"},43.6);
   tl.set("#beam",{opacity:0},0);[46.4,47.6,48.8].forEach(t=>{tl.fromTo("#beam",{x:-250,opacity:0},{x:950,duration:1.9,ease:"sine.inOut",immediateRender:false},t);tl.to("#beam",{opacity:1,duration:.35},t+.05);tl.to("#beam",{opacity:0,duration:.4},t+.75);});
   // close

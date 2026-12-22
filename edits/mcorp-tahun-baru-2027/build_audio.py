@@ -75,7 +75,8 @@ def boom(at, g, pan):                          # synthesised firework: thump + c
     x = th * .8 + ns + cr; put(fx, np.stack([x * (1 - pan), x * (1 + pan)], 1) * .5, at, g)
 for f_, at, g_ in [("whoosh-cinematic", 1.2, .2), ("impact-bass-2", 2.38, .32), ("whoosh-cinematic", 10.6, .10), ("whoosh-cinematic", 35.7, .10), ("impact-bass-1", 57.0, .22)]:
     put(fx, load(SFX / f"{f_}.mp3"), at, g_)
-mix = sp + mu + fx; mix = np.tanh(mix * 1.02) if np.abs(mix).max() > 1 else mix
+mix = sp + mu;   # no sound effects (client request)
+mix = np.tanh(mix * 1.02) if np.abs(mix).max() > 1 else mix
 sf.write(W / "raw.wav", mix, SR); out = HERE / "hf/assets/audio/mix.wav"
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", W / "raw.wav", "-af", "loudnorm=I=-14:TP=-1.2:LRA=11", "-ar", "48000", "-c:a", "pcm_s16le", out], check=True)
 for nme, x, r in (("speech", sp, slice(int(20 * SR), int(50 * SR))), ("music under speech", mu, slice(int(20 * SR), int(50 * SR))), ("intro", mix, slice(0, 5 * SR))): print(nme, "rms dB", round(20 * np.log10(np.sqrt((x[r] ** 2).mean())), 1))
