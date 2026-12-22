@@ -1,4 +1,4 @@
-# MCORP: Perutusan Tahun Baru 2027 (16:9, 62 s)
+# MCORP: Ucapan Tahun Baru 2027 (16:9, 62 s)
 
 Speaker: YBhg. Datuk Saiful Hazwa bin Kipli, Ketua Pegawai Eksekutif MCORP (wording given by the user).
 Uses the corporate MCORP / Perbadanan Melaka logo only. Not related to MCORP Estimate.
