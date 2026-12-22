@@ -79,6 +79,6 @@ if __name__=="__main__":
                 if k:
                     q.append(tuple(np.frombuffer(v,np.uint8).reshape(H,W,3) for v in(x,y))+(ez((t-k[0])/k[1]),))
                     if len(q)==8:flush()
-                else:flush();o.stdin.write(x if any(c[0]-3<t<c[0] for c in WIN) else y)
+                else:flush();o.stdin.write(x if any(c[0]-.2<t<c[0] for c in WIN) else y)
             flush()
         o.stdin.close();o.wait()
