@@ -36,3 +36,7 @@ Source: Drive folder "UCAPAN TAHUN BARU DATUK KPE", one DJI 4K take (53.5 s). Fi
 ## v5
 - `platew.mp4` = `plate.mp4` at 1080p with the room mirrored and softened 330 px past each side and 60 px below, so side shades can stay light.
 - Diamond-glass cuts: render `hf/` twice (`const CUT = +1` -> A.mp4, `-1` -> B.mp4, `--crf 10`), then `python3 glass.py film A.mp4 B.mp4 OUT.mp4`. Windows are set in `WIN` (glass.py) and `K1..K4` (index.html) and must match.
+
+## v6
+- Roof drone shots replaced: `dC2.mp4` = D52 from 10.5 s (2.8 s, slowed 1.4x), `dD2.mp4` = D52 from 0.1 s (4.5 s, slowed 1.3x), both through `look.cube` at 1080p.
+- `segment.py` re-renders only a changed stretch of the film; splice into the A/B layers, then run `glass.py`.
