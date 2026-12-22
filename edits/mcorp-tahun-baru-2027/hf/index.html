@@ -120,7 +120,7 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: #05070
   tl.set("#cam2,#cam3",{autoAlpha:0},0);tl.set("#cam2,#cam3",{autoAlpha:1},10.15);show("#dim",10.7,18.6,1.1,.45);
   tl.fromTo("#yr",{opacity:0,scale:.93,filter:"blur(16px)"},{opacity:1,scale:1,filter:"blur(1.2px)",duration:1.5,ease:"expo.out"},11.15);tl.fromTo("#yr span",{backgroundPosition:"100% 0"},{backgroundPosition:"0% 0",duration:7.4,ease:"sine.inOut"},11.15);tl.to("#yr",{opacity:0,duration:.45,ease:"sine.in"},18.6);tl.set("#cam2,#cam3",{autoAlpha:0},19.08);
   // appreciation
-  cut("#C",19.2,28.9);tl.fromTo("#sl",{opacity:0},{opacity:1,duration:.9,ease:"sine.out"},19.3);tl.set("#sl",{opacity:0},28.9);tl.fromTo("#C .h",{opacity:0},{opacity:1,duration:.9},20.5);
+  cut("#C",19.2,28.9);tl.set("#sl",{opacity:0},0);tl.set("#sl",{opacity:1},19.1);tl.set("#sl",{opacity:0},28.9);tl.fromTo("#C .h",{opacity:0},{opacity:1,duration:.9},20.5);
   [[1,21.9,23.5],[2,23.7,25.35],[3,25.5,0]].forEach(([n,t,o])=>{const e=`#i${n} b`;tl.fromTo(e,{y:34,opacity:0,filter:"blur(14px)"},{y:0,opacity:1,filter:"blur(0px)",duration:.9,ease:"expo.out"},t);tl.fromTo(e,{backgroundPosition:"100% 0"},{backgroundPosition:"0% 0",duration:1.8,ease:"sine.inOut"},t+.1);if(o)tl.to(e,{opacity:0,y:-22,filter:"blur(8px)",duration:.24,ease:"sine.in"},o-.04);});
   // growth
   cut("#D",35.9,43.6);tl.set("#sr2",{opacity:0},0);tl.set("#sr2",{opacity:1},35.85);
