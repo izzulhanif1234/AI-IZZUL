@@ -30,12 +30,12 @@ for b, c in enumerate(seq):
         note(0, root + 12, b, 0, 3.8, 70 if big else 50)
     if 9 <= b <= 16 or 19 <= b <= 23:         # pizzicato pulse
         for i in range(8): note(3, tri[i % 3] - (12 if i % 2 == 0 else 0), b, i * .5, .3, 56 + (10 if i % 4 == 0 else 0))
-    if 13 <= b <= 16 or b >= 22 and b < 26 or b in (1, 2):   # kompang-style hand drum pattern (congas/taiko tom)
+    if False:   # v1 only: kompang-style hand drum pattern (congas/taiko tom)
         for x, n, v in [(0, 64, 74), (.75, 62, 52), (1.5, 63, 62), (2, 64, 70), (2.5, 62, 50), (3, 63, 60), (3.5, 63, 66)]: note(9, n, b, x, .3, v + (16 if big else 0))
     if b in (0, 23):                          # timpani roll + snare swell into the hits
         for i in range(32): note(5, 45, b, i / 8, .2, 30 + i * 2.4)
-        for i in range(16): note(9, 38, b, 2 + i / 8, .1, 18 + i * 3.5)
-    if b in (1, 24): note(5, 38, b, 0, 2, 118); note(9, 49, b, 0, 3, 104); note(9, 35, b, 0, 1, 118)
+        for i in range(0): note(9, 38, b, 2 + i / 8, .1, 18 + i * 3.5)
+    if b in (1, 24): note(5, 38, b, 0, 2, 118); note(9, 49, b, 0, 3, 62)
     if b in (2, 25): note(5, 45, b, 0, 2, 96)
     if b == 26: note(5, 38, b, 0, 3, 110); note(9, 49, b, 0, 3, 80)
     if b in (3, 7, 11, 17, 21, 24, 26):       # harp run at section starts
@@ -43,7 +43,7 @@ for b, c in enumerate(seq):
     for x, d, p in MEL.get(b, []):
         if big: note(4, p - 12, b, x, d, 98); note(8, p, b, x, d, 78); note(1, p + 12 if p < 76 else p, b, x, d, 88)
         else: note(10, p, b, x, d, 58)
-    if b in (1, 2, 24, 25, 26) or 17 <= b <= 20:
+    if False:
         for i in (0, 1.5, 3): note(6, tri[int(i) % 3] + 24, b, i, .5, 62 if big else 44)
 tr = mido.MidiTrack(); mid.tracks.append(tr); tr.append(mido.MetaMessage("set_tempo", tempo=int(60e6 / BPM)))
 for ch, pr in PROG.items(): tr.append(mido.Message("program_change", channel=ch, program=pr))
@@ -73,11 +73,8 @@ def boom(at, g, pan):                          # synthesised firework: thump + c
     cr = np.zeros(n)
     for k in rng.uniform(.25, 1.5, 70): i = int(k * SR); L = min(260, n - i); cr[i:i + L] += rng.normal(size=L) * np.exp(-np.arange(L) / 45) * np.exp(-k * 1.6) * .3
     x = th * .8 + ns + cr; put(fx, np.stack([x * (1 - pan), x * (1 + pan)], 1) * .5, at, g)
-for f_, at, g_ in [("riser", .0, .22), ("whoosh-cinematic", 1.35, .4), ("impact-bass-2", 2.38, .6), ("sparkle", 2.6, .3), ("whoosh", 5.2, .5), ("whoosh-short", 7.0, .25), ("whoosh", 11.25, .28), ("sparkle", 16.3, .16),
-                   ("whoosh-short", 19.1, .25), ("pop", 22.05, .22), ("pop", 23.8, .22), ("pop", 25.6, .22), ("whoosh-short", 31.6, .25), ("pop", 36.4, .22), ("pop", 38.0, .22), ("pop", 39.45, .22), ("chime", 42.4, .16),
-                   ("whoosh", 43.7, .28), ("ping", 46.7, .14), ("ping", 47.85, .14), ("ping", 49.05, .14), ("whoosh-short", 51.0, .25), ("pop", 52.3, .4), ("sparkle", 52.35, .25), ("whoosh", 55.65, .5), ("impact-bass-1", 57.0, .45), ("sparkle", 57.2, .3)]:
+for f_, at, g_ in [("whoosh-cinematic", 1.2, .2), ("impact-bass-2", 2.38, .32), ("whoosh-cinematic", 10.6, .10), ("whoosh-cinematic", 35.7, .10), ("impact-bass-1", 57.0, .22)]:
     put(fx, load(SFX / f"{f_}.mp3"), at, g_)
-for at, g_, p in [(2.4, .5, 0), (2.95, .32, -.5), (3.35, .3, .5), (3.95, .26, -.3), (4.45, .24, .4)]: boom(at, g_, p)
 mix = sp + mu + fx; mix = np.tanh(mix * 1.02) if np.abs(mix).max() > 1 else mix
 sf.write(W / "raw.wav", mix, SR); out = HERE / "hf/assets/audio/mix.wav"
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", W / "raw.wav", "-af", "loudnorm=I=-14:TP=-1.2:LRA=11", "-ar", "48000", "-c:a", "pcm_s16le", out], check=True)
