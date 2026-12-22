@@ -41,6 +41,12 @@ def wipe(A,B,t):
     env=np.exp(-((q-.32)/.13)**2)*.75+np.exp(-((q+.55)/.2)**2)*.34+np.exp(-((q-1.0)/.08)**2)*.5
     env*=np.where(tb>0,.45,1);dk=1-.30*g*sm(.1,.9,(.5-(nx*.6-ny*.8))*.9)*(1-tb)
     lin=lin*dk[...,None]*(1-(env*g)[...,None]*.55)+(env*g)[...,None]*np.array([1.,.93,.86],F)*1.05
+    # shadows: each stone drops one down-right on whatever lies behind it, and its own lower facets fall into shade
+    q4=cv2.resize(g.astype(F),(480,270),interpolation=cv2.INTER_AREA);M=F([[1,0,9],[0,1,12]])
+    sh=sum(k*cv2.warpAffine(cv2.GaussianBlur(q4,(0,0),q),M,(480,270),borderMode=cv2.BORDER_REPLICATE) for q,k in((5,.55),(13,.45)))
+    drop=np.clip(cv2.resize(sh,(w,h),interpolation=cv2.INTER_CUBIC)-g,0,1)*2.1
+    own=g*np.clip((x-cx)/190*.5+(y-cy)/270*.9,0,1)*r**1.5*.5
+    lin*=((1-np.clip(drop,0,.72))*(1-own))[...,None]
     lin+=(e*g*(.45+.75*np.clip(env*1.6,0,1)))[...,None]*np.array([1.,.96,.92],F)*.85
     lin=lin.astype(F);o=np.clip(lin,0,1)**(1/2.2)*255
     gl=cv2.GaussianBlur(cv2.resize(np.clip(lin-.8,0,1)*g[...,None],(480,270),interpolation=cv2.INTER_AREA),(0,0),7)
