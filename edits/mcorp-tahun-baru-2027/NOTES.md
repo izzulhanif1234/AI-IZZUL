@@ -40,3 +40,6 @@ Source: Drive folder "UCAPAN TAHUN BARU DATUK KPE", one DJI 4K take (53.5 s). Fi
 ## v6
 - Roof drone shots replaced: `dC2.mp4` = D52 from 10.5 s (2.8 s, slowed 1.4x), `dD2.mp4` = D52 from 0.1 s (4.5 s, slowed 1.3x), both through `look.cube` at 1080p.
 - `segment.py` re-renders only a changed stretch of the film; splice into the A/B layers, then run `glass.py`.
+
+## v7
+- 2027 behind him runs 11.15-16.9 s. Logo ending is built from pieces cut out of the logo PNGs (stripes, letters) so each can move; it settles upright on the last frame.
