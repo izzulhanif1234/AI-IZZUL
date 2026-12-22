@@ -43,3 +43,7 @@ Source: Drive folder "UCAPAN TAHUN BARU DATUK KPE", one DJI 4K take (53.5 s). Fi
 
 ## v7
 - 2027 behind him runs 11.15-16.9 s. Logo ending is built from pieces cut out of the logo PNGs (stripes, letters) so each can move; it settles upright on the last frame.
+
+## v8
+- Blurred scenes inside the bars: `b1/b2/b3.mp4` from Mixkit clips 30013 (handshake), 4648 (men in hard hats), 4010 (cranes), all marked "Mixkit Stock Video Free License". Do not swap in clips marked "Restricted License": those are for personal use only.
+- Bars sink one after another at 42.4-43.6 s instead of cutting out.
