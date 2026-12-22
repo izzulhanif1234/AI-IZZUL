@@ -30,3 +30,5 @@ Source: Drive folder "UCAPAN TAHUN BARU DATUK KPE", one DJI 4K take (53.5 s). Fi
 - `plate.py START END K` (run from a scratch dir with `rvm.onnx`, `v2/look.cube`, `proj/assets/video/speech.mp4`) makes the graded, background-softened plate and alpha; joined into `plate.mp4`, `matte2.webm` (2027 shot) and `matte3.webm` (wishes shot). These videos are git-ignored.
 - Audio is speech + original score only; no sound effects.
 - Render: `hyperframes render -w 4 -f 30 --crf 17 --max-bitrate 14M`
+- `icons3d/`: glass icons (Phosphor Icons, MIT) for the appreciation list. `node icons3d/render.js OUT THREE_DIR 612:258` writes film frames 612-869, encoded to `hf/assets/video/icons.webm` (900x640 box, alpha).
+- All shots of the Datuk are locked off (client request: no zoom). Bars grow with transforms only, so they do not jitter.
