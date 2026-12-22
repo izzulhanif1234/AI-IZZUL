@@ -32,3 +32,7 @@ Source: Drive folder "UCAPAN TAHUN BARU DATUK KPE", one DJI 4K take (53.5 s). Fi
 - Render: `hyperframes render -w 4 -f 30 --crf 17 --max-bitrate 14M`
 - `icons3d/`: glass icons (Phosphor Icons, MIT) for the appreciation list. `node icons3d/render.js OUT THREE_DIR 612:258` writes film frames 612-869, encoded to `hf/assets/video/icons.webm` (900x640 box, alpha).
 - All shots of the Datuk are locked off (client request: no zoom). Bars grow with transforms only, so they do not jitter.
+
+## v5
+- `platew.mp4` = `plate.mp4` at 1080p with the room mirrored and softened 330 px past each side and 60 px below, so side shades can stay light.
+- Diamond-glass cuts: render `hf/` twice (`const CUT = +1` -> A.mp4, `-1` -> B.mp4, `--crf 10`), then `python3 glass.py film A.mp4 B.mp4 OUT.mp4`. Windows are set in `WIN` (glass.py) and `K1..K4` (index.html) and must match.

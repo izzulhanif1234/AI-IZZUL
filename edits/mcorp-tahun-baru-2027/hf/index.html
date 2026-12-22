@@ -11,23 +11,23 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: #05070
 .cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
 .cam video, .dr video { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; }
 .dr { transform-origin: 50% 50%; }
-#vig { background: radial-gradient(75% 80% at 50% 46%, rgba(5,7,15,0) 55%, rgba(5,7,15,.42) 100%); }
-#low2 { left: 0; right: 0; bottom: 0; height: 190px; background: linear-gradient(to top, #05070f 30%, rgba(5,7,15,.5) 46%, rgba(5,7,15,0)); }
-#low { left: 0; right: 0; bottom: 0; height: 330px; background: linear-gradient(to top, rgba(4,6,14,.68), rgba(4,6,14,0)); }
+#vig { background: radial-gradient(75% 80% at 50% 46%, rgba(5,7,15,0) 60%, rgba(5,7,15,.24) 100%); }
+#low2 { left: 0; right: 0; bottom: 0; height: 170px; background: linear-gradient(to top, rgba(10,16,42,.8), rgba(10,16,42,.5) 45%, rgba(10,16,42,0)); }
+#low { left: 0; right: 0; bottom: 0; height: 260px; background: linear-gradient(to top, rgba(4,6,14,.58), rgba(4,6,14,0)); }
 .cap { left: 0; right: 0; bottom: 20px; text-align: center; font-weight: 650; font-size: 35px; line-height: 1.2; text-shadow: 0 1px 7px rgba(0,0,0,.65); opacity: 0; }
+#cam #v-main { inset: auto; left: -330px; top: 0; width: 2580px; height: 1140px; }
 /* title */
-#tshade { background: linear-gradient(to right, rgba(4,7,18,.82), rgba(4,7,18,.34) 42%, rgba(4,7,18,0) 66%); }
+#tshade { background: linear-gradient(to right, rgba(8,14,40,.6), rgba(8,14,40,.26) 42%, rgba(8,14,40,0) 66%); }
 #ttl { left: 120px; bottom: 120px; } #ttl .a { font-size: 54px; font-weight: 700; letter-spacing: -.01em; margin-bottom: 6px; } #ttl .m { overflow: hidden; height: 236px; margin-left: -10px; padding-right: 20px; }
 #ttl .b { font-size: 270px; line-height: 236px; font-weight: 850; letter-spacing: -.035em; color: transparent; background-image: linear-gradient(to bottom, #ffffff 38%, #b4bedb 100%); -webkit-background-clip: text; background-clip: text; }
 /* 2027 in the room, behind him */
-#dim { background: linear-gradient(to bottom, rgba(8,13,38,.66), rgba(8,13,38,.5) 60%, rgba(8,13,38,.2)); }
+#dim { background: linear-gradient(to bottom, rgba(16,26,72,.46), rgba(16,26,72,.34) 60%, rgba(16,26,72,.1)); }
 #yr { left: 0; top: 70px; width: 1920px; height: 620px; }
 #yr span { position: absolute; top: 0; font-family: "Archivo"; font-size: 640px; line-height: 620px; font-weight: 560; font-stretch: 100%; letter-spacing: -.03em; color: transparent; background-clip: text; -webkit-background-clip: text; background-image: linear-gradient(108deg, #c3c9dc 0%, #7f89a8 26%, #ffffff 40%, #e6eaf6 47%, #8e97b5 60%, #cfd5e6 76%, #7c86a6 100%); background-size: 320% 100%; filter: drop-shadow(1px 1px 0 #7d86a4) drop-shadow(2px 2px 0 #626b8b) drop-shadow(3px 3px 0 #474f70) drop-shadow(4px 5px 0 #2b3252) drop-shadow(0 30px 34px rgba(2,4,16,.75)); }
 #yr .l { right: 1078px; } #yr .r { left: 1072px; }
 /* side light-down for text */
-#sl { background: linear-gradient(to right, #060a1e 18%, rgba(6,10,30,.9) 27%, rgba(6,10,30,.8) 38%, rgba(6,10,30,0) 55%); }
-#sr2 { background: linear-gradient(to left, #060a1e 18%, rgba(6,10,30,.9) 27%, rgba(6,10,30,.78) 36%, rgba(6,10,30,0) 52%); }
-#sn { background: linear-gradient(to right, rgba(6,10,30,.9), rgba(6,10,30,.72) 22%, rgba(6,10,30,0) 42%); }
+#sl { background: linear-gradient(to right, rgba(18,28,78,.72), rgba(18,28,78,.64) 34%, rgba(18,28,78,0) 58%); }
+#sr2 { background: linear-gradient(to left, rgba(18,28,78,.72), rgba(18,28,78,.62) 34%, rgba(18,28,78,0) 56%); }
 .h { left: 100px; width: 800px; top: 652px; text-align: center; font-size: 36px; font-weight: 600; color: #dfe4f3; white-space: nowrap; }
 #v-ic { left: 50px; top: 30px; width: 900px; height: 640px; }
 .li { left: 100px; width: 800px; top: 700px; text-align: center; white-space: nowrap; } .li b { display: inline-block; padding: 0 12px; font-size: 74px; line-height: 104px; font-weight: 800; letter-spacing: -.025em; }
@@ -43,8 +43,12 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: #05070
 .bx .rf { left: 0; right: 0; top: 100%; height: 150px; background: linear-gradient(to bottom, rgba(150,168,236,.3), rgba(150,168,236,0)); filter: blur(3px); }
 .lb { font-size: 28px; letter-spacing: -.01em; line-height: 1.18; font-weight: 750; white-space: nowrap; text-shadow: 0 2px 10px rgba(3,5,18,.8); }
 /* name */
-#nm { left: 84px; top: 470px; }
-#nm div { overflow: hidden; white-space: nowrap; } #nm .n { font-size: 70px; font-weight: 800; line-height: 84px; letter-spacing: -.03em; } #nm .n span { padding-right: 10px; color: transparent; background-image: linear-gradient(to bottom, #ffffff 38%, #b4bedb 100%); -webkit-background-clip: text; background-clip: text; } #nm .t { font-size: 44px; line-height: 58px; letter-spacing: -.01em; } #nm .r { font-size: 33px; font-weight: 700; line-height: 43px; color: #dbe2f6; } #nm .r1 { margin-top: 14px; } #nm span { display: block; }
+#nm { left: 0; top: 806px; width: 772px; height: 124px; overflow: hidden; }
+#nm .pl { position: absolute; inset: 0; background: linear-gradient(100deg, rgba(255,255,255,.97), rgba(243,246,255,.93) 60%, rgba(226,233,252,.86)); clip-path: polygon(0 0, 100% 0, calc(100% - 38px) 100%, 0 100%); }
+#nm .ac { position: absolute; left: 0; top: 0; bottom: 0; width: 12px; background: #ed1c24; }
+#nm .sh { position: absolute; top: -20px; bottom: -20px; width: 150px; left: 0; background: linear-gradient(to right, rgba(255,255,255,0), rgba(255,255,255,.95), rgba(255,255,255,0)); transform: skewX(-17deg); }
+#nm .n, #nm .r { position: absolute; left: 44px; overflow: hidden; white-space: nowrap; } #nm span { display: block; }
+#nm .n { top: 17px; font-size: 37.5px; line-height: 48px; font-weight: 800; letter-spacing: -.03em; color: #2b2f83; } #nm .r { top: 67px; font-size: 27px; line-height: 36px; font-weight: 700; letter-spacing: -.005em; color: #d3151d; }
 /* wishes */
 
 .ws { left: 1130px; top: 545px; white-space: nowrap; transform-origin: 0 50%; will-change: transform, filter; } .ws b, .li b { color: transparent; -webkit-background-clip: text; background-clip: text; background-image: linear-gradient(100deg, #aeb9d8 0%, #e9edf8 30%, #ffffff 46%, #ffffff 52%, #e9edf8 60%, #d5dcef 100%) !important; background-size: 260% 100%; }
@@ -54,29 +58,34 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: #05070
 #beam { left: 700px; top: -300px; width: 520px; height: 1700px; background: linear-gradient(to right, rgba(190,206,255,0), rgba(205,217,255,.2) 50%, rgba(190,206,255,0)); filter: blur(46px); transform: rotate(18deg); mix-blend-mode: screen; }
 #end1 b { position: absolute; white-space: nowrap; font-weight: 850; letter-spacing: -.035em; color: transparent; background-image: linear-gradient(100deg, #aeb9d8 0%, #e9edf8 30%, #ffffff 46%, #ffffff 52%, #e9edf8 60%, #d5dcef 100%); background-size: 260% 100%; -webkit-background-clip: text; background-clip: text; }
 #g1 { right: 1326px; top: 392px; font-size: 84px; line-height: 98px; padding: 0 10px; } #g2 { right: 1326px; top: 484px; font-size: 84px; line-height: 98px; padding: 0 10px; } #g3 { left: 1366px; top: 386px; font-size: 184px; line-height: 200px; padding: 0 14px; }
-#eshade { background: linear-gradient(to right, rgba(6,10,30,.9), rgba(6,10,30,.74) 24%, rgba(6,10,30,.05) 42%, rgba(6,10,30,.05) 62%, rgba(6,10,30,.74) 78%, rgba(6,10,30,.9)); }
-#out { background: #fff; } #lg { left: 610px; top: 311px; width: 700px; height: 457px; } #lg img { position: absolute; inset: 0; width: 700px; height: 457px; }
+#eshade { background: linear-gradient(to right, rgba(18,28,78,.68), rgba(18,28,78,.52) 24%, rgba(18,28,78,0) 42%, rgba(18,28,78,0) 62%, rgba(18,28,78,.52) 78%, rgba(18,28,78,.68)); }
+#out { background: radial-gradient(60% 62% at 50% 44%, #ffffff 0%, #f6f8fd 45%, #dfe5f3 100%); }
+#out .gp { position: absolute; top: -200px; height: 1500px; } #out .floor { position: absolute; left: 0; right: 0; top: 700px; bottom: 0; background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,.75) 35%, rgba(214,222,241,.7)); }
+#lw { left: 0; top: 0; width: 1920px; height: 1080px; perspective: 1900px; perspective-origin: 50% 46%; } #lg { position: absolute; left: 510px; top: 196px; width: 900px; height: 588px; transform-style: preserve-3d; }
+.lgp { position: absolute; inset: 0; width: 900px; height: 588px; } .lgp img { position: absolute; inset: 0; width: 900px; height: 588px; } #p-ar { filter: drop-shadow(0 22px 20px rgba(36,46,110,.26)); } #p-wd { filter: drop-shadow(0 8px 9px rgba(36,46,110,.16)); }
+#gls { position: absolute; inset: 0; overflow: hidden; -webkit-mask: url(assets/img/mcorp-logo.png) 0 0 / 900px 588px no-repeat; mask: url(assets/img/mcorp-logo.png) 0 0 / 900px 588px no-repeat; } #gls i { position: absolute; top: -200px; left: 0; width: 210px; height: 1000px; background: linear-gradient(to right, rgba(255,255,255,0), rgba(255,255,255,.66) 45%, rgba(255,255,255,.66) 55%, rgba(255,255,255,0)); transform: rotate(22deg); }
+#rfl { left: 510px; top: 806px; width: 900px; height: 588px; opacity: 0; } #rfl img { position: absolute; inset: 0; width: 900px; height: 588px; transform: scaleY(-1); filter: blur(4px); } #rfl { -webkit-mask: linear-gradient(to bottom, rgba(0,0,0,.34), rgba(0,0,0,0) 34%); mask: linear-gradient(to bottom, rgba(0,0,0,.34), rgba(0,0,0,0) 34%); }
 </style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="62" data-width="1920" data-height="1080">
   <div id="sp" class="fill" data-layout-allow-overflow>
-    <div class="cam" id="cam"><video id="v-main" class="clip" data-hf-media-start-basis="local" src="assets/video/plate.mp4" data-start="5.6" data-duration="51.1" data-media-start="0" data-track-index="0" muted playsinline></video></div>
+    <div class="cam" id="cam"><video id="v-main" class="clip" data-hf-media-start-basis="local" src="assets/video/platew.mp4" data-start="5.6" data-duration="51.1" data-media-start="0" data-track-index="0" muted playsinline></video></div>
     <div id="dim" class="fill"></div>
     <div class="cam" id="cam3"><div id="yr" class="abs"><span class="l">20</span><span class="r">27</span></div></div>
     <div class="cam" id="cam2"><video id="v-matte" class="clip" data-hf-media-start-basis="local" src="assets/video/matte2.webm" data-start="10.1" data-duration="9" data-media-start="0" data-track-index="1" muted playsinline></video></div>
-    <div id="sl" class="fill"></div><div id="sr2" class="fill"></div><div id="sn" class="fill"></div><div id="beam" class="abs"></div>
+    <div id="sl" class="fill"></div><div id="sr2" class="fill"></div><div id="beam" class="abs"></div>
     <div id="dust" class="fill" aria-hidden="true"></div><div id="E" class="fill"><div class="abs ws" id="w1"><b>Kesihatan</b><span>yang baik</span><div class="ul"></div></div><div class="abs ws" id="w2"><b>Rezeki</b><span>yang berkat</span><div class="ul"></div></div><div class="abs ws" id="w3b"><b>Kebahagiaan</b><span>buat anda sekeluarga</span><div class="ul"></div></div></div>
     <div class="cam" id="cam4"><video id="v-matte3" class="clip" data-hf-media-start-basis="local" src="assets/video/matte3.webm" data-start="43.6" data-duration="7.6" data-media-start="0" data-track-index="1" muted playsinline></video></div>
     <div id="low2" class="abs"></div>
   </div>
   <div id="dA" class="fill dr" data-layout-allow-overflow><video id="v-dA" class="clip" data-hf-media-start-basis="local" src="assets/video/dA.mp4" data-start="0" data-duration="2.4" data-media-start="0" data-track-index="2" muted playsinline></video></div>
-  <div id="dB" class="fill dr" data-layout-allow-overflow><video id="v-dB" class="clip" data-hf-media-start-basis="local" src="assets/video/dB.mp4" data-start="2.4" data-duration="3.4" data-media-start="0" data-track-index="3" muted playsinline></video></div>
-  <div id="dC" class="fill dr" data-layout-allow-overflow><video id="v-dC" class="clip" data-hf-media-start-basis="local" src="assets/video/dC.mp4" data-start="28.85" data-duration="2.8" data-media-start="0" data-track-index="2" muted playsinline></video></div>
-  <div id="dD" class="fill dr" data-layout-allow-overflow><video id="v-dD" class="clip" data-hf-media-start-basis="local" src="assets/video/dD.mp4" data-start="31.65" data-duration="4.25" data-media-start="0" data-track-index="3" muted playsinline></video></div>
+  <div id="dB" class="fill dr" data-layout-allow-overflow><video id="v-dB" class="clip" data-hf-media-start-basis="local" src="assets/video/dB.mp4" data-start="2.4" data-duration="4.2" data-media-start="0" data-track-index="3" muted playsinline></video></div>
+  <div id="dC" class="fill dr" data-layout-allow-overflow><video id="v-dC" class="clip" data-hf-media-start-basis="local" src="assets/video/dC.mp4" data-start="28.25" data-duration="3.45" data-media-start="0" data-track-index="2" muted playsinline></video></div>
+  <div id="dD" class="fill dr" data-layout-allow-overflow><video id="v-dD" class="clip" data-hf-media-start-basis="local" src="assets/video/dD.mp4" data-start="31.65" data-duration="5" data-media-start="0" data-track-index="3" muted playsinline></video></div>
   <div id="vig" class="fill"></div><div id="low" class="abs"></div>
   <div id="tshade" class="fill"></div>
   <div id="ttl" class="abs"><div class="a">Ucapan Tahun Baru</div><div class="m"><div class="b">2027</div></div></div>
-  <div id="nm" class="abs"><div class="n t"><span>YBhg. Datuk</span></div><div class="n"><span>Saiful Hazwa</span></div><div class="n"><span>bin Kipli</span></div><div class="r r1"><span>Ketua Pegawai Eksekutif</span></div><div class="r"><span>MCORP</span></div></div>
-  <div id="C" class="fill"><video id="v-ic" class="clip abs" data-hf-media-start-basis="local" src="assets/video/icons.webm" data-start="20.4" data-duration="8.5" data-media-start="0" data-track-index="4" muted playsinline></video>
+  <div id="nm" class="abs"><div class="pl"></div><div class="ac"></div><div class="n"><span>YBhg. Datuk Saiful Hazwa bin Kipli</span></div><div class="r"><span>Ketua Pegawai Eksekutif MCORP</span></div><div class="sh"></div></div>
+  <div id="C" class="fill"><video id="v-ic" class="clip abs" data-hf-media-start-basis="local" src="assets/video/icons.webm" data-start="20.4" data-duration="8.6" data-media-start="0" data-track-index="4" muted playsinline></video>
     <div class="abs h">Setinggi-tinggi penghargaan</div>
     <div class="abs li" id="i1"><b>Warga kerja MCORP</b></div><div class="abs li" id="i2"><b>Kumpulan syarikat</b></div><div class="abs li" id="i3"><b>Rakan strategik</b></div>
   </div>
@@ -90,12 +99,14 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: #05070
   </div>
   <div id="eshade" class="fill"></div><div id="end1" class="fill"><b id="g1">Selamat</b><b id="g2">Tahun Baru</b><b id="g3">2027</b></div>
   <div id="caps"></div>
-  <div id="out" class="fill"><div id="lg" class="abs"><img src="assets/img/mcorp-logo.png" alt="MCORP Perbadanan Melaka" /></div></div>
+  <div id="out" class="fill" data-layout-allow-overflow><div class="gp" style="left:-260px;width:420px;background:linear-gradient(to right,rgba(120,140,205,0.2),rgba(120,140,205,0.050));transform:skewX(-24deg);box-shadow:inset 1.5px 0 0 rgba(255,255,255,.95)"></div><div class="gp" style="left:60px;width:250px;background:linear-gradient(to right,rgba(150,168,222,0.16),rgba(150,168,222,0.040));transform:skewX(-24deg);box-shadow:inset 1.5px 0 0 rgba(255,255,255,.95)"></div><div class="gp" style="left:1480px;width:300px;background:linear-gradient(to right,rgba(150,168,222,0.15),rgba(150,168,222,0.037));transform:skewX(-24deg);box-shadow:inset 1.5px 0 0 rgba(255,255,255,.95)"></div><div class="gp" style="left:1700px;width:460px;background:linear-gradient(to right,rgba(110,130,200,0.22),rgba(110,130,200,0.055));transform:skewX(-24deg);box-shadow:inset 1.5px 0 0 rgba(255,255,255,.95)"></div><div class="gp" style="left:230px;width:330px;background:linear-gradient(to right,rgba(160,176,226,0.1),rgba(160,176,226,0.025));transform:skewX(28deg);box-shadow:inset 1.5px 0 0 rgba(255,255,255,.95)"></div><div class="gp" style="left:1330px;width:300px;background:linear-gradient(to right,rgba(160,176,226,0.1),rgba(160,176,226,0.025));transform:skewX(28deg);box-shadow:inset 1.5px 0 0 rgba(255,255,255,.95)"></div><div class="floor"></div><div id="rfl" class="abs"><img src="assets/img/mcorp-logo.png" alt="" /></div><div id="lw" class="abs"><div id="lg"><div class="lgp" id="p-st"><img src="assets/img/logo-stripes.png" alt="" /></div><div class="lgp" id="p-wd"><img src="assets/img/logo-word.png" alt="" /></div><div class="lgp" id="p-ar"><img src="assets/img/logo-arrow.png" alt="" /></div><div id="gls"><i></i></div></div></div></div>
   <div id="blk" class="fill" style="background:#05070f"></div>
   <audio id="mix" src="assets/audio/mix.wav" data-start="0" data-duration="62" data-track-index="10" data-volume="1"></audio>
 </div>
 <script>
 (function () {
+  const CUT = -1; /* +1 late cuts, -1 early cuts; glass.py joins the two */
+  const at=(w,d)=>CUT>0?w+d+.05:w-.05, K1=at(5.5,1.2), K2=at(28.35,1.2), K3=at(35.3,1.2), K4=at(55.5,1.3);
   const tl = gsap.timeline({ paused: true }), q = (s) => document.querySelector(s);
   const CAPS = [[5.95,8.45,"Assalamualaikum warahmatullahi wabarakatuh"],[8.45,9.95,"dan salam sejahtera."],[10.15,12.75,"Sempena kedatangan tahun 2027,"],[13,15.35,"saya bagi pihak Perbadanan Melaka"],[15.35,17.25,"ingin mengucapkan selamat tahun baru"],[17.25,19.1,"kepada seluruh rakyat Melaka."],[19.35,21.9,"Saya merakamkan setinggi-tinggi penghargaan"],[21.9,23.35,"kepada warga kerja MCORP"],[23.6,26.95,"dan kumpulan syarikat serta semua rakan strategik"],[26.95,28.9,"atas komitmen dan kerjasama yang diberikan"],[28.9,31.35,"sepanjang tahun 2026."],[31.7,33,"Melangkah ke tahun baru,"],[33,36.15,"MCORP akan terus bekerjasama dengan rakan strategik"],[36.15,37.55,"untuk menarik pelaburan,"],[37.95,39.3,"memperluas peluang pekerjaan"],[39.3,41.1,"dan menyokong pembangunan ekonomi"],[41.1,43.6,"yang membawa manfaat kepada rakyat Melaka."],[44,46.6,"Semoga tahun 2027 membawa"],[46.6,47.75,"kesihatan yang baik,"],[47.75,48.95,"rezeki yang berkat"],[48.95,51.05,"dan kebahagiaan buat anda sekeluarga."],[51.45,53.1,"Selamat tahun baru 2027"],[53.1,55.5,"daripada kami di Perbadanan Melaka."]];
   CAPS.forEach(([a,b,t],i)=>{const e=document.createElement("div");e.className="abs cap";e.id="c"+i;e.textContent=t;q("#caps").appendChild(e);tl.set(e,{opacity:1},a);tl.set(e,{opacity:0},b-.02);});
@@ -106,24 +117,24 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: #05070
   const T=(c)=>({scale:3840/c[2],x:-c[0]*1920/c[2],y:-c[1]*1920/c[2]});
   // Datuk is always shown head to hands: full frame, locked off, slid sideways (px) to leave room for text
   const hold=(t,x)=>tl.set("#cam,#cam2,#cam3,#cam4",{x,y:-52,scale:1},t);
-  gsap.set("#cam,#cam2,#cam3,#cam4",{x:0,y:-52,scale:1}); hold(5.6,0); hold(10.1,0); hold(19.1,330); hold(35.85,-330); hold(51.2,0);
+  gsap.set("#cam,#cam2,#cam3,#cam4",{x:0,y:-52,scale:1}); hold(5.6,0); hold(10.1,0); hold(19.1,330); hold(K3,-330); hold(51.2,0);
   // drone
-  tl.set("#dA",{autoAlpha:1},0);tl.set("#dA",{autoAlpha:0},2.4);cut("#dB",2.4,5.7);cut("#dC",28.9,31.65);cut("#dD",31.65,35.85);
-  ["#dA,0,2.4","#dB,2.4,3.4","#dC,28.9,2.8","#dD,31.65,4.2"].forEach(v=>{const[s,a,d]=v.split(",");tl.fromTo(s,{scale:1},{scale:1.035,duration:+d,ease:"none",immediateRender:false},+a);});
+  tl.set("#dA",{autoAlpha:1},0);tl.set("#dA",{autoAlpha:0},2.4);cut("#dB",2.4,K1);cut("#dC",K2,31.65);cut("#dD",31.65,K3);
+  ["#dA,0,2.4","#dB,2.4,4.3","#dC,28.25,3.4","#dD,31.65,5"].forEach(v=>{const[s,a,d]=v.split(",");tl.fromTo(s,{scale:1},{scale:1.035,duration:+d,ease:"none",immediateRender:false},+a);});
   tl.fromTo("#blk",{opacity:1},{opacity:0,duration:.9,ease:"sine.out"},0);
-  tl.fromTo("#blk",{opacity:0},{opacity:1,duration:.3,ease:"sine.in",immediateRender:false},5.35);tl.to("#blk",{opacity:0,duration:.35,ease:"sine.out"},5.66);
   // title
   show("#tshade",1.9,5.3,.8,.35);show("#ttl .a",2.5,5.25,.9,.35);up("#ttl .b",2.35,1.3);tl.to("#ttl .b",{opacity:0,duration:.35},5.25);
   // name
-  tl.set("#nm",{autoAlpha:0},0);tl.set("#nm",{autoAlpha:1},6.6);show("#sn",6.2,9.75,.7,.3);document.querySelectorAll("#nm span").forEach((e,i)=>up(e,6.6+i*.1,.95));tl.to("#nm",{opacity:0,duration:.25},9.8);
+  tl.set("#nm",{autoAlpha:0},0);tl.set("#nm",{autoAlpha:1},6.75);tl.fromTo("#nm .pl",{xPercent:-101},{xPercent:0,duration:1,ease:"expo.out"},6.75);
+  up("#nm .n span",7.05,.9);up("#nm .r span",7.2,.9);tl.fromTo("#nm .sh",{x:-260},{x:900,duration:1.3,ease:"sine.inOut"},7.7);tl.to("#nm",{x:-790,duration:.55,ease:"power3.in"},9.65);tl.set("#nm",{autoAlpha:0},10.3);
   // 2027 behind him
   tl.set("#cam2,#cam3",{autoAlpha:0},0);tl.set("#cam2,#cam3",{autoAlpha:1},10.15);show("#dim",10.7,18.6,1.1,.45);
   tl.fromTo("#yr",{opacity:0,scale:.93,filter:"blur(16px)"},{opacity:1,scale:1,filter:"blur(1.2px)",duration:1.5,ease:"expo.out"},11.15);tl.fromTo("#yr span",{backgroundPosition:"100% 0"},{backgroundPosition:"0% 0",duration:7.4,ease:"sine.inOut"},11.15);tl.to("#yr",{opacity:0,duration:.45,ease:"sine.in"},18.6);tl.set("#cam2,#cam3",{autoAlpha:0},19.08);
   // appreciation
-  cut("#C",19.2,28.9);tl.set("#sl",{opacity:0},0);tl.set("#sl",{opacity:1},19.1);tl.set("#sl",{opacity:0},28.9);tl.fromTo("#C .h",{opacity:0},{opacity:1,duration:.9},20.5);
+  cut("#C",19.2,K2);tl.set("#sl",{opacity:0},0);tl.set("#sl",{opacity:1},19.1);tl.set("#sl",{opacity:0},K2);tl.fromTo("#C .h",{opacity:0},{opacity:1,duration:.9},20.5);
   [[1,21.9,23.5],[2,23.7,25.35],[3,25.5,0]].forEach(([n,t,o])=>{const e=`#i${n} b`;tl.fromTo(e,{y:34,opacity:0,filter:"blur(14px)"},{y:0,opacity:1,filter:"blur(0px)",duration:.9,ease:"expo.out"},t);tl.fromTo(e,{backgroundPosition:"100% 0"},{backgroundPosition:"0% 0",duration:1.8,ease:"sine.inOut"},t+.1);if(o)tl.to(e,{opacity:0,y:-22,filter:"blur(8px)",duration:.24,ease:"sine.in"},o-.04);});
   // growth
-  cut("#D",35.9,43.6);tl.set("#sr2",{opacity:0},0);tl.set("#sr2",{opacity:1},35.85);
+  cut("#D",K3,43.6);tl.set("#sr2",{opacity:0},0);tl.set("#sr2",{opacity:1},K3);
   [[1,36.3],[2,37.9],[3,39.35]].forEach(([n,t])=>{const h=[210,340,490][n-1],b="#b"+n;tl.set(b,{visibility:"hidden"},0);tl.set(b,{visibility:"visible"},t);
     tl.fromTo(`${b} .fr,${b} .sd`,{scaleY:.01},{scaleY:1,duration:1.6,ease:"power4.out"},t);tl.fromTo(b+" .tp",{y:h*.99},{y:0,duration:1.6,ease:"power4.out"},t);tl.fromTo(b+" .rf",{opacity:0},{opacity:1,duration:1.2,ease:"sine.out"},t+.2);
     tl.fromTo("#l"+n,{opacity:0},{opacity:1,duration:.8,ease:"sine.out"},t+.55);});
@@ -148,10 +159,17 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: #05070
   tl.fromTo("#E",{x:0},{x:-26,duration:7.6,ease:"none"},43.6);
   tl.set("#beam",{opacity:0},0);[46.4,47.6,48.8].forEach(t=>{tl.fromTo("#beam",{x:-250,opacity:0},{x:950,duration:1.9,ease:"sine.inOut",immediateRender:false},t);tl.to("#beam",{opacity:1,duration:.35},t+.05);tl.to("#beam",{opacity:0,duration:.4},t+.75);});
   // close
-  show("#eshade",51.7,57,.9,.1);
+  show("#eshade",51.7,58,.9,.1);
   [["#g1",51.85],["#g2",52.1],["#g3",52.55]].forEach(([e,t],i)=>{tl.fromTo(e,{x:i<2?70:-70,opacity:0,filter:"blur(16px)"},{x:0,opacity:1,filter:"blur(0px)",duration:1.2,ease:"expo.out"},t);tl.fromTo(e,{backgroundPosition:"100% 0"},{backgroundPosition:"0% 0",duration:2.4,ease:"sine.inOut"},t+.15);});
-  [[0,1],[5.6,0],[28.9,1],[35.85,0]].forEach(([t,o])=>tl.set("#low",{opacity:o},t));tl.fromTo("#out",{opacity:0},{opacity:1,duration:.85,ease:"sine.inOut"},55.75);
-  tl.fromTo("#lg",{opacity:0},{opacity:1,duration:1.1,ease:"sine.out"},56.5);tl.fromTo("#lg",{scale:.975},{scale:1.015,duration:5.6,ease:"none"},56.4);
+  [[0,1],[K1,0],[K2,1],[K3,0]].forEach(([t,o])=>tl.set("#low",{opacity:o},t));cut("#out",K4,62.5);
+  // logo: stripes draw in, arrow lands from in front, wordmark opens, one pass of light, then it holds
+  tl.fromTo("#p-st",{clipPath:"inset(0% 100% 0% 0%)"},{clipPath:"inset(0% 0% 0% 0%)",duration:1.25,ease:"expo.inOut"},56.15);
+  tl.fromTo("#p-ar",{x:-150,y:250,z:420,rotationY:-38,rotationX:16,opacity:0},{x:0,y:0,z:0,rotationY:0,rotationX:0,duration:1.6,ease:"expo.out"},56.75);tl.to("#p-ar",{opacity:1,duration:.4,ease:"sine.out"},56.75);
+  tl.fromTo("#p-wd",{clipPath:"inset(0% 100% -10% 0%)"},{clipPath:"inset(0% 0% -10% 0%)",duration:1.3,ease:"power3.inOut"},57.15);
+  tl.fromTo("#lg",{rotationY:-9,rotationX:3},{rotationY:0,rotationX:0,duration:3.2,ease:"power3.out"},56.1);
+  tl.fromTo("#rfl",{opacity:0},{opacity:1,duration:1.3,ease:"sine.out"},57.9);
+  tl.fromTo("#gls i",{x:-420},{x:1250,duration:1.5,ease:"sine.inOut"},58.75);
+  document.querySelectorAll("#out .gp").forEach((e,i)=>tl.fromTo(e,{x:(i%2?-70:70)},{x:(i%2?45:-45),duration:7,ease:"none"},55));
   tl.to({}, { duration: .01 }, 61.99);
   window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
 })();
