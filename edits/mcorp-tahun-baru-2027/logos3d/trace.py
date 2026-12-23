@@ -9,7 +9,7 @@ for f in sorted(glob.glob(sys.argv[1]+'/*.png')):
     b=cv2.resize(pre,None,fx=k,fy=k,interpolation=cv2.INTER_CUBIC);b=cv2.copyMakeBorder(b,p,p,p,p,cv2.BORDER_CONSTANT)
     al=np.clip(b[...,3],0,255);al=cv2.GaussianBlur(al,(0,0),max(.6,k*.3));al=np.clip((al-70)*255/115,0,255)
     col=np.clip(b[...,:3]/np.maximum(b[...,3:],1)*255,0,255);solid=(b[...,3]>120).astype(np.uint8)
-    if abs(im.shape[0]/im.shape[1]-1)<.06:                                                      # round seal: a true circle, the small file has a ragged edge
+    if f.endswith('06.png'):                                                      # round seal: a true circle, the small file has a ragged edge
         q=np.zeros_like(al);cv2.circle(q,(al.shape[1]//2,al.shape[0]//2),int(min(al.shape)/2-p-7),255,-1,cv2.LINE_AA);al=q
     # push the edge colour outwards so the face never shows a dark fringe
     col=cv2.inpaint(col.astype(np.uint8),((1-solid)*(al>0)).astype(np.uint8),3,cv2.INPAINT_TELEA) if k<8 else col.astype(np.uint8)
