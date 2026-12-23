@@ -1,0 +1,9 @@
+// node render.js OUTDIR THREE_DIR DATA_DIR(trace.py) from:count[:step] ...   film frames at 30 fps, one browser per job
+const { chromium } = require('playwright'), fs = require('fs'), http = require('http'), path = require('path');
+const [, , O, T, DATA, ...jobs] = process.argv, types = { '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png' };
+const srv = http.createServer((q, r) => { const u = q.url.split('?')[0]; if (u === '/') { r.setHeader('content-type', 'text/html'); return r.end('<script type="importmap">{"imports":{"three":"/t/build/three.module.js","three/addons/":"/t/examples/jsm/"}}</script><script type="module" src="/scene.js"></script>'); }
+  const f = u.startsWith('/d/') ? path.join(DATA, u.slice(3)) : u.startsWith('/t/') ? path.join(T, u.slice(3)) : path.join(__dirname, u); if (!fs.existsSync(f)) { r.statusCode = 404; return r.end(); } r.setHeader('content-type', types[path.extname(f)] || 'text/plain'); r.end(fs.readFileSync(f)); });
+srv.listen(0, '127.0.0.1', async () => { fs.mkdirSync(O, { recursive: true });
+  await Promise.all(jobs.map(async (j) => { const [a, k, st = 1] = j.split(':').map(Number), b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-proxy-server'] }), p = await b.newPage(); p.on('pageerror', (e) => console.log('ERR', e.message)); p.on('console', (m) => m.type() === 'error' && console.log(m.text().slice(0, 400)));
+    await p.goto('http://127.0.0.1:' + srv.address().port); await p.waitForFunction(() => window.ready, null, { timeout: 40000 }); const t0 = Date.now(); for (let i = 0; i < k; i++) { const f = a + i * st; fs.writeFileSync(path.join(O, `i_${String(f).padStart(4, '0')}.png`), Buffer.from(await p.evaluate((t) => window.renderAt(t), f / 30), 'base64')); }
+    console.log(j, Date.now() - t0, 'ms', JSON.stringify(await p.evaluate(() => window.info))); await b.close(); })); srv.close(); });

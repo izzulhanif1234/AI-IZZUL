@@ -56,3 +56,7 @@ Source: Drive folder "UCAPAN TAHUN BARU DATUK KPE", one DJI 4K take (53.5 s). Fi
 ## v10 (JPEG sent, not rendered)
 - "Kumpulan syarikat" (23.6-25.4 s): the glass building is hidden and the 11 subsidiaries' logos (from mcorp.gov.my/subsidiaries-2) come up on white cards.
 - Bars show three scenes at once, stacked, in `b1/b2/b3.mp4` (506 x 462 / 748 / 1078). Current panels are stills used as placeholders. The real clips are to come from the user's Drive folder (MIP, GTP, Halal Hub, Maya Resort montages); its download quota was exceeded.
+
+### v10, second draft (JPEG sent, not rendered)
+- Subsidiary logos are now solid 3D cut-outs without cards: `logos3d/trace.py` (silhouettes + faces), then `node logos3d/render.js OUT THREE_DIR DATA 705:60`, encoded to `hf/assets/video/logos.webm` (starts at film 23.5 s).
+- Bars: `bars.py CLIPDIR OUTDIR` stacks clips from the Halal Hub film, the MIP and Maya Resort montages (WhatsApp copies) and two GTP drone stills. The meeting photos (inv1-4) are no longer used. No video named "summit" was found.

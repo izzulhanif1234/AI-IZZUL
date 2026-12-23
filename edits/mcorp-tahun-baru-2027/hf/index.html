@@ -52,9 +52,7 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: #05070
 #nm .n, #nm .r { position: absolute; left: 44px; overflow: hidden; white-space: nowrap; } #nm span { display: block; }
 #nm .n { top: 17px; font-size: 37.5px; line-height: 48px; font-weight: 800; letter-spacing: -.03em; color: #2b2f83; } #nm .r { top: 67px; font-size: 27px; line-height: 36px; font-weight: 700; letter-spacing: -.005em; color: #d3151d; }
 /* group companies */
-#co { left: 88px; top: 150px; width: 824px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
-#co div { width: 195px; height: 124px; border-radius: 10px; background: linear-gradient(160deg, #ffffff 0%, #f2f5ff 60%, #dfe5f8 100%); box-shadow: 0 14px 30px rgba(6,9,36,.42), inset 0 1px 0 #fff; display: flex; align-items: center; justify-content: center; }
-#co img { max-width: 157px; max-height: 92px; }
+#v-lo { left: 50px; top: 30px; width: 900px; height: 640px; }
 /* wishes */
 
 .ws { left: 1130px; top: 545px; white-space: nowrap; transform-origin: 0 50%; will-change: transform, filter; } .ws b, .li b { color: transparent; -webkit-background-clip: text; background-clip: text; background-image: linear-gradient(100deg, #aeb9d8 0%, #e9edf8 30%, #ffffff 46%, #ffffff 52%, #e9edf8 60%, #d5dcef 100%) !important; background-size: 260% 100%; }
@@ -94,7 +92,7 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: #05070
   <div id="ttl" class="abs"><div class="a">Ucapan Tahun Baharu</div><div class="m"><div class="b">2027</div></div></div>
   <div id="nm" class="abs"><div class="pl"></div><div class="ac"></div><div class="n"><span>YBhg. Datuk Saiful Hazwa bin Kipli</span></div><div class="r"><span>Ketua Pegawai Eksekutif MCORP</span></div><div class="sh"></div></div>
   <div id="C" class="fill"><video id="v-ic" class="clip abs" data-hf-media-start-basis="local" src="assets/video/icons.webm" data-start="20.4" data-duration="8.6" data-media-start="0" data-track-index="4" muted playsinline></video>
-    <div id="co" class="abs"><div><img src="assets/img/syarikat/01.png" /></div><div><img src="assets/img/syarikat/02.png" /></div><div><img src="assets/img/syarikat/03.png" /></div><div><img src="assets/img/syarikat/04.png" /></div><div><img src="assets/img/syarikat/05.png" /></div><div><img src="assets/img/syarikat/06.png" /></div><div><img src="assets/img/syarikat/07.png" /></div><div><img src="assets/img/syarikat/08.png" /></div><div><img src="assets/img/syarikat/09.png" /></div><div><img src="assets/img/syarikat/10.png" /></div><div><img src="assets/img/syarikat/11.png" /></div></div>
+    <video id="v-lo" class="clip abs" data-hf-media-start-basis="local" src="assets/video/logos.webm" data-start="23.5" data-duration="2" data-media-start="0" data-track-index="14" muted playsinline></video>
     <div class="abs h">Setinggi-tinggi penghargaan</div>
     <div class="abs li" id="i1"><b>Warga kerja MCORP</b></div><div class="abs li" id="i2"><b>Kumpulan syarikat</b></div><div class="abs li" id="i3"><b>Rakan strategik</b></div>
   </div>
@@ -144,7 +142,7 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: #05070
   [[1,21.9,23.5],[2,23.7,25.35],[3,25.5,0]].forEach(([n,t,o])=>{const e=`#i${n} b`;tl.fromTo(e,{y:34,opacity:0,filter:"blur(14px)"},{y:0,opacity:1,filter:"blur(0px)",duration:.9,ease:"expo.out"},t);tl.fromTo(e,{backgroundPosition:"100% 0"},{backgroundPosition:"0% 0",duration:1.8,ease:"sine.inOut"},t+.1);if(o)tl.to(e,{opacity:0,y:-22,filter:"blur(8px)",duration:.24,ease:"sine.in"},o-.04);});
   // the group's own marks take the place of the glass building
   tl.to("#v-ic",{opacity:0,duration:.18,ease:"none"},23.42);tl.set("#v-ic",{opacity:1},25.4);
-  tl.fromTo("#co div",{opacity:0,y:36,scale:.86},{opacity:1,y:0,scale:1,duration:.6,ease:"expo.out",stagger:.028},23.6);tl.to("#co div",{opacity:0,y:-18,duration:.22,ease:"sine.in",stagger:.008},25.2);
+
   // growth
   cut("#D",K3,43.6);tl.set("#sr2",{opacity:0},0);tl.set("#sr2",{opacity:1},K3);
   [[1,36.3],[2,37.9],[3,39.35]].forEach(([n,t])=>{const h=[210,340,490][n-1],b="#b"+n;tl.set(b,{visibility:"hidden"},0);tl.set(b,{visibility:"visible"},t);
