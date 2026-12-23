@@ -138,8 +138,8 @@ def s00():      # pembuka: kipas tertutup berdiri macam monolit atas air hitam, 
         if p[2]<.1: continue
         q=len(V); V+=[p+v,p+[s_*.5,0,0],p-v,p-[s_*.5,0,0]]; F.append((q,q+1,q+2,q+3))
     mesh('percik',V,F,mat('percik',(1,.34,.05),emit=8))
-    l=bpy.data.lights.new('p','POINT'); l.energy=330; l.color=(1,.55,.2); l.shadow_soft_size=.15; o=bpy.data.objects.new('p',l); bpy.context.collection.objects.link(o); o.location=(-1.5,-1.35,7.4)
-    area((-6,-9,9),(0,0,6),2.2,480,(1,.78,.52)); area((7,5,9),(0,0,5),2.5,2600,(.16,.36,1)); area((-7,6,7),(0,0,5),2,1500,(.20,.42,1)); area((3.5,-10,3),(0,0,5.5),5,260,(.6,.7,1)); world((.004,.010,.04),.5); mesh('kabus',[(-40,26,-14),(40,26,-14),(40,26,31),(-40,26,31)],[(0,1,2,3)],mat('kabus',tex=A+'kabus.png',rough=1,emit=1.0),[(0,0),(1,0),(1,1),(0,1)])
+    l=bpy.data.lights.new('p','POINT'); l.energy=330; l.color=(1,.55,.2); l.shadow_soft_size=.15; o=bpy.data.objects.new('p',l); bpy.context.collection.objects.link(o); o.location=(-1.5,-1.35,7.4); o.visible_glossy=False
+    area((-6,-9,9),(0,0,6),2.2,480,(1,.78,.52)); area((7,5,9),(0,0,5),2.5,2600,(.16,.36,1)); area((-7,6,7),(0,0,5),2,1500,(.20,.42,1)); area((3.5,-10,3),(0,0,5.5),5,260,(.6,.7,1)).visible_glossy=False; world((.004,.010,.04),.5); mesh('kabus',[(-40,26,-14),(40,26,-14),(40,26,31),(-40,26,31)],[(0,1,2,3)],mat('kabus',tex=A+'kabus.png',rough=1,emit=1.0),[(0,0),(1,0),(1,1),(0,1)])
     dust(130,((-9,9),(-6,3),(.4,12)),size=.010,em=3); cam((-1.2,-15.8,1.5),(0.0,0,4.85),27,fs=2.0,focus=(0,-1,6))
 def s01(): e=stand(); fan(.46,par=e); wall(); key(); dust(130,((-11,11),(-9,1),(0,13))); cam((-2.6,-13.2,4.6),(-3.3,0,5.5),29,fs=2.4,focus=(-5,-.5,6))
 def s02(): e=stand(); fan(1,par=e); wall(); key(); dust(90,((-11,11),(-9,-2),(0,13))); cam((0,-15.2,4.4),(0,0,6.35),30,fs=4,focus=(0,-.5,7))
@@ -159,7 +159,7 @@ def hall(night=False):   # lantai kipas emas + ibu pejabat + kotak projek
     rbox('alas',(7.6,1.9,.3),(0,9.5,.55),mat('alas',(.05,.012,.008),rough=.2,coat=1),bev=.1); card('hq',A+'c_hq.png',7.0,(0,9.2,.72),emit=.12 if not night else .32,tint=(1,.74,.48) if night else (1,.95,.88))
 def tapak():    # tapak sebenar: kamera dipadankan dengan gambar drone 0318 (tinggi 14 m, ufuk 54%), bayang ditangkap atas tanah
     bpy.ops.mesh.primitive_plane_add(size=400,location=(0,100,0)); bpy.context.object.is_shadow_catcher=True; bpy.context.scene.render.film_transparent=True
-    cam((0,0,14),(0,100,14+3.4),24); area((-42,6,72),(0,46,4),7,185000,(1,.86,.68)); area((60,-20,40),(0,48,10),40,14000,(.75,.85,1)); world((.80,.88,1),.42)
+    cam((0,0,14),(0,100,14+3.4),24); area((-24,10,96),(0,46,4),9,250000,(1,.86,.68)); area((60,-20,40),(0,48,10),40,14000,(.75,.85,1)); world((.80,.88,1),.42)
 def s07(): tapak(); kotak(0,17,(19.0,42,0),(math.pi/2,0,-.62),emit=.10,dep=5.2,sk=5.9)
 def s08():
     tapak()

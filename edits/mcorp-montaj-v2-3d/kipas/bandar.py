@@ -186,11 +186,11 @@ def light(night=False):
     if night: bg.inputs[0].default_value=(.10,.16,.60,1); bg.inputs[1].default_value=.42; sunlight((-.5,-.6,.8),'#8fa8ff',.9,.03)
     else: bg.inputs[0].default_value=(.80,.82,1,1); bg.inputs[1].default_value=.42; sunlight((-1.0,.15,.50),'#ffd2a0',4.6,.02)
 def jpg(n): return f'{OUT}/{n}.png'
-def pts(name,wd=1920,ht=1080,total=3.2e6):   # titik LiDAR dalam ruang kamera, dibuang yang terlindung
-    s=bpy.context.scene; co=s.camera; Mi=np.array(co.matrix_world.inverted()); f=co.data.lens/36*wd
+def pts(name,wd=1920,ht=1080,total=3.2e6,padat=1.):   # titik LiDAR dalam ruang kamera, dibuang yang terlindung
+    bpy.context.view_layer.update(); s=bpy.context.scene; co=s.camera; Mi=np.array(co.matrix_world.inverted()); f=co.data.lens/36*wd
     m=bpy.data.materials.new('z'); m.use_nodes=True; t=m.node_tree; cd=t.nodes.new('ShaderNodeCameraData'); em=t.nodes.new('ShaderNodeEmission'); t.links.new(cd.outputs['View Z Depth'],em.inputs[0]); t.links.new(em.outputs[0],t.nodes['Material Output'].inputs[0])
     dof=co.data.dof.use_dof; co.data.dof.use_dof=False; vl=s.view_layers[0]; vl.material_override=m; c=s.cycles; o=(c.samples,c.use_denoising); c.samples=1; c.use_denoising=False; c.max_bounces=0; s.view_settings.view_transform='Raw'; s.render.resolution_percentage=100; s.render.resolution_x,s.render.resolution_y=wd,ht; s.render.image_settings.file_format='OPEN_EXR'; s.render.filepath=A+name+'.exr'; bpy.ops.render.render(write_still=True); vl.material_override=None; co.data.dof.use_dof=dof
-    Z=cv2.imread(A+name+'.exr',cv2.IMREAD_UNCHANGED)[:,:,0]; Z=np.where(Z<=0,1e9,Z); rng=np.random.default_rng(1); C={}; P=[]; Zm=cv2.dilate(Z,np.ones((3,3)))
+    zi=bpy.data.images.load(A+name+'.exr'); zi.colorspace_settings.name='Non-Color'; Z=np.empty(wd*ht*4,'f4'); zi.pixels.foreach_get(Z); Z=Z.reshape(ht,wd,4)[::-1,:,0].copy(); Z=np.where(Z<=0,1e9,Z); rng=np.random.default_rng(1); C={}; P=[]; Zm=cv2.dilate(Z,np.ones((3,3)))
     for ob in s.objects:
         if ob.type!='MESH' or ob.data.name.startswith(('langit',)) or ob.name.startswith(('sea','back','langit','bukit','lampu','rumput')): continue
         me=ob.data; k=me.name
@@ -204,14 +204,14 @@ def pts(name,wd=1920,ht=1080,total=3.2e6):   # titik LiDAR dalam ruang kamera, d
             vv=v@T[:3,:3].T+T[:3,3]
         def emitp(X,wt):
             z=-X[:,2]; ok=z>1; X,wt=X[ok],wt[ok]; z=z[ok]; u=X[:,0]/z*f+wd/2; w=ht/2-X[:,1]/z*f; ok=(u>=0)&(u<wd-1)&(w>=0)&(w<ht-1); X,wt,z,u,w=X[ok],wt[ok],z[ok],u[ok],w[ok]; ok=z<Zm[w.astype(int),u.astype(int)]*1.004+.25; P.append(np.c_[X[ok],wt[ok]])
-        a,b_,c_=vv[q[:,0]],vv[q[:,1]],vv[q[:,2]]; ar=np.linalg.norm(np.cross(b_-a,c_-a),axis=1)/2; zc=np.maximum(-(a+b_+c_)[:,2]/3,3); tree=k.startswith(('tree','palm')); g=k.startswith('tanah'); w=ar*(f/zc)**2*(.035 if g else .05 if tree else .07); 
+        a,b_,c_=vv[q[:,0]],vv[q[:,1]],vv[q[:,2]]; ar=np.linalg.norm(np.cross(b_-a,c_-a),axis=1)/2; zc=np.maximum(-(a+b_+c_)[:,2]/3,3); tree=k.startswith(('tree','palm')); g=k.startswith('tanah'); w=padat*ar*(f/zc)**2*(.035 if g else .05 if tree else .07); 
         cen=(a+b_+c_)/3; w*=(np.abs(cen[:,0]/zc*f)<wd*.7)&(np.abs(cen[:,1]/zc*f)<ht*.8)&(cen[:,2]<-1)
         n=min(rng.poisson(min(w.sum(),3e6)),2500000)
         if n: i=rng.choice(len(w),n,p=w/w.sum()); r1=np.sqrt(rng.random(n))[:,None]; r2=rng.random(n)[:,None]; emitp(a[i]*(1-r1)+b_[i]*r1*(1-r2)+c_[i]*r1*r2,rng.uniform(.10,.38,n)*(.6 if g else 1))
         if not tree and not g:
-            x,y=vv[e[:,0]],vv[e[:,1]]; zc=np.maximum(-(x+y)[:,2]/2,3); w=np.linalg.norm(y-x,axis=1)*f/zc*1.1*((x+y)[:,2]<-2); w*=np.minimum(1,(np.linalg.norm(y-x,axis=1)/2.5))**1.2; n=min(rng.poisson(min(w.sum(),2e6)),900000)
+            x,y=vv[e[:,0]],vv[e[:,1]]; zc=np.maximum(-(x+y)[:,2]/2,3); w=np.linalg.norm(y-x,axis=1)*f/zc*1.1*padat*((x+y)[:,2]<-2); w*=np.minimum(1,(np.linalg.norm(y-x,axis=1)/2.5))**1.2; n=min(rng.poisson(min(w.sum(),2e6)),900000)
             if n: i=rng.choice(len(w),n,p=w/w.sum()); h=rng.random(n)[:,None]; emitp(x[i]*(1-h)+y[i]*h,rng.uniform(.6,1.1,n))
-    np.save(A+name+'_z.npy',(Z<3000).astype('u1'))
+    yy,xx=np.mgrid[0:ht,0:wd]; np.save(A+name+'_z.npy',(Z*np.sqrt(1+((xx-wd/2)/f)**2+((yy-ht/2)/f)**2)<2950).astype('u1'))
     P=np.concatenate(P).astype('<f4'); P=P[rng.permutation(len(P))][:int(total)]; P.tofile(f'{OUT}/{name}.pts'); open(f'{OUT}/{name}.json','w').write('{"f":%f}'%f); print(name,len(P),'titik')
 def dusk(n): render(jpg(n),1920,1080,SPP,EXPO,'AgX - Medium High Contrast')
 EXPO=.22
@@ -380,4 +380,4 @@ if __name__=='__main__':
         s,*o=s.split('+'); reset(); globals()['b'+s](); sc=bpy.context.scene; 
         import types; rs=sc.render; w,h=int(1920*SC),int(1080*SC)
         if 'p' not in o or 'r' in o: render(jpg('b'+s),w,h,SPP,EXPO)
-        if 'p' in o: pts('b'+s)
+        if 'p' in o: pts('b'+s,padat=3. if s=='8' else 1.6)

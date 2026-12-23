@@ -9,7 +9,7 @@ export const INTRO: Babak[] = [
   {id: 'warisan', saat: 2.4, teks: 'Berakar pada warisan'}, {id: 'bandar', saat: 3, teks: 'Membesar bersama rakyatnya'},
   {id: 'mcorp', saat: 2.4, teks: 'Hari ini, bab baharu dibina'}, {id: 'imbas', saat: 2.4}, {id: 'porch', saat: 2}, {id: 'kotak', saat: 1.8}, {id: 'enam', saat: 3},
 ];
-export const ENDING: Babak[] = [{id: 'kembali', saat: 3.4, teks: 'Setiap pencapaian, kembali kepada Melaka'}, {id: 'malam', saat: 3.4, teks: 'Satu negeri, satu hala tuju'}, {id: 'lampu', saat: 3}, {id: 'logo', saat: 5}];
+export const ENDING: Babak[] = [{id: 'kembali', saat: 3.4, teks: 'Setiap pencapaian,\nkembali kepada Melaka'}, {id: 'malam', saat: 3.4, teks: 'Satu negeri, satu hala tuju'}, {id: 'lampu', saat: 3}, {id: 'logo', saat: 5}];
 const FPS = 30; export const jumlah = (b: Babak[]) => Math.round(b.reduce((a, x) => a+x.saat, 0)*FPS);
 // ---------------------------------------------------------------- alat
 const jepit = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const, halus = Easing.bezier(.45, 0, .2, 1);
@@ -20,7 +20,7 @@ const Gambar: React.FC<{f: string; dari?: number; ke?: number; asal?: string; ta
 };
 const Teks: React.FC<{s: string}> = ({s}) => {
   const t = useCurrentFrame(), {durationInFrames: n} = useVideoConfig();
-  return <div style={{position: 'absolute', left: 0, right: 0, bottom: 92, textAlign: 'center', fontFamily: 'M', fontWeight: 700, fontSize: 60, color: '#fff', textShadow: '0 2px 26px rgba(0,0,0,.85), 0 0 90px rgba(0,0,0,.7)',
+  return <div style={{position: 'absolute', left: 0, right: 0, bottom: 92, textAlign: 'center', whiteSpace: 'pre-line', lineHeight: 1.22, fontFamily: 'M', fontWeight: 700, fontSize: 60, color: '#fff', textShadow: '0 2px 26px rgba(0,0,0,.85), 0 0 90px rgba(0,0,0,.7)',
     opacity: interpolate(t, [2, 14, n-10, n], [0, 1, 1, 0], jepit), filter: `blur(${interpolate(t, [2, 16], [14, 0], jepit)}px)`, letterSpacing: `${interpolate(t, [2, 18], [.05, .005], {...jepit, easing: Easing.out(Easing.cubic)})}em`}}>{s}</div>;
 };
 const Bawah: React.FC<{k?: number}> = ({k = .6}) => <AbsoluteFill style={{background: `linear-gradient(transparent 66%, rgba(0,0,0,${k}))`}} />;
@@ -35,7 +35,7 @@ const ISI: Record<string, React.FC> = {
   buka: () => <Gambar f="k01.jpg" ke={1.06} />,
   peta: () => <><Gambar f="k02.jpg" ke={1.12} asal="50% 35%" /><Bawah k={.75} /></>,
   selam: () => { const p = lengkung([[0, 1300, 200], [1.6, 700, 560]]); return <><Gambar f="k03.jpg" ke={1.25} asal="45% 45%" /><Bawah /><Cahaya p={p} besar={.7} /></>; },
-  warisan: () => { const t = useCurrentFrame()/FPS, p = lengkung([[0, 300, 260], [1.2, 1050, 330], [2.4, 1900, 200]]); return <><Lidar n="b8" g={interpolate(t, [.2, 1.9], [.1, 1], jepit)} c={pusat(p, t, .8)} /><Bawah /></>; },
+  warisan: () => { const t = useCurrentFrame()/FPS, p = lengkung([[0, 300, 260], [1.2, 1050, 330], [2.4, 1900, 200]]); return <><Lidar n="b8" terang={.36} g={interpolate(t, [.2, 1.9], [.1, 1], jepit)} c={pusat(p, t, .8)} /><Bawah /></>; },
   bandar: () => { const t = useCurrentFrame()/FPS, p = lengkung([[0, 100, 640], [1.5, 1330, 300], [3, 1880, 180]]); return <><Lidar n="b6" g={interpolate(t, [.3, 2.4], [0, 1], jepit)} c={pusat(p, t)} /><Bawah /><Cahaya p={p} besar={.7} /></>; },
   mcorp: () => { const t = useCurrentFrame()/FPS, p = lengkung([[0, 60, 420], [1.2, 1330, 300], [2.4, 1000, 60]]); return <><Lidar n="d0318" c={pusat(p, t)} /><Bawah /><Cahaya p={p} besar={.9} /></>; },
   imbas: () => { const t = useCurrentFrame()/FPS; return <Lidar n="d0318" g={interpolate(t, [.1, 2.2], [0, 1], jepit)} />; },
