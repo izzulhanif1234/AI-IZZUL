@@ -4,8 +4,9 @@ C,O=sys.argv[1:3];os.makedirs(O,exist_ok=True)
 # panel: (width, height, [(file, start, speed, seconds on screen, centre x, centre y, zoom)])
 HH,MI,MA='halal2.mov','wa_mip.mp4','wa_maya.mp4'
 # start times are picked between the films' own captions and transitions; crops keep their corner logos and subtitles out
-B={1:(7.5,[[(506,268,[(HH,65.75,.5,2.6,.45,.42,1.45),(MA,79.2,.5,2.5,.5,.42,1.4),(MA,118.12,.17,2.4,.47,.42,1.55)])],
-           [(250,188,[(MI,126.0,.2,3.7,.42,.5,1.6),(MA,116.55,.18,3.8,.42,.42,1.6)]),(250,188,[(MI,127.7,.25,3.7,.44,.47,1.75),(HH,65.75,.4,3.8,.5,.4,1.5)])]]),
+# bar 1 waits for the user's summit film (Drive IMG_3496.MOV): it goes in the top panel. No signing / MIDA / Maersk group photos here, by request.
+B={1:(7.5,[[(506,268,[(MA,79.2,.35,3.8,.5,.42,1.4),(HH,65.75,.4,3.7,.45,.42,1.45)])],
+           [(250,188,[(HH,65.75,.4,3.7,.5,.4,1.5),(MI,109.0,.4,3.8,.42,.5,1.35)]),(250,188,[(HH,68.05,.3,3.7,.4,.5,1.35),(MA,79.2,.35,3.8,.62,.42,1.7)])]]),
    2:(5.9,[[(506,290,[(MI,91.6,.5,3,.4,.47,1.35),(MI,5.0,.5,2.9,.5,.55,1.35)])],
            [(506,226,[('g349.jpg',0,1,3,.66,.5,1.25),('g350.jpg',0,1,2.9,.55,.6,1.25)])],
            [(506,220,[(MA,97.0,.4,3,.5,.45,1.4),(MI,101.2,.5,2.9,.5,.42,1.4)])]]),
