@@ -4,9 +4,10 @@ C,O=sys.argv[1:3];os.makedirs(O,exist_ok=True)
 # panel: (width, height, [(file, start, speed, seconds on screen, centre x, centre y, zoom)])
 HH,MI,MA='halal2.mov','wa_mip.mp4','wa_maya.mp4'
 # start times are picked between the films' own captions and transitions; crops keep their corner logos and subtitles out
-# bar 1 waits for the user's summit film (Drive IMG_3496.MOV): it goes in the top panel. No signing / MIDA / Maersk group photos here, by request.
-B={1:(7.5,[[(506,268,[(MA,79.2,.35,3.8,.5,.42,1.4),(HH,65.75,.4,3.7,.45,.42,1.45)])],
-           [(250,188,[(HH,65.75,.4,3.7,.5,.4,1.5),(MI,109.0,.4,3.8,.42,.5,1.35)]),(250,188,[(HH,68.05,.3,3.7,.4,.5,1.35),(MA,79.2,.35,3.8,.62,.42,1.7)])]]),
+# bar 1: only the National Investment Summit 2026 film (user's IMG_3496.MOV, saved as summit.mov)
+NS='summit.mov'
+B={1:(7.5,[[(506,268,[(NS,29.6,.8,2.6,.5,.55,1.12),(NS,41.2,.7,2.5,.6,.4,1.3),(NS,49.2,.8,2.4,.5,.5,1.15)])],
+           [(250,188,[(NS,.3,.6,3.0,.58,.42,1.25),(NS,55.4,.7,4.5,.5,.5,1.2)]),(250,188,[(NS,49.4,.7,2.6,.5,.45,1.3),(NS,18.7,.7,2.4,.45,.6,1.15),(NS,45.0,.7,2.5,.6,.55,1.25)])]]),
    2:(5.9,[[(506,290,[(MI,91.6,.5,3,.4,.47,1.35),(MI,5.0,.5,2.9,.5,.55,1.35)])],
            [(506,226,[('g349.jpg',0,1,3,.66,.5,1.25),('g350.jpg',0,1,2.9,.55,.6,1.25)])],
            [(506,220,[(MA,97.0,.4,3,.5,.45,1.4),(MI,101.2,.5,2.9,.5,.42,1.4)])]]),
