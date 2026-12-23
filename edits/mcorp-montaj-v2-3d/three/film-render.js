@@ -1,0 +1,10 @@
+// node film-render.js FILM OUT_DIR shard/of [t1,t2,...]   -> JPEG frames at 30 fps (skips the ones that exist)
+import {createRequire} from 'module'; import http from 'http'; import fs from 'fs'; import path from 'path'; import {fileURLToPath} from 'url';
+const {chromium} = createRequire(import.meta.url)(process.env.PW || 'playwright'), D = path.dirname(fileURLToPath(import.meta.url)), T = {'.html': 'text/html', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.json': 'application/json'};
+const srv = http.createServer((q, r) => { const f = path.join(D, decodeURIComponent(q.url.split('?')[0])); if (!f.startsWith(D) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, {'content-type': T[path.extname(f)] || 'application/octet-stream'}); fs.createReadStream(f).pipe(r); }).listen(0);
+const [film, out, shard = '0/1', ts] = process.argv.slice(2), [i, n] = shard.split('/').map(Number), N = {intro: 642, ending: 501}[film]; fs.mkdirSync(out, {recursive: true});
+const b = await chromium.launch({args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']}), p = await b.newPage({viewport: {width: 1920, height: 1080}}); p.on('pageerror', e => console.log(e.message)); p.on('console', m => m.type() == 'error' && console.log(m.text().slice(0, 900)));
+await p.goto(`http://localhost:${srv.address().port}/film.html?f=${film}`); await p.waitForFunction(() => document.title == 'ready', {timeout: 90000}); const t0 = Date.now(); let k = 0;
+const list = ts ? ts.split(',').map(Number).filter((_, j) => j % n == i).map(t => [t, `${out}/${film}-${t.toFixed(2).padStart(5, '0')}.jpg`]) : [...Array(N).keys()].filter(f => f % n == i).map(f => [f/30, `${out}/${String(f).padStart(4, '0')}.jpg`]);
+for (const [t, f] of list) { if (!ts && fs.existsSync(f)) continue; await p.evaluate(t => window.draw(t), t); await p.screenshot({path: f+'.tmp', type: 'jpeg', quality: 95}); fs.renameSync(f+'.tmp', f); if (++k % 25 == 0 || ts) console.log(film, shard, t.toFixed(2), ((Date.now()-t0)/k/1000).toFixed(2)+' s/frame'); }
+await b.close(); srv.close();

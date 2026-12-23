@@ -2,3 +2,4 @@ node_modules/
 data/*.pts
 data/*.tri
 __pycache__/
+footage/
