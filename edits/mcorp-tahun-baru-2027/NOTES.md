@@ -52,3 +52,7 @@ Source: Drive folder "UCAPAN TAHUN BARU DATUK KPE", one DJI 4K take (53.5 s). Fi
 ## v9
 - Spelling is "Tahun Baharu", never "Tahun Baru": opening title, closing title and three captions.
 - Closing title is 71 px (was 84) so the longer word keeps the same side margin as "2027".
+
+## v10 (JPEG sent, not rendered)
+- "Kumpulan syarikat" (23.6-25.4 s): the glass building is hidden and the 11 subsidiaries' logos (from mcorp.gov.my/subsidiaries-2) come up on white cards.
+- Bars show three scenes at once, stacked, in `b1/b2/b3.mp4` (506 x 462 / 748 / 1078). Current panels are stills used as placeholders. The real clips are to come from the user's Drive folder (MIP, GTP, Halal Hub, Maya Resort montages); its download quota was exceeded.
