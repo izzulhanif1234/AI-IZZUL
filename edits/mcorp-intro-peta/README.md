@@ -11,7 +11,10 @@ Babak projek dan 2026 berdiri di atas Tasik Ayer Keroh (kontur OSM sebenar). Itu
 | `bahan.py WORK` | foto sebenar -> potongan + peta dalam |
 | `dunia.js` | langit siang HDR, laut, potongan 2.5D, cahaya, lensa, siar akhir |
 | `peta.js` | tanah, bangunan, pokok, model Menara Taming Sari |
-| `adegan.js` | 10 babak JPEG |
+| `adegan.js` | 10 babak JPEG (`f=x`) |
+| `benda.js` | kapal, foto mercu tanda, logo, panel projek, angka 2026 |
+| `filem.js` | animasi intro: satu kamera tanpa potongan, 29.6 saat, ikut rentak (`f=intro`) |
+| `muzik.py` | panjangkan muzik intro pada sempadan rentak |
 | `render.mjs WORK x OUT i/n N nombor,...` / `uji.sh` | render penuh / semakan cepat |
 
 Status: JPEG untuk kelulusan. Video belum dirender. Plot tepat Menara MITC dalam kompleks MITC belum disahkan (OSM tak namakan tapaknya).
@@ -25,3 +28,8 @@ Status: JPEG untuk kelulusan. Video belum dirender. Plot tepat Menara MITC dalam
 - Masjid Selat Melaka: Michael Coghlan, flickr.com/photos/mikecogh/35846466695 (CC BY-SA 2.0), latar dibuang & warna dilaras
 - Rujukan bentuk Menara Taming Sari: Sham Hardy, flickr.com/photos/xshamx (CC BY-SA 2.0)
 - Menara MCORP, logo dan klip projek: rakaman pengguna
+
+## Video
+
+`DR=.75 node render.mjs WORK intro OUT i/n 4` (jalankan `i` = 0..n-1 serentak; bingkai yang sudah ada dilangkau), kemudian
+`ffmpeg -framerate 30 -i OUT/%04d.jpg -i WORK/pt/intro_panjang.wav -c:v libx264 -crf 14 -pix_fmt yuv420p -c:a aac -b:a 320k intro.mp4`
