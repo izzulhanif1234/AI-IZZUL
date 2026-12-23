@@ -18,3 +18,4 @@ python ../audio/make.py WORK && ../build.sh WORK
 - `three/film.js`: semua babak, laluan kamera, teks (`story(...)`) dan masa.
 - `three/scene.js`, `render.js`, `jpeg/`: still konsep.
 - Model landmark dan bangunan MCORP ialah anggaran, bukan ukuran sebenar.
+- `out/Draf6_..._MASTER.mp4` (169 MB) tak masuk git sebab had 100 MB GitHub; versi dalam git ialah salinan 60 MB.
