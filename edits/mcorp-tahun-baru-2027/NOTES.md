@@ -62,3 +62,4 @@ Source: Drive folder "UCAPAN TAHUN BARU DATUK KPE", one DJI 4K take (53.5 s). Fi
 - Bars: `bars.py CLIPDIR OUTDIR` stacks clips from the Halal Hub film, the MIP and Maya Resort montages (WhatsApp copies) and two GTP drone stills. The meeting photos (inv1-4) are no longer used. No video named "summit" was found.
 - Third draft: group photos (signing, MIDA, Maersk) removed from bar 1 by request; the user wants Drive IMG_3496.MOV there (download still quota-blocked).
 - Fourth draft: the user sent IMG_3496.MOV in chat (National Investment Summit 2026); bar 1 now uses only that film. JPEG sent, not rendered.
+- v10 rendered and delivered: new MITC logo (2026), buildings icon removed, summit film in bar 1. Checked: 1860 frames, 62.0 s, audio identical to v9, only 23.4-25.5 s and 36.3-43.5 s differ.
