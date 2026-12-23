@@ -1,0 +1,104 @@
+[
+ {
+  "id": "01_hook_a",
+  "at": 0.25,
+  "end": 2.2,
+  "text": "Dua ribu dua puluh enam."
+ },
+ {
+  "id": "02_hook_b",
+  "at": 2.3,
+  "end": 6.6,
+  "text": "Nilai aset MCORP, melepasi sasaran satu bilion ringgit."
+ },
+ {
+  "id": "03_title",
+  "at": 7.3,
+  "end": 10.2,
+  "text": "Pencapaian Utama, Perbadanan Melaka."
+ },
+ {
+  "id": "04_aset",
+  "at": 10.8,
+  "end": 19.0,
+  "text": "Sehingga tiga puluh satu Oktober, nilai aset tanah dan bangunan mencecah satu ribu lapan puluh satu perpuluhan lima juta ringgit."
+ },
+ {
+  "id": "05_faix",
+  "at": 19.4,
+  "end": 32.3,
+  "text": "Fakulti Kecerdasan Buatan dan Keselamatan Siber, kerjasama MCORP dan UTeM. Kemajuan lapan puluh lima peratus, dengan potensi hasil sewaan empat puluh lapan perpuluhan enam juta ringgit."
+ },
+ {
+  "id": "06_mip",
+  "at": 32.35,
+  "end": 44.2,
+  "text": "Melaka Inland Port, pintu masuk logistik strategik Melaka. Kapasiti dua belas ribu enam ratus TEU sebulan, dan anggaran hasil melebihi lima puluh juta ringgit setahun."
+ },
+ {
+  "id": "07_mhh",
+  "at": 44.9,
+  "end": 54.8,
+  "text": "Melaka Halal Hub dua titik kosong. Selepas majlis pecah tanah pada April, enam ekar tanah dijual kepada Kewpie Malaysia."
+ },
+ {
+  "id": "08_gtp",
+  "at": 55.9,
+  "end": 64.8,
+  "text": "German Technology Park. Galeri jualannya dirasmikan pada Februari, dengan rundingan bersama pelabur berpotensi."
+ },
+ {
+  "id": "09_maya",
+  "at": 65.9,
+  "end": 75.8,
+  "text": "Maya Resort, Umbai. Produk pelancongan baharu Melaka, dijangka siap November dua ribu dua puluh tujuh."
+ },
+ {
+  "id": "10_geo",
+  "at": 76.9,
+  "end": 85.6,
+  "text": "Pusat Informasi Taman Laut dan Galeri Geopark Melaka di Pulau Besar, menyokong penarafan Geopark Kebangsaan."
+ },
+ {
+  "id": "11_tvet",
+  "at": 86.6,
+  "end": 90.4,
+  "text": "Pencapaian TVET MCORP."
+ },
+ {
+  "id": "12_t1",
+  "at": 91.0,
+  "end": 96.0,
+  "text": "Sembilan perpuluhan empat juta ringgit Dana TVET negeri telah dimanfaatkan."
+ },
+ {
+  "id": "13_t2",
+  "at": 96.5,
+  "end": 101.5,
+  "text": "Tiga belas ribu empat ratus tujuh puluh satu pengunjung berdaftar."
+ },
+ {
+  "id": "14_t3",
+  "at": 102.0,
+  "end": 107.0,
+  "text": "Dua ribu dua ratus tiga puluh dua kekosongan jawatan ditawarkan."
+ },
+ {
+  "id": "15_t4",
+  "at": 107.6,
+  "end": 112.5,
+  "text": "Dua puluh tujuh daripada dua puluh sembilan permohonan diluluskan."
+ },
+ {
+  "id": "16_t5",
+  "at": 113.1,
+  "end": 118.1,
+  "text": "Tujuh ribu seratus empat puluh lapan pelajar, daripada enam puluh dua institusi."
+ },
+ {
+  "id": "17_tutup",
+  "at": 118.9,
+  "end": 123.6,
+  "text": "MCORP, memperkukuh TVET Melaka."
+ }
+]
