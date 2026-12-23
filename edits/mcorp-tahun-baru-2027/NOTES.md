@@ -48,3 +48,7 @@ Source: Drive folder "UCAPAN TAHUN BARU DATUK KPE", one DJI 4K take (53.5 s). Fi
 - Same as v7 (plain glass bars) except the bars' exit: labels slip away, then the bars sink into the table one after another, right to left, 41.95-43.5 s. They used to cut out at 43.6 s.
 - `.ed` is a bright lip that only shows during the exit; it hides the dotted seam under the moving top.
 - Tried and dropped: scenes inside the bars (stock, 3D miniatures, MCORP project photos). See git history.
+
+## v9
+- Spelling is "Tahun Baharu", never "Tahun Baru": opening title, closing title and three captions.
+- Closing title is 71 px (was 84) so the longer word keeps the same side margin as "2027".
