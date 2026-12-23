@@ -3,6 +3,8 @@
 Dunia 3D (three.js) pada koordinat sebenar: x timur, z selatan, meter, asal 2.1955 U 102.2485 T.
 Laluan: Selat Melaka (kapal) -> Masjid Selat -> Bandar Melaka -> Menara Taming Sari -> Istana Kesultanan -> Ayer Keroh -> Menara MCORP -> logo -> projek -> 2026.
 
+Babak projek dan 2026 berdiri di atas Tasik Ayer Keroh (kontur OSM sebenar). Itu pentas sahaja, bukan lokasi sebenar projek. Satu bangunan kecil tanpa nama di tebing tasik dibuang supaya tidak menghalang panel.
+
 | fail | guna |
 |---|---|
 | `tanah.py PETA OUT` | satelit + OSM + DEM -> tekstur tanah, tinggi, bangunan 3D, pokok |

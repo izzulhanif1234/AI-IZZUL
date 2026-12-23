@@ -12,7 +12,9 @@ for _p,_l in(([(545,375),(520,395),(490,430),(465,480),(455,510),(440,560),(425,
 _y,_x=np.mgrid[0:laut.shape[0],0:laut.shape[1]]; _k=(_y>1550)&(_y<2000)&(_x>1000)&(_x<1700); laut=np.where((laut>0)|((_w>0)&_k),1.,0.).astype(np.float32)
 sat=gred(sat)
 # ---- tinggi (buang bonjol bangunan), 20 m -> 60 m
-h=cv2.erode(np.clip(dem,0,None),np.ones((5,5))); h=cv2.GaussianBlur(h,(0,0),3); L20=cv2.resize(laut,(1300,1400),interpolation=cv2.INTER_AREA); h=1.5+np.clip(h-2.5,0,None)*(1-cv2.GaussianBlur(L20,(0,0),2)); GN=60; gx=np.arange(-13000,13000+1,GN,np.float32); gy=np.arange(16000,-12000-1,-GN,np.float32); mx,my=np.meshgrid((gx+13000)/20-.5,(16000-gy)/20-.5); Hg=cv2.remap(h.astype(np.float32),mx.astype(np.float32),my.astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE); Hg.astype(np.float32).tofile(O+'/tinggi.bin')
+h=cv2.erode(np.clip(dem,0,None),np.ones((5,5))); h=cv2.GaussianBlur(h,(0,0),3); L20=cv2.resize(laut,(1300,1400),interpolation=cv2.INTER_AREA); h=1.5+np.clip(h-2.5,0,None)*(1-cv2.GaussianBlur(L20,(0,0),2)); GN=60; gx=np.arange(-13000,13000+1,GN,np.float32); gy=np.arange(16000,-12000-1,-GN,np.float32); mx,my=np.meshgrid((gx+13000)/20-.5,(16000-gy)/20-.5); Hg=cv2.remap(h.astype(np.float32),mx.astype(np.float32),my.astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE); 
+_tk=[np.asarray(p) for p,t,_ in K['w'] if t.get('name')=='Tasik Ayer Keroh'][0].astype(np.float32); _X,_Y=np.meshgrid(gx,gy); _d=np.array([cv2.pointPolygonTest(_tk.reshape(-1,1,2),(float(a),float(b)),True) if 5300<a<7300 and 8100<b<9800 else -9e3 for a,b in zip(_X.ravel(),_Y.ravel())]).reshape(_X.shape); ARAS=float(np.median(Hg[_d>-30])); _q=np.clip((-_d-95)/130,0,1); Hg=np.where(_d>-225,(ARAS+.9)*(1-_q)+np.maximum(Hg,ARAS+.9)*_q,Hg).astype(np.float32)      # tebing tasik rata
+Hg.astype(np.float32).tofile(O+'/tinggi.bin')
 def tg(x,y): u=np.clip((np.asarray(x)+13000)/GN,0,len(gx)-1.001); v=np.clip((16000-np.asarray(y))/GN,0,len(gy)-1.001); i,j=u.astype(int),v.astype(int); a,b=u-i,v-j; return (Hg[j,i]*(1-a)+Hg[j,i+1]*a)*(1-b)+(Hg[j+1,i]*(1-a)+Hg[j+1,i+1]*a)*b
 WJ=dict(motorway=22,trunk=20,primary=15,secondary=12,tertiary=9.5,unclassified=7,residential=6.5,service=4.5,living_street=6,pedestrian=6,footway=2.2,motorway_link=8,trunk_link=8,primary_link=7,secondary_link=7,tertiary_link=6,path=1.6,steps=2)
 def derau(H,W,s): return cv2.resize(rng.standard_normal((int(H/s)+3,int(W/s)+3)).astype(np.float32),(W,H),interpolation=cv2.INTER_CUBIC)
@@ -53,7 +55,7 @@ def lapis(nm,x0,x1,y0,y1,m,mutu=93):
     if m<5: cv2.circle(lm,tuple(int(v) for v in ((52-x0)/m,(y1+1872)/m)),int(62/m),1.,-1,cv2.LINE_AA)
     lm=cv2.GaussianBlur(lm,(0,0),max(.8,3/m)); a=np.clip(a,0,1); cv2.imwrite(f'{O}/{nm}.jpg',(a*255).astype(np.uint8),[1,mutu]); cv2.imwrite(f'{O}/{nm}_a.png',(np.clip(lm,0,1)*255).astype(np.uint8)); return nm,(W,H),[x0,x1,y0,y1]
 TP=[('t0',-13000,13000,-12000,16000,10),('t1',-4000,8240,-4000,12384,4),('t2',-1600,1676.8,-2400,1286.4,.8),('t3',3300,5553.6,7500,9548,1.1)]
-R=[lapis(*q) for q in TP]; print(R); json.dump({n:b for n,_,b in R}|{'g':[len(gx),len(gy),GN]},open(O+'/tanah.json','w'))
+R=[lapis(*q) for q in TP]; print(R); json.dump({n:b for n,_,b in R}|{'g':[len(gx),len(gy),GN],'aras':ARAS},open(O+'/tanah.json','w'))
 # ---- bangunan
 satS=cv2.GaussianBlur(sat,(0,0),.6); V=[];N=[];C=[];U=[];I=[]; nb=0; nv=0
 BESAR={'retail':11,'commercial':13,'hotel':38,'apartments':36,'house':6.2,'detached':6.6,'semidetached_house':7,'terrace':7.4,'school':11,'industrial':9,'roof':4.5,'office':34,'university':16,'residential':14}
@@ -61,7 +63,7 @@ DIN=np.array([[.90,.88,.82],[.93,.92,.90],[.86,.82,.74],[.88,.85,.78],[.80,.78,.
 def tri(v,n,c,u):
     global nv; k=len(v); V.append(v); N.append(np.broadcast_to(n,(k,3))); C.append(np.broadcast_to(c,(k,3))); U.append(u); I.append(np.arange(nv,nv+k)); nv+=k
 import mapbox_earcut as ec
-langkau=[(-139,-503,26),(-170,-498,26),(217,-304,48),(192,-403,14),(62,-1850,60),(4305,8617,62)]; ada=[]
+langkau=[(-139,-503,26),(-170,-498,26),(217,-304,48),(192,-403,14),(62,-1850,60),(4305,8617,62),(5883,8855,6)]; ada=[]
 for p,t,inn in K['b']:
     p=np.asarray(p[:-1] if p[0]==p[-1] else p,np.float64)
     if len(p)<3: continue
@@ -75,7 +77,7 @@ for p,t,inn in K['b']:
     except: lv=0
     try: tt=float(str(t.get('height','')).replace('m',''))
     except: tt=0
-    hh=tt or (lv*3.4+1.2 if lv else BESAR.get(j,(6.5 if A<260 else 9.5 if A<1500 else 12))*r.uniform(.85,1.2)); zb=float(tg(c[0],c[1])); 
+    hh=tt or (lv*3.4+1.2 if lv else BESAR.get(j,(6.5 if A<260 else 9.5 if A<1500 else 12))*r.uniform(.85,1.2)); zb=float(tg(c[0],c[1])); _r=cv2.minAreaRect(p.astype(np.float32))[1]; hh=4. if max(_r)>170 and min(_r)<.2*max(_r) and not tt else hh; 
     px,py=int((c[0]+13000)/10),int((16000-c[1])/10); k=satS[py,px][::-1]; g=k.mean(); sat_=k.max()-k.min(); merah=k[0]>k[1]*1.12 and k[0]>k[2]*1.15
     rc=np.clip(g+(k-g)*1.5,0,1)*1.35 if not merah else (lambda u:np.array([.60,.39,.30])*(1-u)+np.array([.40,.335,.30])*u)(r.random()**1.4)*r.uniform(.82,1.08)
     if k[1]>k[0]*1.05: rc=np.array([.62,.60,.58])*r.uniform(.75,1.2) if r.random()<.55 else (lambda u:np.array([.58,.40,.32])*(1-u)+np.array([.38,.33,.30])*u)(r.random())*r.uniform(.82,1.08)
@@ -98,14 +100,14 @@ for p,t,inn in K['b']:
     nb+=1
 V=np.concatenate(V).astype(np.float32); print('bangunan',nb,'segi tiga',len(V)//3); np.concatenate([V,np.concatenate(N),np.concatenate(C),np.concatenate(U)],1).astype(np.float32).tofile(O+'/bangunan.bin')
 # ---- pokok: hanya di tempat satelit hijau, bukan atas jalan/bangunan/air
-def pokok(nm,n):
-    b=[q for q in TP if q[0]==nm][0]; x0,x1,y0,y1,m=b[1:]; W,H=int((x1-x0)/m),int((y1-y0)/m); k=np.zeros((H,W),np.uint8); pt=lambda p:np.round(np.stack([(np.asarray(p)[:,0]-x0)/m,(y1-np.asarray(p)[:,1])/m],-1)).astype(np.int32)
+def pokok(nm,n,tk=None,hd=.012,bs=1.):
+    b=[q for q in TP if q[0]==nm][0]; x0,x1,y0,y1,m=b[1:]; ax0,ay1=x0,y1; W,H=int((x1-x0)/m),int((y1-y0)/m); k=np.zeros((H,W),np.uint8); pt=lambda p:np.round(np.stack([(np.asarray(p)[:,0]-x0)/m,(y1-np.asarray(p)[:,1])/m],-1)).astype(np.int32)
     for p,t,_ in K['b']: cv2.fillPoly(k,[pt(p)],1)
     k=cv2.dilate(k,np.ones((5,5),np.uint8))
     for p,t in K['r']:
         if t.get('highway') in WJ: cv2.polylines(k,[pt(p)],False,1,max(1,round((WJ[t['highway']]+4)/m)))
     for p,t,_ in K['g']:
         if t.get('leisure')=='pitch' : cv2.fillPoly(k,[pt(p)],1)
-    k|=(cv2.imread(f'{O}/{nm}_a.png',0)>25).astype(np.uint8); X=rng.uniform(x0,x1,n*9); Y=rng.uniform(y0,y1,n*9); i=((X-x0)/m).astype(int).clip(0,W-1); j=((y1-Y)/m).astype(int).clip(0,H-1); c=satS[((16000-Y)/10).astype(int),((X+13000)/10).astype(int)]; hj=c[:,1]-.5*(c[:,0]+c[:,2]); l=c.mean(1); w=np.clip((hj-.012)*22,.03,1)*np.clip((.52-l)*4,.05,1); ok=(k[j,i]==0)&(rng.random(len(X))<w); X,Y,c=X[ok][:n],Y[ok][:n],c[ok][:n]; s=2.4+4.2*rng.random(len(X))**1.6; print(nm,'pokok',len(X)); return np.stack([X,tg(X,Y),-Y,s,rng.uniform(0,6.28,len(X)),rng.random(len(X))],1)
-np.concatenate([pokok('t2',26000),pokok('t3',7000)]).astype(np.float32).tofile(O+'/pokok.bin')
+    k|=(cv2.imread(f'{O}/{nm}_a.png',0)>25).astype(np.uint8); X=rng.uniform(*(tk[:2] if tk else (x0,x1)),n*7); Y=rng.uniform(*(tk[2:] if tk else (y0,y1)),n*7); i=((X-x0)/m).astype(int).clip(0,W-1); j=((y1-Y)/m).astype(int).clip(0,H-1); c=satS[((16000-Y)/10).astype(int),((X+13000)/10).astype(int)]; hj=c[:,1]-.5*(c[:,0]+c[:,2]); l=c.mean(1); w=np.clip((hj-hd)*22,.03,1)*np.clip((.52-l)*4,.05,1); ok=(k[j,i]==0)&(rng.random(len(X))<w); X,Y,c=X[ok][:n],Y[ok][:n],c[ok][:n]; s=(2.4+4.2*rng.random(len(X))**1.6)*bs; print(nm,'pokok',len(X)); return np.stack([X,tg(X,Y),-Y,s,rng.uniform(0,6.28,len(X)),rng.random(len(X))],1)
+np.concatenate([pokok('t2',46000),pokok('t3',7000),pokok('t1',17000,(5480,6500,8450,9500),-.02,1.25)]).astype(np.float32).tofile(O+'/pokok.bin')
 for n,a,b in [('taming',-155,-500),('istana',217,-304),('mitc',4305,8617),('masjid',62,-1850),('famosa',192,-403)]: print(n,round(float(tg(a,b)),1))
