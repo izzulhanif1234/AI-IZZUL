@@ -1,0 +1,8 @@
+// node render.js OUT_DIR s1 s2 ...   -> 1920x1080 JPEG per shot
+import {createRequire} from 'module'; import http from 'http'; import fs from 'fs'; import path from 'path'; import {fileURLToPath} from 'url';
+const {chromium} = createRequire(import.meta.url)(process.env.PW || 'playwright'), D = path.dirname(fileURLToPath(import.meta.url)), T = {'.html': 'text/html', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.woff2': 'font/woff2'};
+const srv = http.createServer((q, r) => { const f = path.join(D, decodeURIComponent(q.url.split('?')[0])); if (!f.startsWith(D) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, {'content-type': T[path.extname(f)] || 'application/octet-stream'}); fs.createReadStream(f).pipe(r); }).listen(0);
+const b = await chromium.launch({args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']}), [out, ...ss] = process.argv.slice(2); fs.mkdirSync(out, {recursive: true});
+for (const s of ss) { const t = Date.now(), p = await b.newPage({viewport: {width: 1920, height: 1080}}); p.on('pageerror', e => console.log(s, e.message)); p.on('console', m => m.type() == 'error' && console.log(s, m.text().slice(0, 600)));
+  try { await p.goto(`http://localhost:${srv.address().port}/index.html?s=${s}`); await p.waitForFunction(() => document.title == 'ready', {timeout: 80000}); await p.screenshot({path: `${out}/${s}.jpg`, quality: 94, type: 'jpeg'}); } catch (e) { console.log(s, e.message.slice(0, 200)); } console.log(s, ((Date.now()-t)/1000).toFixed(0)+'s'); await p.close(); }
+await b.close(); srv.close();
