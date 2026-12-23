@@ -75,7 +75,7 @@ def i3():
     cam((.0,-1.5,-.5),(0,20,-.15),30)
 def i4():
     studio(-2.62,.10); cahayalatar(-2.6,60,e=1.5); area((0,30,12),(0,12,0),30,5200,(.45,.6,1.),sy=6); area((0,-6,14),(0,14,-1),14,1500,(1,.93,.85),sy=5)
-    for i in range(7): a=math.radians((i-3)*13.2); papan('P%d.png'%i,2.42,5.1,(math.sin(a)*13.2,20-math.cos(a)*7.4+(abs(i-3)*.0),0),-math.degrees(a)*1.25)
+    for i in range(7): j=i-3; papan('P%d.png'%i,2.42,5.1,(j*2.86,12.6+j*j*.16,0),-j*9)
     cam((0,-3.4,.15),(0,14,-.12),28.5)
 def i5():    kepingan(); studio(-5.3); lampu(); cahayalatar(); orbit(12,2.2,15.4,33,to=(-.2,13,-.15))
 def i6():    kepingan(); studio(-5.3); lampu(); cam((0,0,0),(0,1,0))
@@ -110,8 +110,8 @@ def lampulogo():
     area((-9,3,7),(0,13,1),3,1500,(.62,.78,1.),sy=12); area((10,5,5),(0,13,0),2.4,1900,(1,.74,.46),sy=12); area((-3,-9,9),(0,13,0),13,2300,(.9,.95,1),sy=7); area((0,24,9),(0,12,0),18,2200,(.35,.52,1.),sy=5); area((0,8,13),(0,13,0),12,700,(1,1,1),sy=4)
 def e1():                       # tujuh blok dalam formasi anak panah
     studio(-2.62,.10); cahayalatar(-2.6,70,e=1.5); area((0,34,14),(0,12,0),30,6200,(.45,.6,1.),sy=6).visible_glossy=False; k=area((-7,-6,15),(0,12,-1),9,2600,(1,.88,.74),sy=5); k.visible_glossy=False
-    for i,j in enumerate((-3,-2,-1,0,1,2,3)): papan('P%d.png'%i,2.42,5.1,(j*3.35,9.2+abs(j)*2.3,0),-j*5)
-    cam((-1.0,-5.6,3.0),(.05,11.8,-.95),29)
+    for i,j in enumerate((-3,-2,-1,0,1,2,3)): papan('P%d.png'%i,2.42,5.1,(-.25+j*3.1*(1+.07*max(0,abs(j)-1)),9.2+abs(j)*2.0,0),-j*6)
+    cam((-.6,-6.0,3.0),(-.25,11.8,-.95),28.5)
 def e2():    lambang(); studio(-90,.12); lampulogo(); latar(orbit(48,7,13.2,35))
 def e3():    lambang(); studio(-90,.12); lampulogo(); latar(orbit(9,1.8,13.4,37))
 def e4():    lambang(); studio(-90,.12); lampulogo(); latar(cam((0,0,0),(0,1,0)),1.35)
