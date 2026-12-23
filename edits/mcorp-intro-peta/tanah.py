@@ -77,7 +77,7 @@ for p,t,inn in K['b']:
     except: lv=0
     try: tt=float(str(t.get('height','')).replace('m',''))
     except: tt=0
-    hh=tt or (lv*3.4+1.2 if lv else BESAR.get(j,(6.5 if A<260 else 9.5 if A<1500 else 12))*r.uniform(.85,1.2)); zb=float(tg(c[0],c[1])); _r=cv2.minAreaRect(p.astype(np.float32))[1]; hh=4. if max(_r)>170 and min(_r)<.2*max(_r) and not tt else hh; 
+    hh=tt or (lv*3.4+1.2 if lv else BESAR.get(j,(6.5 if A<260 else 9.5 if A<1500 else 12))*r.uniform(.85,1.2)); zb=float(tg(c[0],c[1])); _r=cv2.minAreaRect(p.astype(np.float32))[1]; hh=26. if t.get('name')=='Elements Mall' else hh; hh=4. if max(_r)>170 and min(_r)<.2*max(_r) and not tt else hh; 
     px,py=int((c[0]+13000)/10),int((16000-c[1])/10); k=satS[py,px][::-1]; g=k.mean(); sat_=k.max()-k.min(); merah=k[0]>k[1]*1.12 and k[0]>k[2]*1.15
     rc=np.clip(g+(k-g)*1.5,0,1)*1.35 if not merah else (lambda u:np.array([.60,.39,.30])*(1-u)+np.array([.40,.335,.30])*u)(r.random()**1.4)*r.uniform(.82,1.08)
     if k[1]>k[0]*1.05: rc=np.array([.62,.60,.58])*r.uniform(.75,1.2) if r.random()<.55 else (lambda u:np.array([.58,.40,.32])*(1-u)+np.array([.38,.33,.30])*u)(r.random())*r.uniform(.82,1.08)

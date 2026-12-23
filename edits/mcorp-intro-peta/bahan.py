@@ -31,3 +31,10 @@ poli('p_mip','mipatas/040',P((266,126),(400,112),(594,92),(596,190),(594,300),(4
 poli('p_maya','maya/040',P((82,132),(180,120),(285,118),(372,108),(430,96),(505,104),(565,138),(638,150),(638,236),(560,246),(430,286),(330,303),(230,282),(180,252),(165,212),(188,190),(150,178)),(1.60,1.14,.90),.62,.82,campur=False)
 poli('p_tren','tren/030',P((195,168),(210,140),(262,122),(300,108),(362,76),(408,38),(490,20),(560,0),(640,0),(640,34),(520,86),(450,126),(348,214),(292,304),(283,328),(196,324)),(1.10,1.02,.96),.74,.98,campur=False)
 for n,f,bgr,g,s in(('j_mip','mipatas/040',(1.42,1.12,.95),.66,.86),('j_tren','tren/030',(1.10,1.02,.96),.74,.98),('j_faix','faix/030',(1,1,1.02),.8,1.),('j_gtp','tapak/050',(1.12,1.02,.95),.82,1.02),('j_maya','maya/040',(1.6,1.14,.9),.62,.82)): cv2.imwrite(O+n+'.jpg',neutral(cv2.imread(W+'/pc/k/'+f+'.jpg'),bgr,g,s),[1,95])
+# klip projek bergerak, warna siang yang sama
+from concurrent.futures import ThreadPoolExecutor as TP
+import os,glob
+for n,f,bgr,g,s in(('mip','mipatas',(1.42,1.12,.95),.66,.86),('tren','tren',(1.10,1.02,.96),.74,.98),('faix','faix',(1,1,1.02),.8,1.),('gtp','tapak',(1.12,1.02,.95),.82,1.02),('maya','maya',(1.6,1.14,.9),.62,.82)):
+    os.makedirs(O+'k/'+n,exist_ok=True); L=sorted(glob.glob(W+'/pc/k/'+f+'/*.jpg'))
+    with TP(4) as p: list(p.map(lambda q:cv2.imwrite(O+'k/%s/%03d.jpg'%(n,q[0]),neutral(cv2.resize(cv2.imread(q[1]),(1280,720),interpolation=cv2.INTER_AREA),bgr,g,s),[1,93]),enumerate(L)))
+    print('klip',n,len(L))
