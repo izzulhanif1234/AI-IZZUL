@@ -26,7 +26,7 @@ function icon(file, split) {
     part.userData = { x: geo.boundingBox.getCenter(new THREE.Vector3()).x }; g.add(part); up.push(part); });
   const hh = (bb.max.y - bb.min.y) * k / 2; scene.add(g); return { g, up, mats, hh };
 }
-const T = [['people', 20.5, 23.45], ['buildings', 23.55, 25.3], ['handshake', 25.4, 99]], I = {};
+const T = [['people', 20.5, 23.45], ['buildings', 900, 901], ['handshake', 25.4, 99]], I = {};
 const load = async () => { for (const [n, f] of [['people', 'users-three'], ['buildings', 'buildings'], ['handshake', 'handshake']]) I[n] = icon(await (await fetch(`/${f}-fill.svg`)).text()); window.info = Object.entries(I).map(([n, i]) => [n, i.up.length, i.hh]); window.ready = 1; };
 window.renderAt = (t) => { T.forEach(([n, a, b]) => { const i = I[n], u = t - a, ex = io((t - b) / .28); i.g.visible = u >= 0 && ex < 1; if (!i.g.visible) return; const e = out(u / 1.25);
     i.g.rotation.set(.05 + (1 - e) * .25, -.40 - (1 - e) * 1.15 + Math.min(u, 4) * .055 + ex * .5, 0); i.g.scale.setScalar((.72 + .28 * e) * (1 - ex * .1)); i.g.position.set(0, (1 - e) * -.55, 0);
