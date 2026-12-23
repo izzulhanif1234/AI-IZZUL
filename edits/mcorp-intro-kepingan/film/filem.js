@@ -5,7 +5,7 @@ const kb = (t) => { if (t <= 0) return t/(BB[1]-BB[0]); let i = 0; while (i < BB
 // ------------------------------------------------ footage
 const PEGUN = ['menara', 'mhh', 'gtp'], PJG = {faix: 90}, K = {};
 const klip = (n) => K[n] ??= (() => { const t = new THREE.Texture(); t.colorSpace = THREE.NoColorSpace; t.generateMipmaps = false; t.minFilter = t.magFilter = THREE.LinearFilter; return {n, t, f: -1, guna: false}; })();
-const muat = async (k, f) => { if (PEGUN.includes(k.n)) { if (k.f >= 0) return; f = 0; } else { const N = PJG[k.n] ?? 104, m = f%(2*N-2); f = m < N ? m : 2*N-2-m; if (k.n === 'bot' && f < 57) { f = 114-f; if (f > N-1) f = 2*N-2-f; } }   // klip bot ada potongan pada bingkai 57 if (k.f === f) return; k.f = f; const im = new Image(); im.src = PEGUN.includes(k.n) ? `/kf/${k.n}.jpg` : `/kf/k/${k.n}/${String(f).padStart(3, '0')}.jpg`; await im.decode(); k.t.image = im; k.t.needsUpdate = true; };
+const muat = async (k, f) => { if (PEGUN.includes(k.n)) { if (k.f >= 0) return; f = 0; } else { const N = PJG[k.n] ?? 104, m = f%(2*N-2); f = m < N ? m : 2*N-2-m; if (k.n === 'bot' && f < 57) { f = 114-f; if (f > N-1) f = 2*N-2-f; } } /* klip bot ada potongan pada bingkai 57 */ if (k.f === f) return; k.f = f; const im = new Image(); im.src = PEGUN.includes(k.n) ? `/kf/${k.n}.jpg` : `/kf/k/${k.n}/${String(f).padStart(3, '0')}.jpg`; await im.decode(); k.t.image = im; k.t.needsUpdate = true; };
 const lab = {}; const label = (n) => lab[n] ??= new THREE.TextureLoader().load(`/kf/label_${n}.png`, t => { t.generateMipmaps = false; }); 
 const pakai = (m, n, sisi = 'tA') => { const k = klip(n); k.guna = true; m.u[sisi].value = k.t; };
 // ------------------------------------------------ kepingan (dinding yang bercantum dari titik asal kamera)
