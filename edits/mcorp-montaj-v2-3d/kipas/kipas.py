@@ -111,7 +111,7 @@ def lampu(par,n=1500):
 # ---------------------------------------------------------------- babak
 def s00():      # pembuka: kipas tertutup berdiri macam monolit atas air hitam, lambang MCORP timbul
     import json
-    lak=mat('lak',(.13,.005,.005),rough=.2,coat=1); em=mat('emasp',(1.0,.62,.20),rough=.20,metal=1); da=mat('daunt',(.86,.52,.16),rough=.42,metal=.75); nv=mat('nv',(.010,.020,.24),rough=.42,coat=.15); pr=mat('perak',(.86,.88,.92),rough=.16,metal=1)
+    lak=mat('lak',(.13,.005,.005),rough=.2,coat=1); em=mat('emasp',(1.0,.60,.18),rough=.42,metal=.8); da=mat('daunt',(.86,.52,.16),rough=.42,metal=.75); nv=mat('nv',(.010,.020,.24),rough=.42,coat=.15); pr=mat('perak',(.86,.88,.92),rough=.16,metal=1)
     e=bpy.data.objects.new('m',None); bpy.context.collection.objects.link(e); e.rotation_euler=(0,0,-.36); W2,H2=1.9,10.4
     for y in(-.62,.62): rbox('induk',(W2,.24,H2),(0,y,H2/2),lak,bev=.07,par=e)
     for i in range(22): rbox('dn',(W2-.16-.05*(i%2),.034,H2-.35-.04*(i%3)),(.03*((i%2)*2-1),-.46+i*.0438,H2/2+.02),da,bev=.006,par=e,seg=1)
@@ -124,7 +124,7 @@ def s00():      # pembuka: kipas tertutup berdiri macam monolit atas air hitam, 
     def timbul(ps,y0,y1,m):
         P=[((x-cx)*k,zc-(y-cy)*k) for x,y in ps]; n=len(P); o=mesh('lambang',[(x,y0,z) for x,z in P]+[(x,y1,z) for x,z in P],[tuple(range(n)),tuple(range(2*n-1,n-1,-1))]+[(i,i+n,(i+1)%n+n,(i+1)%n) for i in range(n)],m,par=e); b=o.modifiers.new('b','BEVEL'); b.width=.014; b.segments=3; b.limit_method='ANGLE'
     timbul([(1320,70),(540,1435),(1285,672),(1770,1060)],-.90,-.74,pr); timbul([(1365,292),(549,1423),(1356,597),(1761,1044)],-.97,-.86,nv)
-    mw=mat('mc',(1.0,.70,.28),rough=.18,metal=1); text('MCORP',.40,(0,-.76,5.30),mw,e,.05,rot=(math.pi/2,0,0)); text('PERBADANAN MELAKA',.118,(0,-.76,4.93),mw,e,.02,rot=(math.pi/2,0,0))
+    mw=mat('mc',(1.0,.66,.24),rough=.36,metal=.85); text('MCORP',.40,(0,-.76,5.30),mw,e,.05,rot=(math.pi/2,0,0)); text('PERBADANAN MELAKA',.118,(0,-.76,4.93),mw,e,.02,rot=(math.pi/2,0,0))
     bpy.ops.mesh.primitive_cylinder_add(radius=.2,depth=1.75,vertices=48,location=(0,0,.95),rotation=(math.pi/2,0,0)); c=bpy.context.object; c.data.materials.append(em); c.parent=e
     # air hitam beriak
     n=360; g=np.linspace(-1,1,n); X,Y=np.meshgrid(np.sign(g)*np.abs(g)**2*45,np.sign(g)*np.abs(g)**2*45+4); d=np.hypot(X,Y); Z=.035*np.sin(d*5.5)*np.exp(-d*.16)/(1+d*.25)
@@ -139,8 +139,10 @@ def s00():      # pembuka: kipas tertutup berdiri macam monolit atas air hitam, 
         q=len(V); V+=[p+v,p+[s_*.5,0,0],p-v,p-[s_*.5,0,0]]; F.append((q,q+1,q+2,q+3))
     mesh('percik',V,F,mat('percik',(1,.34,.05),emit=8))
     l=bpy.data.lights.new('p','POINT'); l.energy=330; l.color=(1,.55,.2); l.shadow_soft_size=.15; o=bpy.data.objects.new('p',l); bpy.context.collection.objects.link(o); o.location=(-1.5,-1.35,7.4); o.visible_glossy=False
-    area((-6,-9,9),(0,0,6),2.2,480,(1,.78,.52)); area((7,5,9),(0,0,5),2.5,2600,(.16,.36,1)); area((-7,6,7),(0,0,5),2,1500,(.20,.42,1)); area((3.5,-10,3),(0,0,5.5),5,260,(.6,.7,1)).visible_glossy=False; world((.004,.010,.04),.5); mesh('kabus',[(-40,26,-14),(40,26,-14),(40,26,31),(-40,26,31)],[(0,1,2,3)],mat('kabus',tex=A+'kabus.png',rough=1,emit=1.0),[(0,0),(1,0),(1,1),(0,1)])
+    area((-6,-9,17),(0,0,5.5),2.2,1500,(1,.78,.52)); area((7,5,9),(0,0,5),2.5,2600,(.16,.36,1)); area((-7,6,7),(0,0,5),2,1500,(.20,.42,1)); area((3.5,-10,3),(0,0,5.5),5,260,(.6,.7,1)).visible_glossy=False; world((.004,.010,.04),.5); mesh('kabus',[(-40,26,-14),(40,26,-14),(40,26,31),(-40,26,31)],[(0,1,2,3)],mat('kabus',tex=A+'kabus.png',rough=1,emit=1.0),[(0,0),(1,0),(1,1),(0,1)])
     dust(130,((-9,9),(-6,3),(.4,12)),size=.010,em=3); cam((-1.2,-15.8,1.5),(0.0,0,4.85),27,fs=2.0,focus=(0,-1,6))
+def buka(f,n=62):      # animasi kipas terbuka, bersambung ke s02
+    u=max(0,min(1,f/(n-1))); q=u*u*(3-2*u); e=stand(); fan(.03+.97*q if u<1 else 1,par=e); wall(); key(); dust(90,((-11,11),(-9,-2),(0,13))); m=lambda a,b:tuple(x+(y-x)*q for x,y in zip(a,b)); cam(m((-4.6,-9.6,3.2),(0,-15.2,4.4)),m((-5.6,0,3.0),(0,0,6.35)),26+4*q,fs=2.4+1.6*q,focus=m((-5,-.5,3),(0,-.5,7)))
 def s01(): e=stand(); fan(.46,par=e); wall(); key(); dust(130,((-11,11),(-9,1),(0,13))); cam((-2.6,-13.2,4.6),(-3.3,0,5.5),29,fs=2.4,focus=(-5,-.5,6))
 def s02(): e=stand(); fan(1,par=e); wall(); key(); dust(90,((-11,11),(-9,-2),(0,13))); cam((0,-15.2,4.4),(0,0,6.35),30,fs=4,focus=(0,-.5,7))
 def ground(tex='leaf.png',relief=True): return fan(1,tex,relief=relief)
@@ -170,6 +172,11 @@ def s10():
     e=stand(); fan(1,'plain.png',e,False); wall(True); area((-9,-12,15),(0,0,6),3,3300,(1,.72,.42)); area((12,-8,12),(0,0,5),8,500,(.45,.6,1)); world((.05,.08,.25),.35); bulan((9.6,2.2,11.2),.75)
     [card('logo%d'%q,PH+'/logo.png',6.4,(0,5.75,.95+q*.05),e,(0,0,0),(.42 if q==6 else 0),None if q==6 else (.50,.52,.58),thick=False) for q in range(7)]; rbox('plat',(9.4,.96,.2),(0,4.95,.95),mat('merah',(.50,.010,.014),rough=.22,coat=1),bev=.08,par=e); cr=mat('krim',(1,.95,.85),rough=.35,emit=.25); text('PENCAPAIAN UTAMA 2026',.58,(0,4.95,1.07),cr,e,.03)
     dust(190,((-11,11),(-9,-2),(0,13)),em=2.5); cam((0,-20.5,5.6),(0,0,5.9),36,fs=5,focus=(0,-1,6))
+import os
+import time; _0=time.time()
 for s in SHOTS:
-    bpy.ops.wm.read_factory_settings(use_empty=True); GOLD=None; globals()['s'+s](); c=bpy.context.scene; c.render.engine='CYCLES'; c.cycles.device='CPU'; c.cycles.samples=SPP; c.cycles.use_denoising=True; c.cycles.adaptive_threshold=.02; c.cycles.max_bounces=6; c.cycles.transparent_max_bounces=40; c.cycles.sample_clamp_indirect=4
-    c.render.resolution_x,c.render.resolution_y=1920,1080; c.render.resolution_percentage=int(SC*100); ft=s in('07','08'); c.view_settings.view_transform='Khronos PBR Neutral' if ft else 'AgX'; c.view_settings.look='None' if ft else 'AgX - Medium High Contrast'; c.render.image_settings.file_format='PNG'; c.render.filepath=f'{OUT}/{s}.png'; bpy.ops.render.render(write_still=True)
+    if s[0]=='f' and os.path.exists(f'{OUT}/{s}.png'): continue
+    bpy.ops.wm.read_factory_settings(use_empty=True); GOLD=None; print('mula',round(time.time()-_0,1),flush=True); (buka(int(s[1:])) if s[0]=='f' else globals()['s'+s]()); c=bpy.context.scene; c.render.engine='CYCLES'; c.cycles.device='CPU'; c.cycles.samples=SPP; c.cycles.use_denoising=True; c.cycles.adaptive_threshold=.02; c.cycles.max_bounces=6; c.cycles.transparent_max_bounces=40; c.cycles.sample_clamp_indirect=4
+    c.render.resolution_x,c.render.resolution_y=1920,1080; c.render.resolution_percentage=int(SC*100); ft=s in('07','08')
+    if s[0]=='f': c.cycles.adaptive_threshold=.08; c.cycles.max_bounces=3; c.cycles.transparent_max_bounces=8
+    c.view_settings.view_transform='Khronos PBR Neutral' if ft else 'AgX'; c.view_settings.look='None' if ft else 'AgX - Medium High Contrast'; c.render.image_settings.file_format='PNG'; c.render.filepath=f'{OUT}/{s}.png'; import time; _t=time.time(); bpy.ops.render.render(write_still=True); print('masa',s,round(time.time()-_t,1),flush=True)
