@@ -7,3 +7,4 @@ Versi 1 (kaca + grafik kinetik, `blender/babak.py`) ditolak: "serabut". Versi se
 - Masa: `src/masa.json` (`potongan` = rentak lagu, `garis2` = babak, `sinema` = nombor bingkai Blender).
 Langkah: 1) render komposisi `Latar` ke `<BAHAN>/latar`; 2) `BAHAN=<folder> python3 blender/sinema.py jalan|gerbang|himpun|tamat OUT a-b 100 12` (gerbang MESTI folder OUT sendiri: nombor bertindih dengan jalan); 3) `tools/gabung.sh`; 4) `tools/bunyi.py LAGU.wav song_beats.npy public/bunyi.wav` dan `public/bunyi_penutup.wav penutup`; 5) render `Intro` dan `Penutup`.
 `public/drone.mp4`: 1080p60 klip dron 0246/0247 diterbalikkan (kamera menuju logo), bingkai 85-469.
+Maket putih bangunan (permintaan pengguna: "3d model bangunan mcorp, putih kosong je"): `blender/maket.py`, dimodelkan daripada 9 foto dron 14/9/2026, diletakkan di belakang logo oleh `maket()` dalam `sinema.py`. Tanpa tulisan/papan tanda.

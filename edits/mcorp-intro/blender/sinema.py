@@ -231,6 +231,8 @@ def tiub(pts,r,m,sm=0.):
     for q,p in zip(s.points,pts): q.co=(*p,1)
     c.materials.append(m); c.bevel_factor_mapping_end='SPLINE'; o=link(bpy.data.objects.new('g',c)); return o
 TUMBUH=[]
+def maket(x,y,sk=.56,rz=.40):                                      # bangunan MCORP putih kosong di belakang logo
+    sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import maket as mk; o=mk.bina(); o.location=(x+17.5,y+66,0); o.rotation_euler=(0,0,rz); o.scale=(sk,)*3; return o
 def tumbuh(o,fn): TUMBUH.append((o,fn))
 def tulis(s,size,m,loc,rot=(math.pi/2,0,0),al='LEFT',par=None,ex=.02):
     c=bpy.data.curves.new('t','FONT'); c.body=s; c.size=size; c.extrude=ex; c.font=font; c.align_x=al; c.materials.append(m); o=link(bpy.data.objects.new('t',c)); o.rotation_euler=rot; o.location=loc; o.parent=par; return o
@@ -277,7 +279,7 @@ if shot=='jalan':                                                  # garisan mer
                 return (XG[s]+sd*(3.75+3.6*v),YG[s]+.4+3*(1-u)-1.2*v,3.45+.05*math.sin(t*.035+n)-6.2*(1-u)),(0,0,-sd*(.22+.75*v)),1
             an(e2,f)
         q=emp((0,0,0)); tulis(nm,.78,MNV,(0,0,0),al='CENTER',par=q,ex=.05); an(q,lambda t,s=s:((XG[s],YG[s]-2.4,-.9+.93*bz((t-TS[s]-24)/22)-.95*io((t-TS[s+1]+14)/14)),(0,0,0),1))
-    e3=emp((LX,LY,ZL+.35)); an(e3,lambda t:((LX,LY,ZL+.35-9.5*(1-bz((t-462)/34))),(0,0,0),1)); bilah(e3); q3=lengkap(e3)
+    maket(LX,LY); e3=emp((LX,LY,ZL+.35)); an(e3,lambda t:((LX,LY,ZL+.35-9.5*(1-bz((t-462)/34))),(0,0,0),1)); bilah(e3); q3=lengkap(e3)
     ox,oz=px(1166,835); oz+=ZL; CP=[(0,(-9.5,-9.5,1.0)),(34,(-6.2,-11.2,1.7)),(74,(-1.0,-12.4,2.5)),(102,(ox,-.2,oz))]; CT=[(0,(-3.0,0,1.1)),(34,(-.9,0,3.0)),(74,(-.1,1,3.5)),(102,(ox*.7+.1,14,3.0))]
     for s in range(4):
         a=TS[s]; x,y=XG[s],YG[s]; dr=.5*(-1)**s
@@ -297,7 +299,7 @@ if shot=='gerbang':
         an(e,g)
     an(cam,lambda t:((0,0,0),(math.pi/2+tangan(t,.4)[1][0],0,0),1))
 if shot=='himpun':                                                 # tujuh bingkai berkumpul -> menara segi tiga -> logam MCORP
-    studio(); e=emp((0,0,ZL)); BL=bilah(e); cx=px(1090,0)[0]
+    studio(); maket(0,0); e=emp((0,0,ZL)); BL=bilah(e); cx=px(1090,0)[0]
     for kk,o in BL.items():
         z=emp((0,0,0)); z.parent=e; o.parent=z; t0=dict(b1=78,b3=84,b2=90,b4=94)[kk]; z['mula']=t0; an(z,lambda t,t0=t0:((0,0,0),(0,0,0),(1,1,max(.02,bz((t-t0)/22)))))
     TG=[(0,5.0,.25),(-.95,3.7,.25),(.95,3.7,.25),(-2.55,2.4,.225),(-.85,2.4,.225),(.85,2.4,.225),(2.55,2.4,.225)]
@@ -308,7 +310,7 @@ if shot=='himpun':                                                 # tujuh bingk
         an(b,f)
     cam_(lambda t:(licin([(0,(-1.5,-11.5,2.3)),(70,(-.6,-13.2,2.6)),(141,(cx,-13.4,3.4))],t),licin([(0,(0,4,3.4)),(70,(cx*.8,0,3.7)),(141,(cx,0,3.7))],t),0,licin([(0,(22,)),(70,(27,)),(141,(30,))],t)[0]),.6)
 if shot=='tamat':                                                  # logo rasmi, kamera hampir pegun
-    studio(); e=emp((0,0,ZL+1.15)); bilah(e); q=lengkap(e); o=tulis('PENCAPAIAN UTAMA 2026',.42,MNV,(px(1190,0)[0],-.1,.55),al='CENTER'); o.data.space_character=1.35
+    studio(); maket(0,0); e=emp((0,0,ZL+1.15)); bilah(e); q=lengkap(e); o=tulis('PENCAPAIAN UTAMA 2026',.42,MNV,(px(1190,0)[0],-.1,.55),al='CENTER'); o.data.space_character=1.35
     z=emp((0,0,0)); o.parent=z; an(z,lambda t:((0,0,-1.2*(1-bz((t-34)/26))),(0,0,0),1))
     cam_(lambda t:(licin([(0,(-3.2,-15.6,2.5)),(165,(-.1,-16.6,3.4))],t),licin([(0,(-.2,0,4.05)),(165,(-.1,0,3.95))],t),0,33),.5)
 FOK=globals().get('FOK',lambda t:13.0)
