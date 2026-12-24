@@ -11,10 +11,10 @@ def ambil(c,s):
     if u>.96: return HD(c,k+1).astype('f4')
     b=HD(c,k+1); g=[cv2.cvtColor(cv2.resize(v,(960,540),interpolation=cv2.INTER_AREA),cv2.COLOR_BGR2GRAY) for v in(a,b)]; F=[cv2.resize(cv2.GaussianBlur(dis.calc(p,q,None),(0,0),2),(W,H))*2 for p,q in((g[0],g[1]),(g[1],g[0]))]
     A=cv2.remap(a,GX-F[0][...,0]*u,GY-F[0][...,1]*u,cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE); C=cv2.remap(b,GX-F[1][...,0]*(1-u),GY-F[1][...,1]*(1-u),cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE); return A*(1-u)+C.astype('f4')*u
-def zum(I,z,kb=0.,c=(.5,.5)):
-    if z<=1.0005 and kb<.002: return I
+def zum(I,z,kb=0.,c=(.5,.5),pt=0.):
+    if z<=1.0005 and kb<.002 and abs(pt)<.02: return I
     out=0; m=1 if kb<.002 else 9
-    for j in range(m): q=z*(1+kb*j/max(m-1,1)); M=np.array([[q,0,W*c[0]*(1-q)],[0,q,H*c[1]*(1-q)]]); out=out+cv2.warpAffine(I,M,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
+    for j in range(m): q=z*(1+kb*j/max(m-1,1)); M=cv2.getRotationMatrix2D((W*c[0],H*c[1]),pt,q); out=out+cv2.warpAffine(I,M,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
     return out/m
 # kunci menara (px 640x360): bingkai, kabin x,y,separuh lebar, kepala x,y,separuh lebar, separuh lebar batang, dongak kamera
 KT=np.array([[1,317,288,33,329,42,14,9.5,.14],[25,321,280,37,333,38,15,10,.11],[49,325,263,41,335,26,17,11,.09],[73,327,241,47,334,14,20,12.5,.06],[97,330,218,54,333,12,24,14,.02],[121,330,200,63,328,17,27,16,-.02],[145,330,197,74,325,53,31,18,-.06],[169,332,240,88,328,143,36,21,-.10],[185,336,302,106,333,245,44,24,-.22],[193,339,372,116,336,310,51,27,-.32],[201,340,465,128,340,372,60,30,-.42],[212,341,620,142,342,480,68,34,-.52],[240,342,1050,170,342,900,80,40,-.70]])
@@ -25,9 +25,12 @@ KM=json.load(open(f'{S}/sr/mitc_kunci.json')) if os.path.exists(f'{S}/sr/mitc_ku
 def masa(t):      # -> [(klip, bingkai sumber, berat, zum, kabur)], medan jejak
     if t<T1: s=6+t*34; q=max(0,(t-(T1-.42))/.42)**3; return 0,'kapal',s,1+.16*q,.10*q
     if t<T2: u=t-T1; s=2+u*30.5+3.6*max(0,u-4.6)**2; q=np.exp(-u*5.); w=max(0,(t-(T2-.75))/.75)**2; return 1,'ts',s,1+.10*q+.9*w,.09*q+.10*w
-    u=t-T2; q=np.exp(-u*3.2); w=max(0,(t-(T3-.40))/.40)**3; return 2,'mitc',2+u*(43 if not KM else 46),1+.22*w,.05*q+.12*w
+    u=t-T2; q=np.exp(-u*3.2); w=max(0,(t-(T3-.40))/.40)**3; return 2,'mitc',2+u*36+2.9*u*u,1+.55*w,.05*q+.10*w
+def pus(t,c):      # pusat zum & putaran perlahan (darjah)
+    if c!='mitc': return (.5,.45),0.
+    w=float(hal(ram(t,T3-1.1,T3))); return (lin(.5,.12,w),lin(.5,.27,w)),0.
 def jejak(f):
-    t=f/FPS; b,c,s,z,kb=masa(t); o={'s':b,'t':t,'hi':hal(ram(t,-.03,.6))}; o['kl']=float(.92*np.exp(-((t-T1)/(.13 if t<T1 else .24))**2)); o['pt']=float(hal(ram(t,T2-.62,T2-.06)) if t<T2 else 1-hal(ram(t,T2+.02,T2+.85)))*.97; x=lambda v,m:(v-m)*z+m
+    t=f/FPS; b,c,s,z,kb=masa(t); o={'s':b,'t':t,'hi':hal(ram(t,-.03,.6))}; o['kl']=float(.92*np.exp(-((t-T1)/(.13 if t<T1 else .24))**2)); o['pt']=float(hal(ram(t,T2-.62,T2-.06)) if t<T2 else 1-hal(ram(t,T2+.02,T2+.85)))*.97; pc,_=pus(t,c); X0,Y0=pc[0]*W,pc[1]*H; x=lambda v,m:(v-(X0 if m==960 else Y0))*z+(X0 if m==960 else Y0)
     if c=='kapal': w=np.polyval(wl,s); o.update(cx=x(279*3,960),cy=x((w-34)*3,540),sk=float(lin(112,120,s/240)*3*z),az=float(-.87*hal(jep(s/250))-.05),el=.13,i=ram(t,.35,1.0)*(1+1.2*ram(t,T1-.35,T1)),air=[.394,-.078,float(1-(w-3)/360)],m=f'm/kapal/{int(round(s))+1:04d}.png')
     elif c=='ts': k=kT(s); L=ram(s,186,212); o.update(cx=float(x(k[0]*3,960)),cy=float(x(lin(k[1],min(k[1],345),L)*3,540)),sk=float(k[2]*1.30*3*min(z,1.3)),az=float(s/240*1.9),el=float(k[7]),i=float(ram(t,T1-.05,T1+.25)*(1-ram(t,T2-.30,T2-.05))),m=f'm/ts/{int(round(s))+1:04d}.png')
     elif KM: k=kM(jep(s,0,239)); o.update(cx=float(x(k[0]*3,960)),cy=float(x(k[1]*3,540)),sk=float(k[2]*3*z),az=float(k[3]),el=float(k[4]),i=ram(t,T2+.35,T2+.9))
@@ -45,5 +48,5 @@ L=[int(v) for v in sys.argv[4].split(',')] if len(sys.argv)>4 else range(N)
 for f in list(L)[i::n]:
     o=f'{O}/{f:04d}.jpg'
     if os.path.exists(o) and len(sys.argv)<5: continue
-    b,c,s,z,kb=masa(f/FPS); I=zum(ambil(c,s),z,kb,(.5,.45)); cv2.imwrite(o,np.clip(I+.5,0,255).astype('u1'),[1,96])
+    b,c,s,z,kb=masa(f/FPS); I=zum(ambil(c,s),z,kb,*pus(f/FPS,c)); cv2.imwrite(o,np.clip(I+.5,0,255).astype('u1'),[1,96])
 print('siap',sh)
