@@ -9,5 +9,5 @@ Langkah: 1) render komposisi `Latar` ke `<BAHAN>/latar`; 2) `BAHAN=<folder> pyth
 `public/drone.mp4`: 1080p60 klip dron 0246/0247 diterbalikkan (kamera menuju logo), bingkai 85-469.
 Maket putih bangunan (permintaan pengguna: "3d model bangunan mcorp, putih kosong je"): `blender/maket.py`, dimodelkan daripada 9 foto dron 14/9/2026, diletakkan di belakang logo oleh `maket()` dalam `sinema.py`. Tanpa tulisan/papan tanda.
 
-## Idea baru pengguna (Dis 2026)
-Papan cerita lama (`papan-cerita/`: bumbung, siluet, pelan, peta cahaya) ditangguh atas arahan pengguna. Arah semasa ialah enam babak dalam `idea-baru/`: GTP (rakaman dron `0345`, bangunan kuning), Halal Hub (rakaman udara dari `MELAKA HALAL HUB.MOV` pada 81 s, tanpa model 3D), MIP (kereta api putih melintas), Maya Resort (model putih, kamera dipadankan dengan `v_maya_aerial2.jpg`), Pulau Besar (bot ikut klip `geo_boat`), TVET (gear). Bina: `tools/papan.sh BAHAN gtp|hub|kereta|maya|bot|tvet OUT 150 10`, kemudian `tools/helaian.py`. Frame `jalan` lama perlu dirender semula kerana stesen projek berubah.
+## Arah semasa (Dis 2026)
+Pengguna TOLAK enam babak model putih dalam `idea-baru/` ("buruk") dan mahu kembali kepada versi studio putih yang disukainya: `blender/sinema.py` (jalan, gerbang, himpun, tamat). `papan-cerita/` juga ditangguh. Jangan guna kedua-duanya tanpa arahan baru.

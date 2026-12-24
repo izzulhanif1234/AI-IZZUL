@@ -1,4 +1,5 @@
 # ---- adegan storyboard peralihan kategori; digabung dengan pembantu dalam sinema.py oleh tools/papan.sh ----
+# DITOLAK/DITANGGUH pengguna: rujukan sahaja, lihat NOTES.md
 X=W+'/sbx/'
 def rangka(f,w,h,loc,rz=0,bar=MRD,sk=.27,tepi=.13):
     e=emp(loc,(0,0,rz)); s=h*sk; Pn=lambda g:[(-w/2-s-g*1.05,-h/2-g),(w/2-s+g*.95,-h/2-g),(w/2+s+g*1.05,h/2+g),(-w/2+s-g*.95,h/2+g)]
