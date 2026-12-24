@@ -5,12 +5,16 @@ S,film,sh=sys.argv[1:4]; i,n=map(int,sh.split('/')); FPS=30; W,H=1920,1080; O=f'
 jep=lambda x,a=0.,b=1.:np.minimum(b,np.maximum(a,x)); ram=lambda t,a,b:float(jep((t-a)/(b-a))); hal=lambda x:x*x*x*(x*(x*6-15)+10); lin=lambda a,b,t:a+(b-a)*t
 HD=lambda c,k:cv2.imread(f'{S}/sr/h_{c}/{k+1:04d}.jpg') if os.path.exists(f'{S}/sr/h_{c}/{k+1:04d}.jpg') else cv2.resize(cv2.imread(f'{S}/sr/k_{c}/{k+1:04d}.png'),(W,H),interpolation=cv2.INTER_CUBIC)
 dis=cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM); GX,GY=np.meshgrid(np.arange(W,dtype='f4'),np.arange(H,dtype='f4'))
+def tjm(I): return cv2.Laplacian(cv2.cvtColor(np.clip(I,0,255).astype('u1'),cv2.COLOR_BGR2GRAY),cv2.CV_32F).var()   # ketajaman; bingkai antara disamakan dengan bingkai asal
 def ambil(c,s):
     N=len(os.listdir(f'{S}/sr/k_{c}')); s=float(np.clip(s,0,N-1)); k=int(s); u=s-k; a=HD(c,k)
     if u<.04 or k+1>=N: return a.astype('f4')
     if u>.96: return HD(c,k+1).astype('f4')
     b=HD(c,k+1); g=[cv2.cvtColor(cv2.resize(v,(960,540),interpolation=cv2.INTER_AREA),cv2.COLOR_BGR2GRAY) for v in(a,b)]; F=[cv2.resize(cv2.GaussianBlur(dis.calc(p,q,None),(0,0),2),(W,H))*2 for p,q in((g[0],g[1]),(g[1],g[0]))]
-    A=cv2.remap(a,GX-F[0][...,0]*u,GY-F[0][...,1]*u,cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE); C=cv2.remap(b,GX-F[1][...,0]*(1-u),GY-F[1][...,1]*(1-u),cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE); return A*(1-u)+C.astype('f4')*u
+    A=cv2.remap(a,GX-F[0][...,0]*u,GY-F[0][...,1]*u,cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE); C=cv2.remap(b,GX-F[1][...,0]*(1-u),GY-F[1][...,1]*(1-u),cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE); R=(A*(1-u)+C.astype('f4')*u).astype('f4')
+    X,Y,Z=[tjm(v) for v in(a,b,R)]; T=X*(1-u)+Y*u; D=R-cv2.GaussianBlur(R,(0,0),1.1); k=0.
+    for n in range(3): k=min(1.6,k+(np.sqrt(T/max(Z,1))-1)*1.3) if Z<T else k; Z=tjm(R+D*k)
+    return np.clip(R+D*k,0,255)
 def zum(I,z,kb=0.,c=(.5,.5),pt=0.):
     if z<=1.0005 and kb<.002 and abs(pt)<.02: return I
     out=0; m=1 if kb<.002 else 9
@@ -36,8 +40,8 @@ def pos(c,s,z,pc,L=0.):      # kedudukan objek dalam bingkai (px 1920x1080) sele
     k=kM(jep(s,0,239)); return dict(cx=float(x(k[0]*3)),cy=float(y(k[1]*3)),sk=float(k[2]*3*z),az=float(k[3]),el=float(k[4]))
 def masa(t):      # -> babak, klip, bingkai sumber, zum, kabur
     if film=='intro':
-        if t<T1: q=max(0,(t-(T1-.42))/.42)**3; return 0,'kapal',6+t*34,1+.16*q,.10*q
-        if t<T2: u=t-T1; q=np.exp(-u*5.); w=max(0,(t-(T2-.75))/.75)**2; return 1,'ts',2+u*32+10.5*max(0,u-4.2)**2,1.0+.07*float(hal(ram(u,0,5.2)))+.12*q+.8*w,.09*q+.10*w
+        if t<T1: q=max(0,(t-(T1-.42))/.42)**3; return 0,'kapal',6+round(t*30),1+.16*q,.10*q
+        if t<T2: u=t-T1; q=np.exp(-u*5.); w=max(0,(t-(T2-.75))/.75)**2; return 1,'ts',2+round(t*30)-round(T1*30)+11.6*max(0,u-4.2)**2,1.0+.07*float(hal(ram(u,0,5.2)))+.12*q+.8*w,.09*q+.10*w
         u=t-T2; q=np.exp(-u*3.2); w=max(0,(t-(T3-.40))/.40)**3; return 2,'mitc',2+u*36+2.9*u*u,1+.55*w,.05*q+.10*w
     if t<E1: return 0,'mitc',215,1.35,.1
     if t<E2: u=(t-E1)/(E2-E1); q=np.exp(-(t-E1)*4.); w=max(0,(t-(E2-.55))/.55)**2; return 1,'mitc',214*(1-u)**1.25,1+.35*q,.10*q+.05*w
