@@ -12,4 +12,4 @@ Maket putih bangunan (permintaan pengguna: "3d model bangunan mcorp, putih koson
 ## Arah semasa (Dis 2026)
 Pengguna TOLAK enam babak model putih dalam `idea-baru/` ("buruk") dan mahu kembali kepada versi studio putih yang disukainya: `blender/sinema.py` (jalan, gerbang, himpun, tamat). `papan-cerita/` juga ditangguh. Jangan guna kedua-duanya tanpa arahan baru.
 
-Bingkai Industri: Halal Hub guna gambar asal `mhh_pecah2` (pengguna minta kekal), GTP guna `gtp_dron` (dji_fly 0345 dari 4.2 s).
+Bingkai Industri: ikut versi asal atas permintaan pengguna: Halal Hub `mhh_pecah2`, GTP `gtp_ribbon` (potong reben).
