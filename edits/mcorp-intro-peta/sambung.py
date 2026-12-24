@@ -1,0 +1,4 @@
+"""python sambung.py WORK SAAT : intro + audio montaj sebenar (mula saat 10.0, selepas kad tajuk) -> WORK/mz/sambung.wav"""
+import sys, numpy as np, scipy.io.wavfile as W, os
+S, D = sys.argv[1], float(sys.argv[2]); SR, a = W.read(S+'/mz/intro.wav'); _, m = W.read(os.path.dirname(os.path.abspath(__file__))+'/../mcorp-montaj-v2/public/audio/mix.wav'); a = a/32768.; m = m/32768.; i = int(33.2*SR); z = m[10*SR:10*SR+int((D-33.2)*SR)].copy(); f = int(.45*SR); z[:f] *= (np.sin(np.linspace(0, np.pi/2, f))**2)[:, None]
+o = np.zeros((int(D*SR), 2)); o[:len(a)] += a; o[i:i+len(z)] += z; W.write(S+'/mz/sambung.wav', SR, (np.clip(o, -.97, .97)*32767).astype(np.int16)); r = lambda q: 20*np.log10(np.sqrt((q**2).mean())+1e-6); print('puncak', abs(o).max(), [(round(t, 1), round(r(o[int(t*SR):int((t+.5)*SR)]), 1)) for t in np.arange(30, 38, .5)])

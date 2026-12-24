@@ -17,7 +17,10 @@ Babak projek dan 2026 berdiri di atas Tasik Ayer Keroh (kontur OSM sebenar). Itu
 | `adegan.js` | 10 babak JPEG (`f=x`) |
 | `benda.js` | kapal, foto mercu tanda, logo, panel projek, angka 2026 |
 | `filem.js` | animasi intro: satu kamera tanpa potongan, 33.2 saat, ikut rentak (`f=intro`) |
-| `muzik.py` | panjangkan muzik intro pada sempadan rentak |
+| `gubah.py WORK intro\|ending` | muzik orkestra asli (G major, ikut rentak video); kord akhir intro selesai pada ketukan montaj saat 10.36 |
+| `sambung.py WORK SAAT` | sampel intro + audio montaj sebenar |
+| `muzik.py` | (lama, tidak dipakai) panjangkan lagu montaj |
+| `tamat.js` | ending 16.6 saat (`f=ending`): menara -> cahaya merebak -> awan -> Taming Sari -> kapal + logo |
 | `render.mjs WORK x OUT i/n N nombor,...` / `uji.sh` | render penuh / semakan cepat |
 
 Tapak Menara MITC: sudut barat laut dewan MITC (bayang satelit, anjung dalam OSM, rakaman dron). Susun atur jalan dan tapak bangunan ikut OSM; rupa dan tinggi bangunan biasa, kereta dan tekstur tanah ialah anggaran.
@@ -30,9 +33,10 @@ Tapak Menara MITC: sudut barat laut dewan MITC (bayang satelit, anjung dalam OSM
 - Istana Kesultanan Melaka: Ashwin Chandrasekaran, flickr.com/photos/ashchand/24212207641 (CC BY 2.0), hanya dalam draf JPEG, tidak muncul dalam intro sekarang
 - Masjid Selat Melaka: Michael Coghlan, flickr.com/photos/mikecogh/35846466695 (CC BY-SA 2.0), latar dibuang & warna dilaras
 - Rujukan bentuk Menara Taming Sari: Sham Hardy, flickr.com/photos/xshamx (CC BY-SA 2.0)
+- Muzik: gubahan asli; bunyi alat MuseScore_General SoundFont (MIT, S. Christian Collins)
 - Menara MCORP, logo dan klip projek: rakaman pengguna
 
 ## Video
 
 `DR=.75 node render.mjs WORK intro OUT i/n 4` (jalankan `i` = 0..n-1 serentak; bingkai yang sudah ada dilangkau), kemudian
-`ffmpeg -framerate 30 -i OUT/%04d.jpg -i WORK/pt/intro_panjang.wav -c:v libx264 -crf 14 -pix_fmt yuv420p -c:a aac -b:a 320k intro.mp4`
+`ffmpeg -framerate 30 -i OUT/%04d.jpg -i WORK/mz/intro.wav -c:v libx264 -crf 14 -pix_fmt yuv420p -c:a aac -b:a 320k intro.mp4`
