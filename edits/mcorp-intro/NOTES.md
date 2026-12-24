@@ -16,3 +16,9 @@ Bingkai Industri: ikut versi asal atas permintaan pengguna: Halal Hub `mhh_pecah
 
 ## Hujung intro (Dis 2026)
 Dron -> segi tiga logo terbuka (bingkai 765) -> kad "Pencapaian Utama" Draf 6. `public/pencapaian.mp4` = Draf 6 bingkai 185-295. Intro kini 886 bingkai; sambung Draf 6 dari bingkai 296 (9.867 s). Lagu Draf 6 = lagu yang sama bermula pada 127.245 s, rentak dipadankan. Bunyi: `DRAF6=d6.wav python3 tools/bunyi.py LAGU.wav song_beats.npy public/bunyi.wav`.
+
+## Arah terkini: buku pop-up (Dis 2026)
+Intro: buku di atas meja -> dibuka, Melaka 3D timbul -> "MELEBIHI RM1 BILION" -> FPV menyelam -> awan -> menara putih bercantum -> logo -> projek + nombor (studio putih asal) -> dron -> Pencapaian Utama.
+Ending: menara senja -> atas awan, Melaka -> undur, semuanya dalam buku atas meja -> buku ditutup (kulit = logo rasmi).
+Pengguna tolak: pokok bulat/tanah hijau, angka 1,081.5. Gerakan mesti lembut, tiada gegaran.
+Fail: `blender/peta.py` (alat), `blender/peta_adegan.py` (adegan), `tools/peta.sh KELUAR PCT SPP ADEGAN...`, `tools/peta_data.py` -> `data/melaka.json` (sempadan daerah DOSM; ketinggian AWS terrarium; lokasi menara OpenStreetMap). Tekstur oak: Poly Haven (CC0).
