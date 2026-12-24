@@ -46,7 +46,7 @@ def masa(t):      # -> babak, klip, bingkai sumber, zum, kabur
     if t<E1: return 0,'mitc',215,1.35,.1
     if t<E2: u=(t-E1)/(E2-E1); q=np.exp(-(t-E1)*4.); w=max(0,(t-(E2-.55))/.55)**2; return 1,'mitc',214*(1-u)**1.25,1+.35*q,.10*q+.05*w
     if t<E3: u=(t-E2)/(E3-E2); q=np.exp(-(t-E2)*3.5); w=max(0,(t-(E3-.42))/.42)**3; return 2,'ts',TS0+(4-TS0)*(1-(1-u)**1.35),1+.55*q+.16*w,.08*q+.10*w
-    u=t-E3; q=np.exp(-u*4.5); return 3,'kapal2',min(4+u*30,232),1+.12*q,.09*q
+    u=t-E3; q=np.exp(-u*4.5); return 3,'kapal2',min(4+round(t*30)-round(E3*30),232),1+.12*q,.09*q
 TS0=226
 def pus(t,c):      # pusat zum
     if c=='ts': return (.505,.03)
