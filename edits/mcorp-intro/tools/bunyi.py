@@ -28,6 +28,9 @@ else:
         add((t+14)/30-.6,whoosh(1.1,200,3600,.52),.2,.2*(-1)**i)
         if i<4: add((t+30)/30,kaca((784,880,988,1047)[i],1.6),.045)
     add(498/30,kaca(1047,2.4),.07); d=G['dron'][0]/30; add(d-2.3,whoosh(2.3,250,7000,.97),.18); add(d,dentum(),.5); add(d,kaca(1047,2.8),.08)
-mix=mus+fx[:n]; e=np.ones(n); m=int(.35*SR); e[-m:]=np.cos(np.linspace(0,np.pi/2,m))**2; mix*=e[:,None]
+if len(sys.argv)<=4:                                      # sambung ke audio Draf 6 pada kad Pencapaian Utama (lagu sama, rentak sepadan)
+    K=G['kad']; N=int(K[2]/30*SR); d6w=wave.open(os.environ['DRAF6']); d6=np.frombuffer(d6w.readframes(-1),'<i2').reshape(-1,2)/32768; add((K[0]-14)/30,whoosh(1.2,250,6000,.7),.16)
+    c=int(777/30*SR)-X//2; o6=int(185/30*SR)-int(K[1]/30*SR); t=np.linspace(0,np.pi/2,X)[:,None]; mm=np.zeros((N,2)); mm[:c+X]=mus[:c+X]if len(mus)>=c+X else np.pad(mus,((0,c+X-len(mus)),(0,0))); mm[c:c+X]*=np.cos(t); g=d6[c+o6:N+o6].copy(); g[:X]*=np.sin(t); mm[c:]+=g; mus=mm; n=N; mix=mus+fx[:n]
+else: mix=mus+fx[:n]; e=np.ones(n); m=int(.35*SR); e[-m:]=np.cos(np.linspace(0,np.pi/2,m))**2; mix*=e[:,None]
 mix=np.tanh(mix*1.05)/1.05; mix*=min(1,10**(-1.5/20)/np.abs(mix).max())
 o=wave.open(sys.argv[3],'w'); o.setnchannels(2); o.setsampwidth(2); o.setframerate(SR); o.writeframes((mix*32767).astype('<i2').tobytes())

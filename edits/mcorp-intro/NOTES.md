@@ -13,3 +13,6 @@ Maket putih bangunan (permintaan pengguna: "3d model bangunan mcorp, putih koson
 Pengguna TOLAK enam babak model putih dalam `idea-baru/` ("buruk") dan mahu kembali kepada versi studio putih yang disukainya: `blender/sinema.py` (jalan, gerbang, himpun, tamat). `papan-cerita/` juga ditangguh. Jangan guna kedua-duanya tanpa arahan baru.
 
 Bingkai Industri: ikut versi asal atas permintaan pengguna: Halal Hub `mhh_pecah2`, GTP `gtp_ribbon` (potong reben).
+
+## Hujung intro (Dis 2026)
+Dron -> segi tiga logo terbuka (bingkai 765) -> kad "Pencapaian Utama" Draf 6. `public/pencapaian.mp4` = Draf 6 bingkai 185-295. Intro kini 886 bingkai; sambung Draf 6 dari bingkai 296 (9.867 s). Lagu Draf 6 = lagu yang sama bermula pada 127.245 s, rentak dipadankan. Bunyi: `DRAF6=d6.wav python3 tools/bunyi.py LAGU.wav song_beats.npy public/bunyi.wav`.
