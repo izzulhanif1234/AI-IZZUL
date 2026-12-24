@@ -23,7 +23,7 @@ if ADG=='b3':                                                      # terbuka pen
 if ADG=='i2':                                                      # FPV menyelam ke dalam buku
     VOL=True; dinding(); atasmeja(teks=0); [awan(l,s_,i+5,10) for i,(l,s_) in enumerate((((-1.5,-.9,1.05),(.9,.5,.30)),((3.3,1.0,1.15),(1.0,.6,.33)),((-2.2,3.6,1.4),(1.7,.8,.4))))]; kam((-.7,-2.5,1.15),(PX+.15,PY+.95,.30),22,-.20,2.8,2.9)
 if ADG=='i3':                                                      # tembus awan, menara putih kelihatan di bawah
-    VOL=True; tapak(); langit(st=.5,rz=1.2); suria((.85,.5,.35),4.2,A2); bangun(1)
+    VOL=True; ISI=.17; EXP=.35; tapak((.10,.34,.52)); langit(st=.6,rz=1.2); suria((.75,.35,.35),5.,(1,.92,.82)); bangun(1)
     for i,(l,s_) in enumerate((((-34,-62,92),(42,30,17)),((52,-50,84),(40,28,17)),((-52,10,66),(44,30,15)),((66,34,58),(40,30,14)))): awan(l,s_,i+2,.42)
     kam((-6,-112,132),(8,2,24),25,.10)
 def menara(u,x=0,y=0,sk=.3,rz=0.):

@@ -149,8 +149,8 @@ def cawan(x,y,z=0):
     for j in range(len(pr)-1): F+=[(j*N_+i,j*N_+(i+1)%N_,(j+1)*N_+(i+1)%N_,(j+1)*N_+i) for i in range(N_)]
     me=bpy.data.meshes.new('cw'); me.from_pydata(V,[],F); me.materials.append(m); o=link(bpy.data.objects.new('cw',me)); o.location=(x,y,z); o.modifiers.new('s','SUBSURF').render_levels=1; [setattr(q,'use_smooth',True) for q in me.polygons]
     tiub([(x-.48,y,z+.9),(x-.75,y,z+.95),(x-.88,y,z+.62),(x-.75,y,z+.28),(x-.47,y,z+.25)],.055,m,1); silinder(.462,.01,(x,y,z+.93),(0,0,0),mat('kopi',(.035,.012,.004),0,.06))
-def tapak():                                                       # tapak MITC sebagai maket: plat kad + jalan + pokok
-    G=kad('tpk',(.62,.68,.74),.9,.1,2); bpy.ops.mesh.primitive_plane_add(size=900,location=(0,0,-.6)); bpy.context.object.data.materials.append(G)
+def tapak(rgb=(.62,.68,.74)):                                                       # tapak MITC sebagai maket: plat kad + jalan + pokok
+    G=kad('tpk',rgb,.9,.1,2); bpy.ops.mesh.primitive_plane_add(size=900,location=(0,0,-.6)); bpy.context.object.data.materials.append(G)
 WTH2=kad('w2',(.8,.8,.78))
 def putih(j0=60,j1=230,kb=.45):                                    # studio putih yang dipersetujui
     global STUDIO,BMAT; STUDIO=True; BMAT=BHN(j0,j1,kb); w=sc.world; bpy.data.worlds.remove(w); world('kloofendal_misty_morning_puresky',.62,.38+1.9); studio()
