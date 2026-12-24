@@ -231,87 +231,43 @@ if shot=='lakaran':
         w=nz((t*.13,3,1))*.09; return (x+out*9+inn*5,y-out*3-inn*2,z-out*5-inn*4),(math.radians(52)+w,.0,math.radians(38)+w+out*.5),1
     pen['pen']=1; an(pen,pp); kamera(lambda t:((.05,.55+1.3*io(t/84),0),(.05+.1*t/84,14,-.02),.012*math.sin(t/30),24),.55)
 
-if shot=='taip':
-    latar(); e=emp((0,0,0)); mark(e,None,BG,1.0,.09)
-    def g(t): u=spr(t+2,.33,.55); return mix((13,4.5,-6),(-.2-t*.012,8.2,-4.5),u),(.0,mix((1.5,),(.42,),u)[0]+t*.0012,mix((1.6,),(-.62,),u)[0]+t*.006),1.18
-    an(e,g)
-    for i in range(7):
-        b=emp((0,0,0)); prism([(-9,-.12),(3.2,-.12),(3.2,.12),(-9,.12)],-.13,.13,RG,.05,b); T=S(.02+.02*i,.98-i*.065,6.2+i*.35)
-        an(b,lambda t,i=i,T=T:((T[0]-13*(1-bz((t-1-i*1.1)/12))+t*.018,T[1],T[2]-5.8*(1-bz((t-1-i*1.1)/12))+t*.008),(0,-.42,0),1))
-    kamera(lambda t:((0,-.5+.9*bz(t/27),0),(0,8,0),.03-.05*t/27,24),1.3)
-
-if shot=='sinar':
-    latar(); R0=emp((0,0,0)); cols=[RG,CL,BG,RG,CL,RG,BG]
-    for i in range(7):
-        a=i/7*2*math.pi+.3; b=emp((0,0,0)); b.parent=R0; prism([(-.36,-.2),(.36,-.2),(.52,.2),(-.2,.2)],-2,19,cols[i],.07,b)
-        an(b,lambda t,i=i,a=a:((math.cos(a)*1.9*(1+.012*t),3+34*(1-bz((t+3-i*.9)/16))-t*.10,math.sin(a)*1.9*.62*(1+.012*t)),(0,-a+math.pi/2,0),1))
-    an(R0,lambda t:((0,0,0),(0,.9*(1-bz(t/28))-.10+t*.004,0),1))
-    e=emp((0,0,0)); mark(e,None,SNAV); an(e,lambda t:((0,30-19*io((t+4)/32)**1.4,-3.2),(0,0,-1.3+1.2*bz(t/28)),.95))
-    kamera(lambda t:((0,0,0),(0,10,0),.0,24),1.3)
-
-if shot=='orang':
-    latar(); d=11; cuts=[BT[11]-BT[10],BT[12]-BT[10]]; T=lambda x,y:(S(x/1920,y/1080,d)[0],S(x/1920,y/1080,d)[2]); un=S(1/1920+.5,0,d)[0]
-    def tepi(f): return 1500*2**(-10*f/13)+sum(150*2**(-8*(f-c)/10) if f>=c else 0 for c in cuts)-f*.9
-    for j,(off,wd,m,y,lag) in enumerate(((-10,-150,CL,0,0),(-190,-70,BG,.2,1.2),(20,60,RG,.1,-.5))):
-        b=emp((0,0,0)); prism([T(1070+off,-150),T(300+off,1250),T(300+off+wd,1250),T(1070+off+wd,-150)],d-.4+y,d+.4+y,m,.08,b); an(b,lambda t,l=lag:((tepi(max(-3,t-l))*un,0,0),(0,0,0),1))
-    for i in range(7):
-        e=emp((0,0,0)); prism([(-6,-.17),(6.6-i*.55,-.17),(6.6-i*.55,.17),(-6,.17)],-.2,.2,CL if i%2 else BG,.06,e); T0=S(-.1,.47+i*.075,12); an(e,lambda t,i=i,T0=T0:((T0[0]-9*(1-bz((t-2-i*1.2)/13))-.25*sum(2**(-(t-c)/3) if t>=c else 0 for c in cuts)+t*.012,T0[1],T0[2]),(0,-.10,.12),1))
-    an(cam,lambda t:((0,0,0),(math.pi/2+tangan(t,.4)[1][0],0,0),1))
-
-def keping(i,par,w=1.85,h=7.4,sk=1.45):
-    P=[(-w/2-sk,-h/2),(w/2-sk,-h/2),(w/2+sk,h/2),(-w/2+sk,h/2)]; prism(P,-.2,.2,CL,.07,par); vid([(x*.985,z*.985) for x,z in P],.23,i,par,i*9)
-    prism([(-w/2-sk,-h/2-.34),(w/2-sk,-h/2-.34),(w/2-sk+.08,-h/2-.1),(-w/2-sk+.08,-h/2-.1)],-.2,.2,SRED if i%2 else SNAV,.03,par)
-    t=['FAIX','MIP','MHH 2.0','GTP','MAYA','GEOPARK','TVET'][i]; c=bpy.data.curves.new('t','FONT'); c.body=t; c.size=.52; c.extrude=.03; c.font=font; c.materials.append(TXT); o=link(bpy.data.objects.new('t',c)); o.rotation_euler=(math.pi/2,-math.atan2(h,2*sk),0); o.location=(-w/2-sk+.62,-.3,-h/2+.25); o.parent=par
-if shot=='kipas':
-    latar(); TXT.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=1
-    for i in range(7):
-        t0=BT[13+i]-BT[13]-2; dd=11.4+[0,-.5,.3,-.4,.3,-.5,.1][i]; T=S(.125+i*.125,.5+[0,.05,-.04,.04,-.05,.04,-.02][i],dd); e=emp((0,0,0)); keping(i,e); up=1 if i%2==0 else -1
-        def g(t,t0=t0,T=T,up=up,i=i):
-            u=spr(t-t0,.40,.55); v=1-u; k=9.5*v; return (T[0]+k*.39*up,T[1]-1.5*v,T[2]+k*up+.05*math.sin(t*.05+i)),(0,-.0,-.10-1.1*v*up+.03*math.sin(t*.04+i)),1
-        an(e,g)
-    kamera(lambda t:((-1.0+2.0*io(t/94),-.9+1.1*io(t/94),.1),(-.35+.7*io(t/94),11,0),.012*math.sin(t*.05),24),1.2)
-
-if shot=='cincin':
-    latar(); e=emp((0,0,0)); mark(e,None,SNAV,.9,.07)
-    an(e,lambda t:((.1,14.5,-4.1*(1)),(0,0,1.4*(1-bz(t/30))+.25-.006*t),1.18*max(.02,spr(t+3,.3,.6))))
-    for n,i in enumerate((2,1,4,0,6,5,3)):
-        b=emp((0,0,0)); w,h=4.5,2.53; P=[(-w/2-.4,-h/2),(w/2-.4,-h/2),(w/2+.4,h/2),(-w/2+.4,h/2)]; prism(P,-.15,.15,CL,.06,b); vid([(p*.98,q*.98) for p,q in P],.18,i,b,20+i*9)
-        def g(t,n=n):
-            r=bz((t-n*.8)/20); c=io((t-70)/13); a=math.radians(-82+n*360/7)+1.5*(1-r)+t*.0105+1.6*c*c; q=(.15+.85*r)*(1-.93*c); u=.5+.375*math.cos(a)*q; v=.5-.33*math.sin(a)*q; d=12.2+2.6*math.sin(a)*q+(1-r)*9+5*c
-            return S(u,v,d),(0,.07*math.cos(a)-.05+c*.8,-.42*math.cos(a)-(1-r)*1.5),max(.02,min(1,r*1.4))*(1-.8*c)
-        an(b,g)
-    kamera(lambda t:((.5*math.sin(t*.02),-.6+1.2*io(t/83),.15),(0,12,0),-.02+.04*t/83,24),1.2)
+if shot=='projek':   # sebilah kaca jernih menyapu setiap pertukaran
+    latar(); d=11; T=lambda x,y:(S(x/1920,y/1080,d)[0],S(x/1920,y/1080,d)[2]); un=S(1/1920+.5,0,d)[0]
+    def sapu(t):
+        u=max(0,min(1,t/13)); return 2300-3600*(4*u**3 if u<.5 else 1-(2-2*u)**3/2)
+    def kini(t): return min(M['sapu'],key=lambda q:abs(t-q-6.5))
+    for off,wd,m,y in((-10,-170,CL,0),(-186,-26,BG,.1)):
+        b=emp((0,0,0)); prism([T(1070+off,-150),T(300+off,1250),T(300+off+wd,1250),T(1070+off+wd,-150)],d-.4+y,d+.4+y,m,.08,b); b['sapu']=1; an(b,lambda t:((sapu(t-SP[0])*un,0,0),(0,0,0),1))
+    SP=[0]; an(cam,lambda t:((0,0,0),(math.pi/2,0,0),1))
 
 if shot=='logo':
     latar(); O=logo(True,0,False); e=emp((0,0,0))
-    an(e,lambda t:(mix(mix((-.2,16.6,-3.7),(-.2,15.3,-3.7),bz(t/50)),(-.55,3.2,-4.9),io((t-55)/13)**2),(0,0,-.35+.23*bz(t/40)-.0015*t),1.3))
+    an(e,lambda t:(mix(mix((-.2,16.6,-3.7),(-.2,15.3,-3.7),bz(t/90)),(.29,15.3,-5.05),io((t-103)/20)),(0,0,(-.32+.24*bz(t/60)-.0008*t)*(1-io((t-103)/20))),1.3))
     for o in O:
         if o.name.startswith('b'): bpy.data.objects.remove(o); continue
         k=o.name[:2]; o.data.materials[0]=SRED if k in('st','le') else SNAV; q=emp((0,0,0)); q.parent=e; o.parent=q
-        if k=='st': an(q,lambda t:((-26*(1-bz((t-5)/16)),0,0),(0,0,0),1))
+        if k=='st': an(q,lambda t:((-26*(1-bz((t-10)/24))-26*clampf((t-104)/15)**3,0,0),(0,0,0),1))
         else:
-            t0={'le':13,'s1':19,'s2':22}[k]; an(q,lambda t,t0=t0:((0,-9*(1-spr(t-t0,.36,.62)),-.4*(1-bz((t-t0)/12))),(-1.1*(1-spr(t-t0,.36,.62)),0,0),1 if t>t0-1 else .001))
-    for (k,m,fr0,rt) in (('b1',CL,(-9,-6,7),1.6),('b2',CL,(9,-5,8),-1.8),('b3',SNAV,(3,-12,-5),1.2),('b4',CL,(8,-4,-6),-2)):
-        q=emp((0,0,0)); q.parent=e; prism(LP[k],-.435 if k=='b3' else -.375,.375,m,.06,q); t0=dict(b1=-5,b2=-2,b3=2,b4=5)[k]
-        an(q,lambda t,fr0=fr0,rt=rt,t0=t0:(tuple(x*(1-spr(t-t0,.34,.6)) for x in fr0),(0,rt*(1-spr(t-t0,.34,.6)),rt*.6*(1-spr(t-t0,.34,.6))),1))
-    for i in range(7):
-        z=px(0,929.5+i*56.5)[1]; q=emp((0,0,0)); q.parent=e; prism([(-34,z-.07),(-4.95,z-.07),(-4.95,z+.07),(-34,z+.07)],-.06,.22,SRED,.012,q); an(q,lambda t,i=i:((-32*(1-bz((t-3-i*.9)/15)),0,0),(0,0,0),1))
-    kamera(lambda t:((0,0,0),(0,12,0),0,24),1.0)
+            t0={'le':22,'s1':32,'s2':38}[k]; an(q,lambda t,t0=t0:((0,-9*(1-spr(t-t0,.26,.85)),-.4*(1-bz((t-t0)/12))-9*clampf((t-103)/14)**3),(-1.1*(1-spr(t-t0,.26,.85)),0,0),1 if t>t0-1 else .001))
+    for (k,m,fr0,rt) in (('b1',CL,(-9,-6,7),1.0),('b2',CL,(9,-5,8),-1.0),('b3',SNAV,(3,-9,-5),.6),('b4',CL,(8,-4,-6),-.9)):
+        q=emp((0,0,0)); q.parent=e; prism(LP[k],-.435 if k=='b3' else -.375,.375,m,.06,q); t0=dict(b1=-14,b2=-8,b3=-1,b4=5)[k]
+        an(q,lambda t,fr0=fr0,rt=rt,t0=t0:(tuple(x*(1-spr(t-t0,.24,.8)) for x in fr0),(0,rt*(1-spr(t-t0,.24,.8)),rt*.6*(1-spr(t-t0,.24,.8))),1))
+    kamera(lambda t:((0,0,0),(0,12,0),0,24),.7)
 def frame(par,s,m1,m2,th=.42,d=.6):   # triangular glass gate in the slope of the mark
     A,B,C=(0,2.35*s),(2.05*s,-1.9*s),(-2.05*s,-1.9*s); k=th
     prism([C,A,(A[0],A[1]-k*2.2),(C[0]+k*1.25,C[1])],-d/2,d/2,m1,.06,par); prism([A,B,(B[0]-k*1.25,B[1]),(A[0],A[1]-k*2.2)],-d/2,d/2,m2,.06,par)
 
 if shot=='pintu':
     latar(); w0.node_tree.nodes['Background'].inputs[1].default_value=1.1
-    for i in range(8):
-        d=6+(7-i)*2.4; r=1.06*1.30**i; e=emp((0,0,0)); frame(e,1,[RG,CL,BG][i%3],[BG,CL,RG][i%3],.36,.9)
+    for i in range(2):
+        d=9-i*2.5; r=[1.06,1.42][i]; e=emp((0,0,0)); frame(e,1,[BG,CL][i],[BG,CL][i],[.26,.36][i],.9)
         def g(t,i=i,d=d,r=r):
-            u=min(1,max(0,t)/DUR); G=.2*math.exp(3.7*u**1.3)*(1+0*t); q=.2*d*.6*G*r*(.55+.45*bz((t+2-i*.9)/14)); return S(.5,.5185,d),(0,(.035*i+.05)*(1-u)**2*(1-.0),0),min(q,60)
+            u=min(1,max(0,t)/DUR); q=.2*d*.6*.55*math.exp(2.75*u**1.3)*r; return S(.5,.5185,d),(0,0,0),min(q,60)
         an(e,g)
     an(cam,lambda t:((0,0,0),(math.pi/2+tangan(t,.4)[1][0],0,0),1))
 
 r=sc.render; r.engine='CYCLES'; r.fps=30; r.resolution_x=1280; r.resolution_y=720; r.resolution_percentage=pct; r.use_motion_blur=True; r.motion_blur_shutter=.5; r.use_persistent_data=False; r.image_settings.file_format='JPEG'; r.image_settings.quality=95
-c=sc.cycles; c.samples=spp; c.use_adaptive_sampling=True; c.adaptive_threshold=.03; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.max_bounces=7 if shot=='pintu' else 11; c.glossy_bounces=5; c.transmission_bounces=7 if shot=='pintu' else 9; c.diffuse_bounces=1; c.volume_bounces=0; c.sample_clamp_indirect=4; c.caustics_reflective=False; c.caustics_refractive=False
+c=sc.cycles; c.samples=spp; c.use_adaptive_sampling=True; c.adaptive_threshold=.03; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.max_bounces=11; c.glossy_bounces=5; c.transmission_bounces=9; c.diffuse_bounces=1; c.volume_bounces=0; c.sample_clamp_indirect=4; c.caustics_reflective=False; c.caustics_refractive=False
 sc.view_settings.view_transform='Standard'; sc.view_settings.look='None'
 sc.frame_start=-1; sc.frame_end=1; os.makedirs(OUT,exist_ok=True); import time
 a,b=(fr.split('-')+[fr])[:2] if '-' in fr else (fr,fr); lst=[int(x) for x in fr.split(',')] if ',' in fr else range(int(a),int(b)+1,int(ENV('LANGKAH','1')))
@@ -319,6 +275,7 @@ for f in lst:
     p=f'{OUT}/{f:04d}.jpg'
     if os.path.exists(p): continue
     t=time.time(); L=f-f0
+    if shot=='projek': SP[0]=kini(L)
     for im,fn in VID: im.filepath=fn(L); im.reload()
     for o,fn in ANIM:
         for k in(-1,0,1):

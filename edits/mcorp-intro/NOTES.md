@@ -1,8 +1,9 @@
-# Intro MCORP (kaca + grafik kinetik), sebelum Draf 6
-Kehendak pengguna: gempak tetapi TIADA letupan; human touch; mesti berakhir dengan dron depan bangunan MCORP, lalu Draf 6 (tidak diubah).
-Lagu: rentak 444-450, 430-444, 444-468 "SATU VISI SATU DESTINASI"; drop (213.3 s) jatuh pada bangunan (bingkai 490). Masa babak: `src/masa.json`.
-1. `node tools/lakaran.mjs`: garisan lakaran.
-2. `npx remotion render src/index.ts Latar <BAHAN>/latar --sequence --image-format=jpeg`: grafik rata.
-3. `BAHAN=<folder> python3 blender/babak.py BABAK OUT 0-81 100 12`: kaca (bpy). BAHAN perlu tex/, clips/, latar/, logo.json, mont.ttf.
-4. Gabung jujukan jadi `public/kaca.mp4`; `python3 tools/bunyi.py LAGU.wav song_beats.npy public/bunyi.wav`; render komposisi `Intro`.
-`public/drone.mp4`: 1080p60 klip dron 0246/0247 diterbalikkan (kamera menuju logo), bingkai 100-469.
+# Intro dan penutup MCORP (studio putih 3D)
+Kehendak pengguna: gempak tetapi tiada letupan dan TIDAK serabut; human touch; intro berakhir dengan dron depan bangunan MCORP lalu Draf 6 (tidak diubah).
+Versi 1 (kaca + grafik kinetik, `blender/babak.py`) ditolak: "serabut". Versi semasa: `blender/sinema.py`.
+- Intro (777 bingkai, 25.9 s), satu gerakan kamera: garisan merah/biru -> segi tiga -> celah segi tiga -> 4 kategori, 2 projek setiap satu -> logo -> pintu segi tiga -> dron (drop lagu, bingkai 682).
+- Penutup (497 bingkai, 16.6 s): 7 bingkai berkumpul -> segi tiga -> pintu -> bangunan -> logo rasmi + "PENCAPAIAN UTAMA 2026" (tagline rasmi belum diberi).
+- Angka pada projek diambil daripada Draf 6 sahaja. Tiada bahan CSR, jadi kategori ke-4 dinamakan "Komuniti & Bakat".
+- Masa: `src/masa.json` (`potongan` = rentak lagu, `garis2` = babak, `sinema` = nombor bingkai Blender).
+Langkah: 1) render komposisi `Latar` ke `<BAHAN>/latar`; 2) `BAHAN=<folder> python3 blender/sinema.py jalan|gerbang|himpun|tamat OUT a-b 100 12` (gerbang MESTI folder OUT sendiri: nombor bertindih dengan jalan); 3) `tools/gabung.sh`; 4) `tools/bunyi.py LAGU.wav song_beats.npy public/bunyi.wav` dan `public/bunyi_penutup.wav penutup`; 5) render `Intro` dan `Penutup`.
+`public/drone.mp4`: 1080p60 klip dron 0246/0247 diterbalikkan (kamera menuju logo), bingkai 85-469.

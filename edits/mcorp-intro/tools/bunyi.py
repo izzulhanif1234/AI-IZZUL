@@ -1,8 +1,8 @@
 """Audio intro: potongan lagu ikut rentak + bunyi kecil yang disintesis. python3 bunyi.py LAGU.wav song_beats.npy OUT.wav"""
 import numpy as np, wave, json, sys, os
-SR=48000; here=os.path.dirname(os.path.abspath(__file__)); M=json.load(open(here+'/../src/masa.json')); B=[f/30 for f in M['beats']]; T=M['total']/30; n=int(T*SR)
+SR=48000; here=os.path.dirname(os.path.abspath(__file__)); M=json.load(open(here+'/../src/masa.json')); G=M['garis2']; T=G['dron'][1]/30; n=int(T*SR)
 w=wave.open(sys.argv[1]); s=np.frombuffer(w.readframes(-1),'<i2').reshape(-1,2)/32768; b=np.load(sys.argv[2]); X=int(.03*SR); h=X//2; out=None
-for a,z in((444,450),(430,444),(444,460),(460,469)):
+for a,z in M['potongan']:
     g=s[int(b[a]*SR)-h:int(b[z]*SR)+h].copy()
     if out is None: out=g[h:]
     else:
@@ -19,18 +19,15 @@ def kaca(f,d=1.4):
     t=np.arange(int(d*SR))/SR; y=sum(g*np.sin(2*np.pi*f*r*t+p)*np.exp(-t*k) for r,g,k,p in((1,1,4,0),(2.32,.6,6,1),(4.25,.45,9,2),(6.63,.25,14,.5))); y*=np.minimum(1,t/.002); return y/np.abs(y).max()
 def dentum(d=1.6):
     t=np.arange(int(d*SR))/SR; f=42+70*np.exp(-t*16); y=np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-t*3.2); y+=band(rng.standard_normal(len(t)),900,6000)*np.exp(-t*22)*.5; return y/np.abs(y).max()
-K=json.load(open(here+'/../src/lakaran.json'))
-for q in K:                                             # marker di atas kertas
-    if not q['lead']: continue
-    d=max(.05,(q['t1']-q['t0'])/30*1.1); m=int(d*SR); e=np.sin(np.linspace(0,np.pi,m))**.6; x=band(rng.standard_normal(m),1400,5200)*(1+.5*np.sin(np.arange(m)/SR*2*np.pi*rng.uniform(38,62))); add(q['t0']/30,x/np.abs(x).max()*e,.17,(q['A'][0]/960-1)*.5)
-for i,f in enumerate((1318,1568,1976)): add((50+i*3)/30,kaca(f),.07,-.2+.2*i)
-Sx=M['scenes']; f=lambda k:Sx[k][0]/30
-for k,g in(('taip',.34),('sinar',.3),('orang',.3),('cincin',.28),('logo',.26),('pintu',.32)): add(f(k)-.30,whoosh(.62,pk=.52),g,.0)
-for j in(11,12): add(B[j]-.12,whoosh(.34,600,7000,.4),.2,.3 if j%2 else -.3)
-for i,nt in enumerate((1047,1175,1319,1568,1760,2093,2349)): add(B[13+i],kaca(nt,1.),.075,-.6+.2*i); add(B[13+i]-.14,whoosh(.26,500,6000,.55),.13,-.6+.2*i)
-add(B[26]+.75,kaca(1568,2.2),.10)
-r=whoosh(B[36]-B[31],250,9000,.97); add(B[31],r,.26)
-add(B[36],dentum(),.5); add(B[6],dentum(.9),.26); add(B[36],kaca(1047,2.8),.09)
+if len(sys.argv)>4:                                       # argumen ke-4: bunyi penutup, bukan intro
+    T=497/30; n=int(T*SR); a=int(241.37*SR); mus=s[a:a+n].copy(); mus=np.pad(mus,((0,n-len(mus)),(0,0))); mus=mus*10**(-15/20)/np.sqrt((mus[:n//2]**2).mean()); mus[:2400]*=np.linspace(0,1,2400)[:,None]; fx=np.zeros((n+SR*4,2))
+    add(.8,whoosh(1.7,200,3200,.6),.14); add(2.5,kaca(784,2.2),.07); add(3.3,dentum(1.1),.22); add(236/30-2.3,whoosh(2.3,250,7000,.97),.18); add(236/30,dentum(),.45); add(332/30,whoosh(.8,300,4000,.5),.1); add(334/30,kaca(1047,3),.08)
+else:
+    add(0,whoosh(1.7,250,3600,.6),.16); add(44/30,dentum(1.),.2); add(48/30,kaca(784,1.8),.06)
+    for i,t in enumerate(G['stesen'][:5]):
+        add((t+14)/30-.6,whoosh(1.1,200,3600,.52),.2,.2*(-1)**i)
+        if i<4: add((t+30)/30,kaca((784,880,988,1047)[i],1.6),.045)
+    add(498/30,kaca(1047,2.4),.07); d=G['dron'][0]/30; add(d-2.3,whoosh(2.3,250,7000,.97),.18); add(d,dentum(),.5); add(d,kaca(1047,2.8),.08)
 mix=mus+fx[:n]; e=np.ones(n); m=int(.35*SR); e[-m:]=np.cos(np.linspace(0,np.pi/2,m))**2; mix*=e[:,None]
 mix=np.tanh(mix*1.05)/1.05; mix*=min(1,10**(-1.5/20)/np.abs(mix).max())
 o=wave.open(sys.argv[3],'w'); o.setnchannels(2); o.setsampwidth(2); o.setframerate(SR); o.writeframes((mix*32767).astype('<i2').tobytes())
