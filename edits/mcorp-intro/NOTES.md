@@ -22,3 +22,7 @@ Intro: buku di atas meja -> dibuka, Melaka 3D timbul -> "MELEBIHI RM1 BILION" ->
 Ending: menara senja -> atas awan, Melaka -> undur, semuanya dalam buku atas meja -> buku ditutup (kulit = logo rasmi).
 Pengguna tolak: pokok bulat/tanah hijau, angka 1,081.5. Gerakan mesti lembut, tiada gegaran.
 Fail: `blender/peta.py` (alat), `blender/peta_adegan.py` (adegan), `tools/peta.sh KELUAR PCT SPP ADEGAN...`, `tools/peta_data.py` -> `data/melaka.json` (sempadan daerah DOSM; ketinggian AWS terrarium; lokasi menara OpenStreetMap). Tekstur oak: Poly Haven (CC0).
+
+## Video buku pop-up (gerak.py)
+Syot: A buku/hook/menyelam 0-262, B awan 0-66, C menara 0-150, D projek 0-354, E1 senja, E2 peta, E3 buku ditutup 0-210. `tools/gerak.sh KELUAR` render semua (boleh sambung), `tools/gabung.sh KELUAR` -> public/*.mp4, kemudian Remotion `Intro` (995 bingkai) dan `Penutup` (497). Awan = kad EXR daripada `blender/awan_kad.py 0..4`.
+Intro sambung Draf 6 dari bingkai 296 (9.867 s). Semua angka pada bingkai diambil daripada Draf 6.

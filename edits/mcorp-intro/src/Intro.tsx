@@ -2,22 +2,10 @@ import {AbsoluteFill, Audio, Easing, Freeze, interpolate, OffthreadVideo, Sequen
 import masa from './masa.json';
 
 const G = masa.garis2;
-const PINTU = 95; // bingkai pintu sebelum bangunan memenuhi skrin
-const TAPIS = 14; // pertukaran logo -> pintu
 const isi = {width: 1920, height: 1080} as const;
 const Klip: React.FC<{src: string; pudar?: number}> = ({src, pudar}) => {
   const f = useCurrentFrame();
   return <AbsoluteFill style={{opacity: pudar ? interpolate(f, [0, pudar], [0, 1], {extrapolateRight: 'clamp', easing: Easing.inOut(Easing.quad)}) : 1}}><OffthreadVideo muted src={staticFile(src)} style={isi} /></AbsoluteFill>;
-};
-// menolak ke arah segi tiga logo pada hujung babak supaya bersambung dengan pintu
-const Tolak: React.FC<{tamat: number; children: React.ReactNode}> = ({tamat, children}) => {
-  const f = useCurrentFrame();
-  const s = interpolate(f, [tamat - 30, tamat + TAPIS], [1, 1.1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.in(Easing.quad)});
-  return <AbsoluteFill style={{scale: String(s)}}>{children}</AbsoluteFill>;
-};
-const Dron = () => {
-  const f = useCurrentFrame();
-  return <OffthreadVideo muted src={staticFile('drone.mp4')} startFrom={PINTU} style={{...isi, scale: String(interpolate(f, [0, 20], [1.05, 1], {extrapolateRight: 'clamp', easing: Easing.bezier(0.16, 1, 0.3, 1)}))}} />;
 };
 // segi tiga logo terbuka dari bangunan ke kad "Pencapaian Utama" (Draf 6, bingkai 185-295)
 const SEGI = [[1170, 107], [1567, 981], [478, 1312]].map(([x, y]) => [x - 1137.7, y - 787]);
@@ -42,27 +30,43 @@ const Bijian = () => {
   const f = useCurrentFrame();
   return <AbsoluteFill style={{backgroundImage: `url(${staticFile('bijian.png')})`, backgroundPosition: `${(f * 137) % 512}px ${(f * 211) % 512}px`, mixBlendMode: 'overlay', opacity: 0.1}} />;
 };
+const B = masa.buku;
+// kabus awan lembut yang menutup pertukaran babak
+const Kabus: React.FC<{puncak: number; warna: string; lebar?: number}> = ({puncak, warna, lebar = 9}) => {
+  const f = useCurrentFrame();
+  return <AbsoluteFill style={{backgroundColor: warna, opacity: interpolate(f, [puncak - lebar - 3, puncak - 1, puncak + 1, puncak + lebar + 5], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.sin)})}} />;
+};
+// studio putih terbuka ikut segi tiga logo ke bangunan sebenar
+const BukaDron = () => {
+  const f = useCurrentFrame();
+  const k = interpolate(f, [0, 26], [0, 4.4], {extrapolateRight: 'clamp', easing: Easing.bezier(0.6, 0, 0.3, 1)});
+  return <AbsoluteFill style={{clipPath: f > 26 ? undefined : segi(k)}}><OffthreadVideo muted src={staticFile('drone.mp4')} startFrom={178 - (G.kad[0] - B.dron)} style={isi} /></AbsoluteFill>;
+};
 export const Intro = () => (
   <AbsoluteFill style={{backgroundColor: '#f3f6fa'}}>
-    <Sequence name="Garisan, galeri, logo" durationInFrames={G.gerbang[0] + TAPIS}><Tolak tamat={G.gerbang[0]}><Klip src="jalan.mp4" /></Tolak></Sequence>
-    <Sequence name="Pintu segi tiga" from={G.gerbang[0]} durationInFrames={PINTU}><Klip src="gerbang.mp4" pudar={TAPIS} /></Sequence>
-    <Sequence name="Dron MCORP" from={G.dron[0]} durationInFrames={G.kad[0] + 32 - G.dron[0]}><Dron /></Sequence>
+    <Sequence name="Buku pop-up Melaka" durationInFrames={263}><Klip src="A.mp4" /></Sequence>
+    <Sequence name="Tembus awan" from={B.B} durationInFrames={67}><Klip src="B.mp4" pudar={8} /></Sequence>
+    <Sequence name="Menara bercantum" from={B.C} durationInFrames={151}><Klip src="C.mp4" pudar={8} /></Sequence>
+    <Sequence name="Projek dan nombor" from={B.D} durationInFrames={355}><Klip src="D.mp4" pudar={7} /></Sequence>
+    <Kabus puncak={257} warna="#eef3f8" />
+    <Kabus puncak={312} warna="#f3f6fb" />
+    <Sequence name="Dron MCORP" from={B.dron} durationInFrames={G.kad[0] + 32 - B.dron}><BukaDron /></Sequence>
     <Sequence durationInFrames={G.kad[0]}><Bijian /></Sequence>
     <Sequence name="Buka ke Pencapaian Utama" from={G.kad[0]}><Buka /></Sequence>
     <Audio src={staticFile('bunyi.wav')} />
   </AbsoluteFill>
 );
-export const PENUTUP = {himpun: 141, dron: 236, tamat: 326, total: 497};
+export const PENUTUP = {E1: 0, E2: 112, E3: 236, total: 497};
 export const Penutup = () => {
   const f = useCurrentFrame();
   return (
-    <AbsoluteFill style={{backgroundColor: '#f3f6fa'}}>
-      <Sequence name="Bingkai berkumpul" durationInFrames={PENUTUP.himpun + TAPIS}><Klip src="himpun.mp4" pudar={10} /></Sequence>
-      <Sequence name="Pintu segi tiga" from={PENUTUP.himpun} durationInFrames={PINTU}><Klip src="gerbang.mp4" pudar={TAPIS} /></Sequence>
-      <Sequence name="Dron MCORP" from={PENUTUP.dron} durationInFrames={PENUTUP.tamat + 16 - PENUTUP.dron}><Dron /></Sequence>
-      <Sequence name="Logo rasmi" from={PENUTUP.tamat}><Klip src="tamat.mp4" pudar={14} /></Sequence>
+    <AbsoluteFill style={{backgroundColor: '#f1e4da'}}>
+      <Sequence name="Menara senja" durationInFrames={125}><Klip src="E1.mp4" pudar={12} /></Sequence>
+      <Sequence name="Melaka dari awan" from={PENUTUP.E2} durationInFrames={135}><Klip src="E2.mp4" pudar={10} /></Sequence>
+      <Kabus puncak={118} warna="#f0e2d8" lebar={11} />
+      <Sequence name="Buku ditutup" from={PENUTUP.E3}><Klip src="E3.mp4" pudar={11} /></Sequence>
       <Bijian />
-      <AbsoluteFill style={{backgroundColor: '#fff', opacity: interpolate(f, [PENUTUP.total - 14, PENUTUP.total - 1], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}} />
+      <AbsoluteFill style={{backgroundColor: '#000', opacity: interpolate(f, [PENUTUP.total - 16, PENUTUP.total - 2], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}} />
       <Audio src={staticFile('bunyi_penutup.wav')} />
     </AbsoluteFill>
   );

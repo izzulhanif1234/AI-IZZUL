@@ -1,5 +1,4 @@
 #!/bin/bash
-# gabung.sh FOLDER_HS FOLDER_HG : jujukan JPEG Blender -> klip dalam public/ (ekor dibekukan 16 bingkai untuk pertukaran)
+# gabung.sh FOLDER : bingkai gerak.py -> klip public/ (E3 dibekukan 60 bingkai pada kulit buku)
 cd "$(dirname "$0")/../public" || exit 1
-e(){ ffmpeg -v error -y -framerate 30 -start_number "$2" -i "$1/%04d.jpg" -frames:v $(($3+16)) -vf "scale=1920:1080:flags=lanczos,tpad=stop_mode=clone:stop=16,setsar=1" -c:v libx264 -preset veryfast -crf 13 -g 15 -pix_fmt yuv420p "$4.mp4"; }
-e "$1" 0 587 jalan & e "$2" 395 95 gerbang & e "$1" 1000 141 himpun & e "$1" 1200 165 tamat & wait
+for x in A B C D E1 E2 E3; do t=4; [ $x = E3 ] && t=60; ffmpeg -v error -y -framerate 30 -i "$1/${x}_%04d.jpg" -vf "scale=1920:1080:flags=lanczos,tpad=stop_mode=clone:stop=$t,setsar=1" -c:v libx264 -preset veryfast -crf 13 -g 15 -pix_fmt yuv420p $x.mp4; done

@@ -40,6 +40,7 @@ def peta(par=None,menara=True,sisi=None):
         z+=H*.8
     if menara and sisi is not False: b=bangun(1,par=e); b.scale=(SM,)*3; b.location=(PX-.1,PY-.12,DS); b.rotation_euler=(0,0,.25)
     return e
+BK=[]
 def buku(u=1.,naik=1.,lbr=6.75,tg=8.6,teks=1.):                     # buku pop-up; u=0 tertutup, 1 terbuka; tulang pada x=0, muka surat pada z=0
     th=math.pi*(1-u); KV=mat('kulit',(.012,.022,.115),0,.42,coat=.15); AIR=kad('air',(.065,.25,.38),.6,.12,30); TP=kad('tp',(.80,.77,.69),.8,.1,40); T_=.46
     n=TP.node_tree; w=n.nodes.new('ShaderNodeTexWave'); w.bands_direction='Z'; w.inputs['Scale'].default_value=9; w.inputs['Distortion'].default_value=1.2; tc=n.nodes.new('ShaderNodeTexCoord'); n.links.new(tc.outputs['Object'],w.inputs['Vector']); b=[q for q in n.nodes if q.type=='BUMP'][0]; b.inputs['Strength'].default_value=.6; n.links.new(w.outputs[0],b.inputs['Height'])
@@ -54,7 +55,7 @@ def buku(u=1.,naik=1.,lbr=6.75,tg=8.6,teks=1.):                     # buku pop-u
     if d>.02:
         pt=[p1.lerp(p2,i/16)+bi*(.16*d*math.sin(math.pi*i/16)) for i in range(17)]; V=[(p.x,y,p.z) for y in(-tg/2-.18,tg/2+.18) for p in pt]; me=bpy.data.meshes.new('tl'); me.from_pydata(V,[],[(i,i+1,18+i,17+i) for i in range(16)]); me.materials.append(KV); o=link(bpy.data.objects.new('tl',me)); o.modifiers.new('s','SOLIDIFY').thickness=.09; [setattr(q,'use_smooth',True) for q in me.polygons]
     if naik>0:
-        for e,sd in((L,False),(Rr,True)): g=emp((0,.62,.0)); g.parent=e; g.scale=(1,1,max(.02,naik)); peta(g,sisi=sd)
+        for e,sd in((L,False),(Rr,True)): g=emp((0,.62,.0)); BK.append(g); g.parent=e; g.scale=(1,1,max(.02,naik)); peta(g,sisi=sd)
         huruf('MELAKA',.40,WTH,(-4.95,3.35,.004),par=L,sp=1.4,ex=.004)
     if teks>0:
         for q,(s_,sz,y) in enumerate((('MELEBIHI',.50,-3.3),('RM1 BILION',1.22,-3.4))):
@@ -98,7 +99,7 @@ def bangun(u=1,par=None,mat_=None):
             c_=.004+.007*((bi*3+j)%8); x0+=c_; x1-=c_; y0+=c_; y1-=c_; z1-=c_
             q=len(V); V+=[(x,y,z) for z in(z0,z1) for x,y in((x0,y0),(x1,y0),(x1,y1),(x0,y1))]; F+=[tuple(q+i for i in f) for f in((0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7))]
         if not V: continue
-        me=bpy.data.meshes.new('m'); me.from_pydata(V,[],F); me.materials.append(mat_ or (BMAT if STUDIO else MAKM)); o=link(bpy.data.objects.new('m',me)); o.parent=e; O[g]=o
+        me=bpy.data.meshes.new('m'); me.from_pydata(V,[],F); me.materials.append(mat_ or (BMAT if STUDIO else MAKM)); o=link(bpy.data.objects.new('m',me)); o.parent=e; O[g]=o; o['j']=j; o['n']=len(susun)
         v=clampf((u*1.5-j/len(susun))/.5); w=1-v*v*v*(v*(6*v-15)+10); i=g[1] if len(g)>1 else 0
         o.location={'podium':(0,0,-14),'teras':(0,0,16+i*2.2),'depan':(3,-30-i*1.5,6+i*1.6),'kiri':(-30-i*1.5,-2,5+i*1.6),'bumbung':(0,0,44),'anjung':(-6,-34,3),'kanan':(40,-6,3),'dewan':(-44,-6,3)}[g[0]]; o.location*=w; o.rotation_euler=(0,0,.22*w*(-1)**(j%2))
     return e
