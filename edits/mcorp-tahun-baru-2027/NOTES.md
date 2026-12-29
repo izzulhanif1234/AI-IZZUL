@@ -67,6 +67,6 @@ Source: Drive folder "UCAPAN TAHUN BARU DATUK KPE", one DJI 4K take (53.5 s). Fi
 ## v11 (JPEG sent, not rendered)
 - Intro is one take in front of the MCORP sign: `dI.mp4` = D52 5.3-10.8 s, slowed 1.25x, slow push, `look.cube`.
 - Name: words only, no plate, lower left clear of his hands.
-- "Rakan strategik" (25.45 s on): handshake icon replaced by Honda, Kewpie, Teladan, Infineon (official site logos, `hf/assets/img/rakan`) plus "dan banyak lagi". Same renderer as the subsidiaries: copy `logos3d/rakan.json` or `logos3d/syarikat.json` to DATA_DIR/conf.json.
+- "Rakan strategik" (25.45 s on): handshake icon replaced by Honda, Kewpie, Teladan, Infineon, Konica Minolta, MIDA, PDG Property (`hf/assets/img/rakan`; Volkswagen, Cypark, GMI, HL dropped on request) plus "dan banyak lagi". Same renderer as the subsidiaries: copy `logos3d/rakan.json` or `logos3d/syarikat.json` to DATA_DIR/conf.json.
 - 33.0-36.5 s: handshake clip `salam.mp4` (Mixkit 46755, 720p source, hands only) replaces the drone.
 - To render: A layer 5.3-6.8, 28.1-29.7, 35.1-36.6 s; B layer 0-10.4, 25-28.5, 31.6-35.5 s; then glass.
