@@ -45,14 +45,11 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: #05070
 .bx .rf { left: 0; right: 0; top: 100%; height: 150px; background: linear-gradient(to bottom, rgba(150,168,236,.3), rgba(150,168,236,0)); filter: blur(3px); }
 .lb { font-size: 28px; letter-spacing: -.01em; line-height: 1.18; font-weight: 750; white-space: nowrap; text-shadow: 0 2px 10px rgba(3,5,18,.8); }
 /* name */
-#nm { left: 0; top: 806px; width: 772px; height: 124px; overflow: hidden; }
-#nm .pl { position: absolute; inset: 0; background: linear-gradient(100deg, rgba(255,255,255,.97), rgba(243,246,255,.93) 60%, rgba(226,233,252,.86)); clip-path: polygon(0 0, 100% 0, calc(100% - 38px) 100%, 0 100%); }
-#nm .ac { position: absolute; left: 0; top: 0; bottom: 0; width: 12px; background: #ed1c24; }
-#nm .sh { position: absolute; top: -20px; bottom: -20px; width: 150px; left: 0; background: linear-gradient(to right, rgba(255,255,255,0), rgba(255,255,255,.95), rgba(255,255,255,0)); transform: skewX(-17deg); }
-#nm .n, #nm .r { position: absolute; left: 44px; overflow: hidden; white-space: nowrap; } #nm span { display: block; }
-#nm .n { top: 17px; font-size: 37.5px; line-height: 48px; font-weight: 800; letter-spacing: -.03em; color: #2b2f83; } #nm .r { top: 67px; font-size: 27px; line-height: 36px; font-weight: 700; letter-spacing: -.005em; color: #d3151d; }
+#nm { left: 64px; top: 902px; } #nm > div { overflow: hidden; white-space: nowrap; } #nm span { display: block; padding-right: 8px; text-shadow: 0 2px 14px rgba(5,8,30,.55); }
+#nm .n { font-size: 36px; line-height: 46px; font-weight: 800; letter-spacing: -.03em; color: #fff; } #nm .r { font-size: 26px; line-height: 36px; font-weight: 650; color: #dbe2fa; }
 /* group companies */
-#v-lo { left: 50px; top: 30px; width: 900px; height: 640px; }
+#v-lo, #v-rk { left: 50px; top: 30px; width: 900px; height: 640px; }
+#mor { left: 50px; width: 900px; top: 545px; text-align: center; font-size: 34px; line-height: 44px; font-weight: 700; color: #fff; } #mor i { display: inline-block; vertical-align: middle; width: 90px; height: 2px; margin: 0 22px 4px; background: linear-gradient(to right, rgba(220,228,255,0), rgba(220,228,255,.9)); } #mor i + i, #mor span + i { transform: scaleX(-1); }
 /* wishes */
 
 .ws { left: 1130px; top: 545px; white-space: nowrap; transform-origin: 0 50%; will-change: transform, filter; } .ws b, .li b { color: transparent; -webkit-background-clip: text; background-clip: text; background-image: linear-gradient(100deg, #aeb9d8 0%, #e9edf8 30%, #ffffff 46%, #ffffff 52%, #e9edf8 60%, #d5dcef 100%) !important; background-size: 260% 100%; }
@@ -83,16 +80,18 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: #05070
     <div class="cam" id="cam4"><video id="v-matte3" class="clip" data-hf-media-start-basis="local" src="assets/video/matte3.webm" data-start="43.6" data-duration="7.6" data-media-start="0" data-track-index="1" muted playsinline></video></div>
     <div id="low2" class="abs"></div>
   </div>
-  <div id="dA" class="fill dr" data-layout-allow-overflow><video id="v-dA" class="clip" data-hf-media-start-basis="local" src="assets/video/dA.mp4" data-start="0" data-duration="2.4" data-media-start="0" data-track-index="2" muted playsinline></video></div>
-  <div id="dB" class="fill dr" data-layout-allow-overflow><video id="v-dB" class="clip" data-hf-media-start-basis="local" src="assets/video/dB.mp4" data-start="2.4" data-duration="4.2" data-media-start="0" data-track-index="3" muted playsinline></video></div>
+  <div id="dB" class="fill dr" data-layout-allow-overflow><video id="v-dB" class="clip" data-hf-media-start-basis="local" src="assets/video/dI.mp4" data-start="0" data-duration="6.6" data-media-start="0" data-track-index="3" muted playsinline></video></div>
   <div id="dC" class="fill dr" data-layout-allow-overflow><video id="v-dC" class="clip" data-hf-media-start-basis="local" src="assets/video/dC2.mp4" data-start="28.25" data-duration="3.45" data-media-start="0" data-track-index="2" muted playsinline></video></div>
-  <div id="dD" class="fill dr" data-layout-allow-overflow><video id="v-dD" class="clip" data-hf-media-start-basis="local" src="assets/video/dD2.mp4" data-start="31.65" data-duration="5" data-media-start="0" data-track-index="3" muted playsinline></video></div>
+  <div id="dD" class="fill dr" data-layout-allow-overflow><video id="v-dD" class="clip" data-hf-media-start-basis="local" src="assets/video/dD2.mp4" data-start="31.65" data-duration="1.4" data-media-start="0" data-track-index="3" muted playsinline></video></div>
+  <div id="dS" class="fill dr" data-layout-allow-overflow><video id="v-dS" class="clip" data-hf-media-start-basis="local" src="assets/video/salam.mp4" data-start="33" data-duration="3.65" data-media-start="0" data-track-index="2" muted playsinline></video></div>
   <div id="vig" class="fill"></div><div id="low" class="abs"></div>
   <div id="tshade" class="fill"></div>
   <div id="ttl" class="abs"><div class="a">Ucapan Tahun Baharu</div><div class="m"><div class="b">2027</div></div></div>
-  <div id="nm" class="abs"><div class="pl"></div><div class="ac"></div><div class="n"><span>YBhg. Datuk Saiful Hazwa bin Kipli</span></div><div class="r"><span>Ketua Pegawai Eksekutif MCORP</span></div><div class="sh"></div></div>
-  <div id="C" class="fill"><video id="v-ic" class="clip abs" data-hf-media-start-basis="local" src="assets/video/icons.webm" data-start="20.4" data-duration="8.6" data-media-start="0" data-track-index="4" muted playsinline></video>
+  <div id="nm" class="abs"><div class="n"><span>YBhg. Datuk Saiful Hazwa bin Kipli</span></div><div class="r"><span>Ketua Pegawai Eksekutif MCORP</span></div></div>
+  <div id="C" class="fill"><video id="v-ic" class="clip abs" data-hf-media-start-basis="local" src="assets/video/icons.webm" data-start="20.4" data-duration="3.3" data-media-start="0" data-track-index="4" muted playsinline></video>
     <video id="v-lo" class="clip abs" data-hf-media-start-basis="local" src="assets/video/logos.webm" data-start="23.5" data-duration="2" data-media-start="0" data-track-index="14" muted playsinline></video>
+    <video id="v-rk" class="clip abs" data-hf-media-start-basis="local" src="assets/video/rakan.webm" data-start="25.4" data-duration="4.35" data-media-start="0" data-track-index="15" muted playsinline></video>
+    <div class="abs" id="mor"><i></i><span>dan banyak lagi</span><i></i></div>
     <div class="abs h">Setinggi-tinggi penghargaan</div>
     <div class="abs li" id="i1"><b>Warga kerja MCORP</b></div><div class="abs li" id="i2"><b>Kumpulan syarikat</b></div><div class="abs li" id="i3"><b>Rakan strategik</b></div>
   </div>
@@ -126,14 +125,13 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: #05070
   const hold=(t,x)=>tl.set("#cam,#cam2,#cam3,#cam4",{x,y:-52,scale:1},t);
   gsap.set("#cam,#cam2,#cam3,#cam4",{x:0,y:-52,scale:1}); hold(5.6,0); hold(10.1,0); hold(19.1,330); hold(K3,-330); hold(51.2,0);
   // drone
-  tl.set("#dA",{autoAlpha:1},0);tl.set("#dA",{autoAlpha:0},2.4);cut("#dB",2.4,K1);cut("#dC",K2,31.65);cut("#dD",31.65,K3);
-  ["#dA,0,2.4","#dB,2.4,4.3","#dC,28.25,3.4","#dD,31.65,5"].forEach(v=>{const[s,a,d]=v.split(",");tl.fromTo(s,{scale:1},{scale:1.035,duration:+d,ease:"none",immediateRender:false},+a);});
+  tl.set("#dB",{autoAlpha:1},0);tl.set("#dB",{autoAlpha:0},K1);cut("#dC",K2,31.65);cut("#dD",31.65,33);cut("#dS",33,K3);
+  ["#dC,28.25,3.4","#dD,31.65,1.4","#dS,33,3.65"].forEach(v=>{const[s,a,d]=v.split(",");tl.fromTo(s,{scale:1},{scale:1.035,duration:+d,ease:"none",immediateRender:false},+a);});
   tl.fromTo("#blk",{opacity:1},{opacity:0,duration:.9,ease:"sine.out"},0);
   // title
   show("#tshade",1.9,5.3,.8,.35);show("#ttl .a",2.5,5.25,.9,.35);up("#ttl .b",2.35,1.3);tl.to("#ttl .b",{opacity:0,duration:.35},5.25);
   // name
-  tl.set("#nm",{autoAlpha:0},0);tl.set("#nm",{autoAlpha:1},6.75);tl.fromTo("#nm .pl",{xPercent:-101},{xPercent:0,duration:1,ease:"expo.out"},6.75);
-  up("#nm .n span",7.05,.9);up("#nm .r span",7.2,.9);tl.fromTo("#nm .sh",{x:-260},{x:900,duration:1.3,ease:"sine.inOut"},7.7);tl.to("#nm",{x:-790,duration:.55,ease:"power3.in"},9.65);tl.set("#nm",{autoAlpha:0},10.3);
+  tl.set("#nm",{autoAlpha:0},0);tl.set("#nm",{autoAlpha:1},6.75);up("#nm .n span",6.8,1);up("#nm .r span",6.98,1);tl.to("#nm .n span,#nm .r span",{yPercent:-105,duration:.5,ease:"power3.in",stagger:.06},9.5);tl.set("#nm",{autoAlpha:0},10.12);
   // 2027 behind him
   tl.set("#cam2,#cam3",{autoAlpha:0},0);tl.set("#cam2,#cam3",{autoAlpha:1},10.15);show("#dim",10.7,16.35,1.1,.8);
   tl.fromTo("#yr",{opacity:0,scale:.93,filter:"blur(16px)"},{opacity:1,scale:1,filter:"blur(1.2px)",duration:1.5,ease:"expo.out"},11.15);tl.fromTo("#yr span",{backgroundPosition:"100% 0"},{backgroundPosition:"0% 0",duration:5.2,ease:"sine.inOut"},11.15);tl.to("#yr",{opacity:0,scale:1.03,duration:.6,ease:"sine.in"},16.3);tl.set("#cam2,#cam3",{autoAlpha:0},19.08);
@@ -141,8 +139,9 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: #05070
   cut("#C",19.2,K2);tl.set("#sl",{opacity:0},0);tl.set("#sl",{opacity:1},19.1);tl.set("#sl",{opacity:0},K2);tl.fromTo("#C .h",{opacity:0},{opacity:1,duration:.9},20.5);
   [[1,21.9,23.5],[2,23.7,25.35],[3,25.5,0]].forEach(([n,t,o])=>{const e=`#i${n} b`;tl.fromTo(e,{y:34,opacity:0,filter:"blur(14px)"},{y:0,opacity:1,filter:"blur(0px)",duration:.9,ease:"expo.out"},t);tl.fromTo(e,{backgroundPosition:"100% 0"},{backgroundPosition:"0% 0",duration:1.8,ease:"sine.inOut"},t+.1);if(o)tl.to(e,{opacity:0,y:-22,filter:"blur(8px)",duration:.24,ease:"sine.in"},o-.04);});
   // the group's own marks take the place of the glass building
-  tl.to("#v-ic",{opacity:0,duration:.18,ease:"none"},23.42);tl.set("#v-ic",{opacity:1},25.4);
+  tl.to("#v-ic",{opacity:0,duration:.18,ease:"none"},23.42);
 
+  tl.fromTo("#mor",{opacity:0,y:16},{opacity:1,y:0,duration:.8,ease:"expo.out"},26.25);
   // growth
   cut("#D",K3,43.6);tl.set("#sr2",{opacity:0},0);tl.set("#sr2",{opacity:1},K3);
   [[1,36.3],[2,37.9],[3,39.35]].forEach(([n,t])=>{const h=[210,340,490][n-1],b="#b"+n;tl.set(b,{visibility:"hidden"},0);tl.set(b,{visibility:"visible"},t);

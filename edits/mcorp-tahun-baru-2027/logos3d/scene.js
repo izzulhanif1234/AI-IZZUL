@@ -7,9 +7,9 @@ const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(24, W / H, 1,
 scene.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .03).texture; scene.environmentIntensity = .5;
 const key = new THREE.DirectionalLight(0xffffff, 1.5); key.position.set(-4, 6, 8); scene.add(key); const rim = new THREE.DirectionalLight(0xaebcff, 2.2); rim.position.set(6, 2, 2); scene.add(rim);
 const sweep = new THREE.PointLight(0xffffff, 0, 5, 1.2); scene.add(sweep);
-const A = 23.55, Z = 25.22, L = [], rows = [4, 4, 3], D = 165;
-const load = async () => { const J = await (await fetch('/d/logos.json')).json(); let n = 0;
-  for (let r = 0; r < 3; r++) for (let c = 0; c < rows[r]; c++, n++) { const l = J[n], k = Math.min(1.86 / l.w, 1.27 / l.h), g = new THREE.Group(), v = (p) => new THREE.Vector2(p[0] - l.w / 2, l.h / 2 - p[1]);
+const L = [], D = 165; let A, Z;   // timing and grid come from DATA_DIR/conf.json
+const load = async () => { const J = await (await fetch('/d/logos.json')).json(), cf = await (await fetch('/d/conf.json')).json(), rows = cf.rows; let n = 0; A = cf.in; Z = cf.out;
+  for (let r = 0; r < 3; r++) for (let c = 0; c < rows[r]; c++, n++) { const l = J[n], k = Math.min(cf.w / l.w, cf.h / l.h), g = new THREE.Group(), v = (p) => new THREE.Vector2(p[0] - l.w / 2, l.h / 2 - p[1]);
     const shapes = l.s.map(([o, hs]) => { const s = new THREE.Shape(o.map(v)); s.holes = hs.map((q) => new THREE.Path(q.map(v))); return s; });
     const geo = new THREE.ExtrudeGeometry(shapes, { depth: D, bevelEnabled: true, bevelThickness: 9, bevelSize: 6, bevelOffset: -5, bevelSegments: 4, curveSegments: 4 }); geo.translate(0, 0, -D / 2);
     const mk = (o) => new THREE.MeshPhysicalMaterial({ transparent: true, ...o }), face = mk({ color: 0xd9def2, metalness: .3, roughness: .3, clearcoat: .6 }), side = mk({ color: 0xa3afe6, metalness: .8, roughness: .28 });
@@ -17,7 +17,7 @@ const load = async () => { const J = await (await fetch('/d/logos.json')).json()
     const print = mk({ map: t, color: 0xe4e4e4, metalness: 0, roughness: .5, clearcoat: .55, clearcoatRoughness: .2, polygonOffset: true, polygonOffsetFactor: -2, depthWrite: false });
     const pl = new THREE.Mesh(new THREE.PlaneGeometry(l.w, l.h), print); pl.position.z = D / 2 + 10.5; pl.renderOrder = 2;
     g.add(new THREE.Mesh(geo, [face, side]), pl); g.scale.setScalar(k); scene.add(g);
-    L.push({ g, k, m: [face, side, print], x: (c - (rows[r] - 1) / 2) * 1.98, y: 1.6 - r * 1.42, d: (c + r) * .055 }); }
+    L.push({ g, k, m: [face, side, print], x: (c - (rows[r] - 1) / 2) * cf.dx, y: cf.y - r * cf.dy, d: (c + r) * .055 }); }
   window.info = L.length; window.ready = 1; };
 window.renderAt = (t) => { const s = t - A; sweep.position.set(-6 + s * 7.2, 1.4 - s * .8, 1.7); sweep.intensity = 9 * io(s / .4);
   L.forEach((l) => { const u = s - l.d, e = out(u / 1.05), x = io((t - Z - l.d * .3) / .26); l.g.visible = u > 0 && x < 1; if (!l.g.visible) return;

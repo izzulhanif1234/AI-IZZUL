@@ -63,3 +63,10 @@ Source: Drive folder "UCAPAN TAHUN BARU DATUK KPE", one DJI 4K take (53.5 s). Fi
 - Third draft: group photos (signing, MIDA, Maersk) removed from bar 1 by request; the user wants Drive IMG_3496.MOV there (download still quota-blocked).
 - Fourth draft: the user sent IMG_3496.MOV in chat (National Investment Summit 2026); bar 1 now uses only that film. JPEG sent, not rendered.
 - v10 rendered and delivered: new MITC logo (2026), buildings icon removed, summit film in bar 1. Checked: 1860 frames, 62.0 s, audio identical to v9, only 23.4-25.5 s and 36.3-43.5 s differ.
+
+## v11 (JPEG sent, not rendered)
+- Intro is one take in front of the MCORP sign: `dI.mp4` = D52 5.3-10.8 s, slowed 1.25x, slow push, `look.cube`.
+- Name: words only, no plate, lower left clear of his hands.
+- "Rakan strategik" (25.45 s on): handshake icon replaced by Honda, Kewpie, Teladan, Infineon (official site logos, `hf/assets/img/rakan`) plus "dan banyak lagi". Same renderer as the subsidiaries: copy `logos3d/rakan.json` or `logos3d/syarikat.json` to DATA_DIR/conf.json.
+- 33.0-36.5 s: handshake clip `salam.mp4` (Mixkit 46755, 720p source, hands only) replaces the drone.
+- To render: A layer 5.3-6.8, 28.1-29.7, 35.1-36.6 s; B layer 0-10.4, 25-28.5, 31.6-35.5 s; then glass.
